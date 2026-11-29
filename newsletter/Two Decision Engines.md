@@ -1,6 +1,7 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/newsletter/AdBuster%20Research%20Notes%20Cover.png" alt="AdBuster Research Notes" width="100%">
 </p>
+
 # Why AdBuster 3.0 (NEXT) Now Has Two Decision Engines
 
 Most audio-processing systems make a decision and simply expect users to trust the outcome.
