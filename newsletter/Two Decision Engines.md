@@ -1,4 +1,6 @@
-
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/newsletter/AdBuster%20Research%20Notes%20Cover.png" alt="AdBuster Research Notes" width="100%">
+</p>
 # Why AdBuster 3.0 (NEXT) Now Has Two Decision Engines
 
 Most audio-processing systems make a decision and simply expect users to trust the outcome.
@@ -98,7 +100,26 @@ That is the next step in the evolution of **AdBuster 3.0 (NEXT)**.
 
 ---
 
-## Project Links
+## Project and Technical Documentation
 
+Explore the AdBuster project, CEPA Logic framework and related technical documentation.
+
+- **Website:** [AdBuster PRO — Official Project Website](https://sites.google.com/view/adbuster-winapp)
+- **GitHub:** [Complete Project Documentation](https://github.com/AdBusterOfficial/Adbuster--WinApp)
+- **LinkedIn Newsletter:** [AdBuster Research Notes](https://www.linkedin.com/newsletters/adbuster-research-notes-7515027727326916608/)
 - **Technology:** CEPA Logic • Real-Time Audio Analysis • Machine Learning • AI Shadow Evaluation Framework
+
+I welcome conversations with engineers and researchers interested in building reliable real-time systems, analysing complex signals and turning observations into evidence.
+
+---
+
+© 2026 D.P-G. | AdBuster Research Labs, Dublin
+
+<br>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png" alt="Footer" width="100%">
+</p>
+
+
 
