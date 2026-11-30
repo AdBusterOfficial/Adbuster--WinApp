@@ -31,9 +31,21 @@ Audio analysis and the interface run separately. A live analysis log in the Sign
 
 `Start_Behavior_Lab.bat` is a separate, optional viewer. First choose **1** to train a local `ML/behavior_policy_shadow.pkl` from existing telemetry decisions; then choose **2** to open the visual monitor. The model learns to imitate historic CEPA/AUTO outcomes (`HOLD`, `WAIT`, `VOLUME_DOWN`, `VOLUME_UP`) from level, target, current ad-model score, and CEPA state.
 
-The lab is strictly read-only: it does not open an audio device, start the TV controller, send IR commands, modify `audio_engine.py`, modify the live ad model, or modify CEPA. Its prediction is a visible experiment only; live volume control remains entirely under the existing CEPA and safety rules.
+The lab is strictly read-only: it does not open an audio device, start the TV controller, send IR commands, modify \audio_engine.py\, modify the live ad model, or modify CEPA. Its prediction is a visible experiment only; live volume control remains entirely under the existing CEPA and safety rules.
 
-The Lab also has four optional feedback buttons: **GOOD DECISION**, **BAD DECISION**, **SHOULD BE QUIETER**, and **SHOULD BE LOUDER**. Each click records the visible decision context (level, target, ad score, CEPA state, and model suggestion) in the separate local file `data/behavior_feedback.sqlite3`. It records no raw audio and does not alter `data/session.sqlite3`, the existing model, or live TV control. These human ratings are the data for a later personalised behaviour model.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/labs/AdBuster%203.0/NEXT/AI_shadow.png" alt="AI Shadow Agreement" width="900">
+</p>
+
+*Example of agreement between the live AdBuster 3.0 (NEXT) engine and AI Shadow.*
+
+The Lab also has four optional feedback buttons: **GOOD DECISION**, **BAD DECISION**, **SHOULD BE QUIETER**, and **SHOULD BE LOUDER**. Each click records the visible decision context (level, target, ad score, CEPA state, and model suggestion) in the separate local file \data/behavior_feedback.sqlite3\. It records no raw audio and does not alter \data/session.sqlite3\, the existing model, or live TV control. These human ratings are the data for a later personalised behaviour model.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/labs/AdBuster%203.0/NEXT/AI_shadow_2.png" alt="AI Shadow Difference" width="900">
+</p>
+
+*Example of disagreement, where AI Shadow suggests a different action while remaining in observation-only mode.*
 
 ## Device settings
 
