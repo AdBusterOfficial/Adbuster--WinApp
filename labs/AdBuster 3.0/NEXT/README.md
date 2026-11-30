@@ -39,3 +39,26 @@ The Lab also has four optional feedback buttons: **GOOD DECISION**, **BAD DECISI
 
 This trial uses a copy of the Broadlink IP/MAC configuration and IR codes from the source project. It can run alongside the existing app. Logs and runtime data are kept in this folder.
 
+---
+
+## Experimental Status
+
+AdBuster 3.0 (NEXT) is an experimental research prototype currently focused on behavioural evaluation, AI Shadow validation, and real-time decision analysis. Features and decision models described in this document are subject to ongoing testing and refinement.
+
+<br>
+
+← [Go to Newsletter](...)
+
+← [Go to CEPA Logic Wiki](...)
+
+← [Go to AdBuster PRO Repository](...)
+
+---
+
+© 2026 **D.P-G. | AdBuster Research Labs, Dublin**
+
+<br>
+
+<p align="center">
+ <img src="https://raw.githubusercontent.com/AdBusterOfficial
+
