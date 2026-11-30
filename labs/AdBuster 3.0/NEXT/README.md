@@ -3,7 +3,7 @@
 
 An isolated trial build. All controls, Broadlink connection status, calibration, and audio monitoring are presented in one window. It reuses the existing trained ad model, CEPA logic, and feature extractor. The original project files are left in place.
 
-See [AdBuster 3.0 Prototype Notes](AdBuster_3.0_Prototype_Notes.md) for the integrated prototype scope, first log observations, current test settings, and follow-up items.
+See [AdBuster 3.0 Prototype Notes](AdBuster%203.0/AdBuster_3.0_Prototype_Notes.mdd) for the integrated prototype scope, first log observations, current test settings, and follow-up items.
 
 ## Quick start
 
