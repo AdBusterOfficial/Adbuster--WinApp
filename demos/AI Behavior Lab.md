@@ -1,8 +1,5 @@
 # Demo – AI Behavior Lab
 
-[![AI Behavior Lab](https://youtu.be/_daF0Y-oRgQ)
-
-<br>
 
 [← Back to AdBuster PRO Repository](https://github.com/AdBusterOfficial/Adbuster--WinApp)
 
