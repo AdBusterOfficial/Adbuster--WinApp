@@ -1,4 +1,4 @@
-![AdBuster 3.0 NEXT](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/AdBuster3.0/AdBuster%203.0/NEXT/AdBuster%203.0%20NEXT.png)
+![AdBuster 3.0 NEXT](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/AdBuster%203.0/NEXT/AdBuster%203.0%20NEXT.png)
 # AdBuster 3.0 NEXT
 
 An isolated trial build. All controls, Broadlink connection status, calibration, and audio monitoring are presented in one window. It reuses the existing trained ad model, CEPA logic, and feature extractor. The original project files are left in place.
