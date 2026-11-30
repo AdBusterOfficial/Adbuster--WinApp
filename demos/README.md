@@ -61,7 +61,7 @@
   <td>
     <a href="./Demo%20%E2%80%93%20AI%20Behavior%20Lab.md">AI Behavior Lab</a>
   </td>
-  <td>Video demonstration of AdBuster PRO AI behavior analysis</td>
+  <td>Video demonstration of AdBuster 3.0 NEXT AI behavior analysis</td>
 </tr>
     
   </tbody>
