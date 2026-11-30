@@ -1,6 +1,6 @@
 # Demo – AI Behavior Lab
 
-[![AI Behavior Lab](https://img.youtube.com/vi/0rtAsAu81tQ/0.jpg)](https://youtu.be/_daF0Y-oRgQ)
+[![AI Behavior Lab](https://youtu.be/_daF0Y-oRgQ)
 
 <br>
 
