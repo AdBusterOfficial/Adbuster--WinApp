@@ -56,6 +56,14 @@
       <td><a href="./Server_Log_Stability.md">Server Log Stability</a></td>
       <td>Video demonstration of server log stability</td>
     </tr>
+
+    <tr>
+  <td>
+    <a href="./Demo%20%E2%80%93%20AI%20Behavior%20Lab.md">AI Behavior Lab</a>
+  </td>
+  <td>Video demonstration of AdBuster PRO AI behavior analysis</td>
+</tr>
+    
   </tbody>
 </table>
 
