@@ -1,14 +1,10 @@
 # Demo – AI Behavior Lab
 
+[![AdBuster PRO Demo](https://img.youtube.com/vi/_daF0Y-oRgQ/0.jpg)](https://youtu.be/_daF0Y-oRgQ?si=iVZGENcwfqkEuGa5)
+
+<br>
+
 [← Back to AdBuster PRO Repository](https://github.com/AdBusterOfficial/Adbuster--WinApp)
-
----
-
-### AdBuster PRO — AI Behavior Demonstration
-
-A short demonstration of AdBuster PRO and its experimental AI behavior analysis.
-
-▶ [Watch the demonstration on YouTube](https://youtu.be/_daF0Y-oRgQ?si=iVZGENcwfqkEuGa5)
 
 ---
 
