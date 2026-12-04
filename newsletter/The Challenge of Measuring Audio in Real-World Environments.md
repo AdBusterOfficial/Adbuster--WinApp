@@ -144,9 +144,11 @@ The newsletter documents engineering observations, experimental development and 
 
 Explore the AdBuster project, CEPA Logic framework and related technical documentation.
 
-Website: AdBuster PRO — Official Project Website  
-GitHub: Complete Project Documentation  
-LinkedIn Newsletter: AdBuster Research Notes
+🟢 **Website:** [AdBuster PRO – Official Project Website](https://sites.google.com/view/adbuster-winapp)
+
+🔵 **GitHub:** [Complete Project Documentation](https://github.com/AdBusterOfficial/Adbuster--WinApp)
+
+🟣 **LinkedIn Newsletter:** [AdBuster Research Notes](https://www.linkedin.com/newsletters/adbuster-research-notes-7515027727326916608/)
 
 Technology: Real-Time Audio Analysis • Signal Processing • CEPA Logic • Experimental System Development
 
