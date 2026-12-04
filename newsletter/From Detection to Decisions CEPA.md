@@ -234,11 +234,11 @@ Methodology research and prototype development by D.P-G., Dublin, Ireland.
 
 Explore the AdBuster PRO project, prototype and technical documentation:
 
-🟢 Website: AdBuster PRO – Official Project Website
+🟢 **Website:** [AdBuster PRO – Official Project Website](https://sites.google.com/view/adbuster-winapp)
 
-🔵 GitHub: Complete Project Documentation
+🔵 **GitHub:** [Complete Project Documentation](https://github.com/AdBusterOfficial/Adbuster--WinApp)
 
-🟣 LinkedIn Newsletter: AdBuster Research Notes
+🟣 **LinkedIn Newsletter:** [AdBuster Research Notes](https://www.linkedin.com/newsletters/adbuster-research-notes-7515027727326916608/)
 
 I welcome discussions with engineers and researchers interested in real-time systems, observability, machine learning, contextual decision-making and behavioural signal analysis.
 
