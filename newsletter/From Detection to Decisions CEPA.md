@@ -60,23 +60,17 @@ The dataset therefore offers an opportunity to examine not only what the system 
 
 ## Looking Inside the Confirmation Process
 
-The recorded decision messages provide additional insight into how information moves from detection toward contextual evaluation.
+The recorded decision messages provide insight into how information moves from detection toward contextual evaluation.
 
-Rather than relying on a single condition, the logs suggest that multiple factors may contribute to the confirmation process.
+Rather than relying on a single condition, the logs suggest that multiple factors may contribute to the confirmation process, including accumulated evidence, confidence estimates, loudness-related conditions and context-dependent decision rules.
 
-These factors include accumulated evidence, confidence estimates, loudness-related conditions and context-dependent decision rules.
+The purpose of this analysis was not to determine which factor is most important or to identify an optimal set of thresholds.
 
-The purpose of this analysis was not to determine which individual condition is most important, nor to identify an optimal set of thresholds.
-
-Instead, the logs provide visibility into a broader architectural principle:
+Instead, the logs highlight an important architectural characteristic of the system:
 
 **A recorded detection does not automatically become a confirmed contextual event.**
 
-Additional evaluation steps may occur before the system changes operational context or considers a response.
-
-This distinction is important because it allows detections to be interpreted as pieces of evidence within a larger decision process rather than as automatic triggers.
-
-From an engineering perspective, the interesting question is often not whether a detection occurred, but how that detection was evaluated before progressing to the next stage of the system.
+Detections are evaluated as pieces of evidence within a broader decision process rather than being treated as automatic triggers.
 
 ---
 
@@ -98,13 +92,9 @@ The logs contain records associated with:
 
 A significant proportion of populated records were associated with transition states.
 
-This suggests that the system spends a considerable amount of time evaluating changing conditions rather than remaining permanently within a single context.
+This suggests that a considerable amount of system activity is devoted to evaluating changing conditions rather than remaining within a single context.
 
-However, record frequency alone does not indicate how long the system remained in a particular state, nor does it establish stability characteristics.
-
-Answering those questions requires analysis of event sequences, timings and state transitions across complete sessions.
-
-The logs therefore provide useful observations about system behaviour without necessarily establishing explanations for that behaviour.
+However, record frequency alone does not establish duration, sequence or stability. Those questions require analysis of complete event timelines.
 
 ---
 
@@ -140,11 +130,11 @@ Maintaining these distinctions helps prevent different types of observations fro
 
 ## Why This Analysis Matters
 
-The value of this experiment does not come primarily from the size of the dataset.
+The primary value of this analysis lies not in the size of the dataset, but in the visibility it provides into system behaviour.
 
-Its value comes from examining relationships between different system layers.
+Rather than examining detections in isolation, it becomes possible to investigate how information moves between classification, contextual evaluation and decision-making layers.
 
-The logs provide a basis for investigating:
+The logs provide a basis for exploring:
 
 • How detection signals enter the wider decision process.
 
@@ -156,15 +146,7 @@ The logs provide a basis for investigating:
 
 • How proposed actions move toward execution.
 
-Just as importantly, the analysis helps identify which areas require further testing.
-
-The observations do not establish overall system reliability.
-
-They do not independently validate detection performance.
-
-And they do not prove that any individual mechanism is always behaving correctly.
-
-What they provide is visibility into how the system processes information internally.
+Just as importantly, this visibility helps identify where further testing may be most valuable.
 
 ---
 
@@ -192,8 +174,6 @@ it becomes possible to ask:
 
 These questions shift the focus from isolated detections to the broader behaviour of the system.
 
-For experimental research, that distinction can be as informative as the detection itself.
-
 ---
 
 ## Final Thoughts
@@ -210,15 +190,9 @@ The analysis highlights an important engineering principle:
 
 The dataset provides an opportunity to study how information moves through these stages within AdBuster PRO.
 
-It does not establish whether every decision was correct or whether every mechanism performed optimally.
+While it does not establish whether every decision was correct, it offers visibility into how different system components interact and where future investigation may be most valuable.
 
-What it does provide is transparency.
-
-The logs make it possible to observe how different system components interact and where future investigation may be most valuable.
-
-For me, this is one of the most useful aspects of experimental development.
-
-Not simply collecting data, but using that data to understand how a system reaches its conclusions.
+For me, this is one of the most useful aspects of experimental development: not simply collecting data, but understanding how a system reaches its conclusions.
 
 Because in real-time systems, understanding the decision process can be just as important as understanding the detection itself.
 
@@ -232,11 +206,11 @@ Methodology research and prototype development by D.P-G., Dublin, Ireland.
 
 Explore the AdBuster PRO project, prototype and technical documentation:
 
-🟢 **Website:** [AdBuster PRO – Official Project Website](https://sites.google.com/view/adbuster-winapp)
+🟢 **Website:** AdBuster PRO – Official Project Website
 
-🔵 **GitHub:** [Complete Project Documentation](https://github.com/AdBusterOfficial/Adbuster--WinApp)
+🔵 **GitHub:** Complete Project Documentation
 
-🟣 **LinkedIn Newsletter:** [AdBuster Research Notes](https://www.linkedin.com/newsletters/adbuster-research-notes-7515027727326916608/)
+🟣 **LinkedIn Newsletter:** AdBuster Research Notes
 
 I welcome discussions with engineers and researchers interested in real-time systems, observability, machine learning, contextual decision-making and behavioural signal analysis.
 
