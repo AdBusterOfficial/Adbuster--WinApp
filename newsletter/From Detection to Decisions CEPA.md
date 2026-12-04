@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/newsletter/AdBuster%20Research%20Notes%20Cover.png" alt="AdBuster Research Notes" width="100%">
+ <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/newsletter/AdBuster%20Research%20Notes%20Cover.png" alt="AdBuster Research Notes" width="100%">
 </p>
 
 # From Detection Flags to Decisions: Reading the AdBuster PRO Logs
@@ -14,11 +14,15 @@ Instead, the analysis focused on how information moved through different layers 
 
 More specifically, I wanted to understand:
 
-- How detection signals appear in the logs.
-- How those signals interact with CEPA Logic.
-- How operational contexts evolve over time.
-- How decision records are generated.
-- How observations, evaluations and proposed actions relate to one another.
+• How detection signals appear in the logs.
+
+• How those signals interact with CEPA Logic.
+
+• How operational contexts evolve over time.
+
+• How decision records are generated.
+
+• How observations, evaluations and proposed actions relate to one another.
 
 The analysis revealed an architectural distinction that is easy to overlook when examining automated systems:
 
@@ -26,11 +30,11 @@ The analysis revealed an architectural distinction that is easy to overlook when
 
 ---
 
-## 1. Detection Signals and Operational Context
+## Detection Signals and Operational Context
 
 One of the more interesting observations from the dataset concerned the relationship between machine-learning detection records and the contextual states maintained by CEPA Logic.
 
-The analysis showed that detection indicators and contextual classifications often appeared at very different frequencies within the logs.
+The analysis showed that machine-learning detections and contextual classifications often followed different recording patterns within the dataset.
 
 At first glance, this may seem unexpected. However, the two mechanisms serve different purposes within the architecture.
 
@@ -44,7 +48,7 @@ They describe different stages of the decision process rather than equivalent sy
 
 This distinction is important because it illustrates one of the fundamental design principles behind AdBuster PRO:
 
-Detection and evaluation are intentionally separated.
+**Detection and evaluation are intentionally separated.**
 
 A recorded detection provides information.
 
@@ -54,39 +58,43 @@ The dataset therefore offers an opportunity to examine not only what the system 
 
 ---
 
-## 2. Looking Inside the Confirmation Process
+## Looking Inside the Confirmation Process
 
-The recorded decision messages provide insight into how advertising-related evidence is evaluated.
+The recorded decision messages provide additional insight into how information moves from detection toward contextual evaluation.
 
-The logs contain combinations of conditions rather than one universal acceptance threshold.
+Rather than relying on a single condition, the logs suggest that multiple factors may contribute to the confirmation process.
 
-Examples include:
+These factors include accumulated evidence, confidence estimates, loudness-related conditions and context-dependent decision rules.
 
-- Accumulated advertising evidence levels such as 4 of 12.
-- Accumulated advertising evidence levels such as 5 of 12.
-- Probability thresholds around 0.70 and 0.71.
-- Additional loudness-related requirements.
-- Context-dependent evaluation rules.
+The purpose of this analysis was not to determine which individual condition is most important, nor to identify an optimal set of thresholds.
 
-The analysis does not establish which combination produces the best results, nor does it determine the effectiveness of individual thresholds.
+Instead, the logs provide visibility into a broader architectural principle:
 
-However, it demonstrates that decisions are based on multiple sources of evidence rather than on a single detection flag.
+**A recorded detection does not automatically become a confirmed contextual event.**
 
-This distinction is important because it allows observations to be examined within a broader decision-making framework instead of being treated as automatic triggers.
+Additional evaluation steps may occur before the system changes operational context or considers a response.
+
+This distinction is important because it allows detections to be interpreted as pieces of evidence within a larger decision process rather than as automatic triggers.
+
+From an engineering perspective, the interesting question is often not whether a detection occurred, but how that detection was evaluated before progressing to the next stage of the system.
 
 ---
 
-## 3. The Importance of Operational States
+## The Importance of Operational States
 
 Another interesting aspect of the dataset is the distribution of CEPA operational states.
 
 The logs contain records associated with:
 
-- NORMAL
-- TRANSITION_UP
-- TRANSITION_DOWN
-- AD
-- RETURN
+• NORMAL
+
+• TRANSITION_UP
+
+• TRANSITION_DOWN
+
+• AD
+
+• RETURN
 
 A significant proportion of populated records were associated with transition states.
 
@@ -100,13 +108,15 @@ The logs therefore provide useful observations about system behaviour without ne
 
 ---
 
-## 4. Detection, Evaluation and Execution Are Different Stages
+## Detection, Evaluation and Execution Are Different Stages
 
 The dataset also records several decision sources, including:
 
-- AUTO
-- CEPA
-- HYBRID
+• AUTO
+
+• CEPA
+
+• HYBRID
 
 These records help illustrate how different parts of the system contribute to the overall decision process.
 
@@ -128,7 +138,7 @@ Maintaining these distinctions helps prevent different types of observations fro
 
 ---
 
-## 5. Why This Analysis Matters
+## Why This Analysis Matters
 
 The value of this experiment does not come primarily from the size of the dataset.
 
@@ -136,11 +146,15 @@ Its value comes from examining relationships between different system layers.
 
 The logs provide a basis for investigating:
 
-- How detection signals enter the wider decision process.
-- How contextual evaluations are recorded.
-- How operational states evolve.
-- How decision sources interact.
-- How proposed actions move toward execution.
+• How detection signals enter the wider decision process.
+
+• How contextual evaluations are recorded.
+
+• How operational states evolve.
+
+• How decision sources interact.
+
+• How proposed actions move toward execution.
 
 Just as importantly, the analysis helps identify which areas require further testing.
 
@@ -154,22 +168,27 @@ What they provide is visibility into how the system processes information intern
 
 ---
 
-## 6. From Experimental Logs to Better Engineering Questions
+## From Experimental Logs to Better Engineering Questions
 
 One of the most useful outcomes of detailed event logging is the ability to move beyond assumptions.
 
 Instead of asking only:
 
-"Did the system detect an advertisement?"
+*"Did the system detect an advertisement?"*
 
 it becomes possible to ask:
 
-- What evidence was available at that moment?
-- Which conditions were satisfied?
-- Which context was active?
-- Why was a context maintained or changed?
-- Why was an action proposed, delayed or withheld?
-- Which stage of the decision process produced the recorded outcome?
+• What evidence was available at that moment?
+
+• Which conditions were satisfied?
+
+• Which context was active?
+
+• Why was a context maintained or changed?
+
+• Why was an action proposed, delayed or withheld?
+
+• Which stage of the decision process produced the recorded outcome?
 
 These questions shift the focus from isolated detections to the broader behaviour of the system.
 
@@ -178,6 +197,8 @@ For experimental research, that distinction can be as informative as the detecti
 ---
 
 ## Final Thoughts
+
+### Observation → Evaluation → Decision → Action
 
 The analysis highlights an important engineering principle:
 
@@ -211,11 +232,11 @@ Methodology research and prototype development by D.P-G., Dublin, Ireland.
 
 Explore the AdBuster PRO project, prototype and technical documentation:
 
-🟢 **Website:** [AdBuster PRO – Official Project Website](https://sites.google.com/view/adbuster-winapp)
+🟢 **Website:** AdBuster PRO – Official Project Website
 
-🔵 **GitHub:** [Complete Project Documentation](https://github.com/AdBusterOfficial/Adbuster--WinApp)
+🔵 **GitHub:** Complete Project Documentation
 
-🟣 **LinkedIn Newsletter:** [AdBuster Research Notes](https://www.linkedin.com/newsletters/adbuster-research-notes-7515027727326916608/)
+🟣 **LinkedIn Newsletter:** AdBuster Research Notes
 
 I welcome discussions with engineers and researchers interested in real-time systems, observability, machine learning, contextual decision-making and behavioural signal analysis.
 
@@ -224,5 +245,5 @@ I welcome discussions with engineers and researchers interested in real-time sys
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png" alt="Footer" width="100%">
+ <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png" alt="Footer" width="100%">
 </p>
