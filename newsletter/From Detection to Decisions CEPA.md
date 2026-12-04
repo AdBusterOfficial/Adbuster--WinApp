@@ -8,77 +8,67 @@
 
 During recent AdBuster PRO experiments, I examined an extended dataset containing **60,495 recorded observations across 22 data fields**, collected between 25 and 27 October 2026.
 
-The objective was not simply to measure how often the system detected advertising-like audio patterns.
+The objective was not to measure advertising-detection accuracy, nor to determine how many advertisements were present in the analysed material.
 
-Instead, I wanted to understand what happened after a detection signal appeared, how that signal was evaluated by CEPA Logic, and how the different decision layers behaved before any action was considered.
+Instead, the analysis focused on how information moved through different layers of the system after a detection signal was recorded.
 
-The analysis revealed one of the most important characteristics of the system's architecture:
+More specifically, I wanted to understand:
 
-**A detection flag is not a decision.**
+- How detection signals appear in the logs.
+- How those signals interact with CEPA Logic.
+- How operational contexts evolve over time.
+- How decision records are generated.
+- How observations, evaluations and proposed actions relate to one another.
 
-And in many cases, it is not even a confirmed event.
+The analysis revealed an architectural distinction that is easy to overlook when examining automated systems:
+
+**A detection signal is not necessarily a confirmed event, and a confirmed event is not necessarily an action.**
 
 ---
 
-## 1. A Detection Signal Is Not a Final Decision
+## 1. Detection Signals and Operational Context
 
-One of the first observations involved the relationship between the machine-learning detection layer and the contextual state maintained by CEPA Logic.
+One of the first observations involved the relationship between the machine-learning detection field (`ad_detected`) and the contextual state maintained by CEPA Logic.
 
-Across the dataset:
+Across the analysed dataset:
 
-- **310 observations were recorded with `ad_detected = 1`**
-- **Only 11 observations were recorded with `context = AD`**
-- **299 observations retained the `NORMAL` context**
+- 310 observations were recorded with `ad_detected = 1`.
+- 11 observations were recorded with `context = AD`.
+- 299 observations retained the `NORMAL` context.
 
-These figures represent recorded observations, not 310 independently confirmed advertising events.
+These figures describe recorded observations within the dataset.
 
-At first glance, such a difference might suggest a classification problem.
+They should not be interpreted as counts of unique advertisements, independently verified advertising events, or measures of classification performance.
 
-However, a closer review of the decision logs revealed something more interesting.
+Instead, they illustrate that recorded detection signals and contextual classifications are not equivalent concepts within the system.
 
-The majority of detection signals did **not** progress to an AD context because additional confirmation conditions were not satisfied.
+The logs indicate that additional conditions are evaluated before an operational context changes.
 
-In other words:
+This architectural separation is intentional.
 
-**The system intentionally rejected most detection signals as insufficient evidence.**
-
-This observation supports one of the central design principles behind CEPA Logic:
-
-> Detection and decision-making are separate processes.
-
-The machine-learning layer can suggest that an event may be advertisement-like.
-
-The decision layer must still evaluate whether enough evidence exists to justify changing context or initiating further action.
+Machine-learning detections provide information to the wider decision process, but they do not independently determine operational context.
 
 ---
 
 ## 2. Looking Inside the Confirmation Process
 
-The recorded decision messages provide additional insight into how advertising evidence is evaluated.
+The recorded decision messages provide insight into how advertising-related evidence is evaluated.
 
-The logs show that confirmation is based on combinations of conditions rather than a single threshold.
+The logs contain combinations of conditions rather than one universal acceptance threshold.
 
 Examples include:
 
-- Advertising evidence accumulation of **4 out of 12**
-- Advertising evidence accumulation of **5 out of 12**
-- Probability thresholds around **0.70–0.71**
-- Additional minimum loudness requirements
-- Context-dependent decision rules
+- Accumulated advertising evidence levels such as 4 of 12.
+- Accumulated advertising evidence levels such as 5 of 12.
+- Probability thresholds around 0.70 and 0.71.
+- Additional loudness-related requirements.
+- Context-dependent evaluation rules.
 
-The loudness conditions recorded in the logs include different levels such as 16 and 22.
+The analysis does not establish which combination produces the best results, nor does it determine the effectiveness of individual thresholds.
 
-This is important because it demonstrates that the system does not rely on a simple "detected or not detected" model.
+However, it demonstrates that decisions are based on multiple sources of evidence rather than on a single detection flag.
 
-Instead, multiple sources of evidence contribute to the final evaluation.
-
-The machine-learning model provides information.
-
-CEPA Logic evaluates that information within a broader context.
-
-Only when sufficient evidence accumulates can the operational context change.
-
-This approach reduces the likelihood that isolated or short-lived detections automatically influence system behaviour.
+This distinction is important because it allows observations to be examined within a broader decision-making framework instead of being treated as automatic triggers.
 
 ---
 
@@ -86,7 +76,7 @@ This approach reduces the likelihood that isolated or short-lived detections aut
 
 Another interesting aspect of the dataset is the distribution of CEPA operational states.
 
-The logs record activity across several states:
+The logs contain records associated with:
 
 - NORMAL
 - TRANSITION_UP
@@ -94,25 +84,19 @@ The logs record activity across several states:
 - AD
 - RETURN
 
-The most frequently populated records were associated with the transition states.
+A significant proportion of populated records were associated with transition states.
 
-This suggests that a significant portion of system activity involves evaluating changing conditions rather than remaining permanently inside one context.
+This suggests that the system spends a considerable amount of time evaluating changing conditions rather than remaining permanently within a single context.
 
-That observation is important because real-world audio environments are rarely static.
+However, record frequency alone does not indicate how long the system remained in a particular state, nor does it establish stability characteristics.
 
-Programmes, advertisements, dialogue, music and effects continuously alter the characteristics of the signal.
+Answering those questions requires analysis of event sequences, timings and state transitions across complete sessions.
 
-A contextual system must therefore spend considerable time evaluating transitions rather than simply classifying isolated moments.
-
-At the same time, record counts alone do not reveal how long the system remained in a given state.
-
-To understand stability and transition behaviour more accurately, event timing and chronological sequences must also be examined.
-
-This is one reason detailed logging remains such a valuable engineering tool.
+The logs therefore provide useful observations about system behaviour without necessarily establishing explanations for that behaviour.
 
 ---
 
-## 4. Detection, Decision and Execution Are Different Stages
+## 4. Detection, Evaluation and Execution Are Different Stages
 
 The dataset also records several decision sources, including:
 
@@ -120,79 +104,72 @@ The dataset also records several decision sources, including:
 - CEPA
 - HYBRID
 
-These records make it possible to investigate how different decision mechanisms interact.
+These records help illustrate how different parts of the system contribute to the overall decision process.
 
-More importantly, they reinforce another engineering distinction that is easy to overlook:
+More importantly, they reinforce an engineering distinction that applies to many real-time systems:
 
-**Detection, decision and execution are not the same thing.**
+**Detection, evaluation and execution represent different stages of operation.**
 
-A machine-learning detection does not automatically become a contextual decision.
+A recorded detection indicates that a particular condition was observed.
 
-A contextual decision does not automatically become a volume-adjustment request.
+A contextual evaluation represents an interpretation of available information.
 
-A recorded decision does not independently confirm that an infrared command was transmitted.
+A proposed action represents a potential response.
 
-And a transmitted command does not independently prove that the television actually changed its volume.
+An executed command represents a separate stage.
 
-Each stage requires its own evidence.
+And even an executed command does not independently confirm the resulting state of an external device.
 
-Maintaining that separation is essential when evaluating real-time control systems.
-
-Otherwise, it becomes easy to confuse what the software observed, what it decided and what actually happened in the external environment.
+Maintaining these distinctions helps prevent different types of observations from being treated as equivalent evidence.
 
 ---
 
 ## 5. Why This Analysis Matters
 
-The value of this experiment is not simply the number of records collected.
+The value of this experiment does not come primarily from the size of the dataset.
 
-Its value comes from examining relationships between different layers of the system.
+Its value comes from examining relationships between different system layers.
 
-The dataset provides a practical basis for investigating:
+The logs provide a basis for investigating:
 
-- How ML detections enter the decision process
-- How accumulated evidence influences confirmation
-- How probability thresholds affect contextual classification
-- How operational states evolve over time
-- How decision sources interact
-- How proposed actions move toward execution
+- How detection signals enter the wider decision process.
+- How contextual evaluations are recorded.
+- How operational states evolve.
+- How decision sources interact.
+- How proposed actions move toward execution.
 
-Equally important, the logs reveal which questions still require investigation.
+Just as importantly, the analysis helps identify which areas require further testing.
 
-The observations do not prove that every mechanism is functioning perfectly.
+The observations do not establish overall system reliability.
 
-They do not establish causation.
+They do not independently validate detection performance.
 
-And they do not independently validate overall system reliability.
+And they do not prove that any individual mechanism is always behaving correctly.
 
-What they provide is something arguably more valuable during development:
-
-Evidence that helps identify where further testing should be focused.
+What they provide is visibility into how the system processes information internally.
 
 ---
 
 ## 6. From Experimental Logs to Better Engineering Questions
 
-One of the most useful outcomes of detailed logging is the ability to replace assumptions with evidence.
+One of the most useful outcomes of detailed event logging is the ability to move beyond assumptions.
 
-Instead of asking:
+Instead of asking only:
 
 "Did the system detect an advertisement?"
 
 it becomes possible to ask:
 
 - What evidence was available at that moment?
-- Which confirmation conditions were satisfied?
-- What operational context was active?
-- Why was context changed or maintained?
-- Why was an action selected, delayed or withheld?
-- Did the intended command actually reach the television?
+- Which conditions were satisfied?
+- Which context was active?
+- Why was a context maintained or changed?
+- Why was an action proposed, delayed or withheld?
+- Which stage of the decision process produced the recorded outcome?
 
-These questions describe different stages of the same decision chain.
+These questions shift the focus from isolated detections to the broader behaviour of the system.
 
-Answering them requires different forms of evidence.
-
-For AdBuster PRO, this makes it possible to examine machine learning, CEPA Logic and volume-control mechanisms as interconnected parts of a larger experimental system.
+For experimental research, that distinction can be as informative as the detection itself.
 
 ---
 
@@ -200,29 +177,25 @@ For AdBuster PRO, this makes it possible to examine machine learning, CEPA Logic
 
 The analysis highlights an important engineering principle:
 
-**A detection signal is an observation.**
+**An observation is not the same as an evaluation.**
 
-**A confirmed event is an evaluation.**
+**An evaluation is not the same as a decision.**
 
-**An action is a separate decision.**
+**A decision is not the same as an executed action.**
 
-The most striking observation in this dataset was not that the machine-learning layer produced 310 advertising detections.
+The dataset provides an opportunity to study how information moves through these stages within AdBuster PRO.
 
-It was that only 11 observations ultimately progressed to the AD context.
+It does not establish whether every decision was correct or whether every mechanism performed optimally.
 
-This suggests that the majority of detection signals were treated as insufficient evidence rather than automatic triggers.
+What it does provide is transparency.
 
-Whether that behaviour is always beneficial requires additional testing.
+The logs make it possible to observe how different system components interact and where future investigation may be most valuable.
 
-What it clearly demonstrates is that CEPA Logic is designed to evaluate detections rather than simply react to them.
+For me, this is one of the most useful aspects of experimental development.
 
-For me, this is one of the most valuable aspects of the ongoing AdBuster PRO research.
+Not simply collecting data, but using that data to understand how a system reaches its conclusions.
 
-The objective is not to build a system that reacts to everything it detects.
-
-The objective is to understand when, why and under what conditions a response is justified.
-
-Because in real-time systems, detection is only the beginning of the decision process.
+Because in real-time systems, understanding the decision process can be just as important as understanding the detection itself.
 
 ---
 
