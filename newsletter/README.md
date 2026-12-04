@@ -41,7 +41,7 @@ Prefer listening to reading? Listen to AdBuster Research Notes on Spotify.
 
 ## 🔼 Upcoming Editions
 
-- **Coming Next** – When Should a Real-Time System Change Its Mind?
+- **Coming Next** – The Challenge of Measuring Audio in Real-World Environments
 - ?
 
 --- 
