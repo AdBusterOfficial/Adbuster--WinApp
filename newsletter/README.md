@@ -41,7 +41,7 @@ Prefer listening to reading? Listen to AdBuster Research Notes on Spotify.
 
 ## 🔼 Upcoming Editions
 
-- **Coming Next** – From Detection Flags to Decisions: Reading the AdBuster PRO Logs
+- **Coming Next** – When Should a Real-Time System Change Its Mind?
 - ?
 
 --- 
