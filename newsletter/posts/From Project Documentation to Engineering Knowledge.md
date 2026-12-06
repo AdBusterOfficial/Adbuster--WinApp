@@ -1,4 +1,4 @@
-**From Project Documentation to Engineering Knowledge**
+# From Project Documentation to Engineering Knowledge
 
 As AdBuster and CEPA Logic continue to evolve, one challenge becomes increasingly important: preserving and retrieving technical knowledge accumulated throughout development.
 
