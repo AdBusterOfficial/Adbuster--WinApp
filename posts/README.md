@@ -21,12 +21,12 @@ This directory may include:
 
 ## Relationship to Other Documentation
 
-- [`posts/`](../tree/main/posts) — Short publications and technical updates.
-- [`newsletter/`](../tree/main/newsletter) — Longer technical articles and research-oriented publications.
-- [`newsletter/working-drafts/`](../tree/main/newsletter/working-drafts) — Draft newsletter articles and publications currently being developed.
-- [`labs/`](../tree/main/labs) — Experimental implementations, prototypes and technical investigations.
-- [`demos/`](../tree/main/demos) — Demonstrations, videos and practical examples.
-- [`docs/`](../tree/main/docs) — Project documentation and reference material.
+- [`posts/`](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/posts) — Short publications and technical updates.
+- [`newsletter/`](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter) — Longer technical articles and research-oriented publications.
+- [`newsletter/working-drafts/`](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter/working-drafts) — Draft newsletter articles and publications currently being developed.
+- [`labs/`](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/labs) — Experimental implementations, prototypes and technical investigations.
+- [`demos/`](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/demos) — Demonstrations, videos and practical examples.
+- [`docs/`](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/docs) — Project documentation and reference material.
 
 ## Publication Status
 
