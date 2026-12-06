@@ -42,7 +42,7 @@ A collection of technical posts documenting engineering knowledge, research prin
 
 ## Publication Status
 
-Materials in `posts/` represent short-form publications. Newsletter drafts in `newsletter/working-drafts/` may still be under development and should not automatically be treated as final publications.
+Materials in [`posts/`](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/posts) represent short-form publications. Newsletter drafts in [`newsletter/working-drafts/`](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter/working-drafts) may still be under development and should not automatically be treated as final publications.
 
 Posts and articles may describe different development stages, including concepts, experiments and implemented features. A publication should not automatically be interpreted as confirmation that a described feature is available in a public release.
 
