@@ -22,13 +22,16 @@ This directory may include:
 ## Relationship to Other Documentation
 
 - `posts/` — Short publications and technical updates.
-- `newsletter/` — Longer technical articles and research-oriented discussions.
+- `newsletter/` — Longer technical articles and research-oriented publications.
+- `newsletter/working-drafts/` — Draft newsletter articles and publications currently being developed.
 - `labs/` — Experimental implementations, prototypes and technical investigations.
 - `docs/` — Project documentation and reference material.
 
-## Project Status
+## Publication Status
 
-Posts may describe different development stages, including concepts, experiments and implemented features. A publication should not automatically be interpreted as confirmation that a described feature is available in a public release.
+Materials in `posts/` represent short-form publications. Newsletter drafts in `newsletter/working-drafts/` may still be under development and should not automatically be treated as final publications.
+
+Posts and articles may describe different development stages, including concepts, experiments and implemented features. A publication should not automatically be interpreted as confirmation that a described feature is available in a public release.
 
 ---
 
