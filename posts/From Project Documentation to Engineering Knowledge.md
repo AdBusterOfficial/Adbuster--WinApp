@@ -4,6 +4,8 @@ As AdBuster and CEPA Logic continue to evolve, one challenge becomes increasingl
 
 I started building a local research assistant to address this problem.
 
+![Posts](AdBuster_AI_Agent.png)
+
 The current Agent AI 1.3 can:
 
 - Import and index technical Markdown documentation directly from GitHub.
