@@ -9,6 +9,26 @@
 
 ---
 
+## Research and Development Status
+
+All projects discussed in this report, including AdBuster, CEPA Logic and Agent AI, remain in an ongoing research, experimentation and development phase.
+
+None of these projects has ever been developed or presented as a finished product, a completed system or a commercially ready solution.
+
+**CEPA Logic** is my own original concept, independently developed and continuously investigated. Its principles, methodology, behavioural interpretation and potential applications remain subject to further research, analysis, experimentation and refinement. The documentation describes an evolving research concept rather than a formally validated or finalized system.
+
+**AdBuster** provides an experimental environment for investigating and testing selected concepts and technical mechanisms. Its different prototypes and development versions represent stages of ongoing research, not completed consumer solutions.
+
+**Agent AI** is at a very early stage of development. It is an initial experimental documentation and knowledge assistant whose retrieval, analysis, interpretation and evidence-classification capabilities are still being developed and evaluated.
+
+The development of Agent AI will continue in parallel with the ongoing research into CEPA Logic and AdBuster. It is intended to gradually become a more capable research-support tool, but its current results should be treated as preliminary and subject to independent verification.
+
+This report itself is also part of that research process. Its findings represent an analytical assessment of retrieved documentation and experimental material, not proof of completed functionality or formal validation of the concepts discussed.
+
+All descriptions, observations and conclusions should therefore be interpreted within this research context.
+
+---
+
 ## 1. Purpose of This Analysis
 
 This report consolidates findings from six research-oriented queries submitted to the Agent AI documentation assistant.
@@ -35,12 +55,12 @@ References to different AdBuster development versions are treated within their r
 
 Six principal research topics were examined:
 
-1. CEPA Safety Architecture — Decision-Level vs Execution-Level Protection.
-2. CEPA Logic — The Logic of Non-Action.
-3. CEPA Non-Action — Evidence in Experimental Logs.
-4. AdBuster PRO — Event Recorder and Decision Traceability.
-5. CEPA Logic — Behaviour Scenarios and Case Studies.
-6. CEPA Logic — Detailed Behaviour Documentation.
+- CEPA Safety Architecture — Decision-Level vs Execution-Level Protection.
+- CEPA Logic — The Logic of Non-Action.
+- CEPA Non-Action — Evidence in Experimental Logs.
+- AdBuster PRO — Event Recorder and Decision Traceability.
+- CEPA Logic — Behaviour Scenarios and Case Studies.
+- CEPA Logic — Detailed Behaviour Documentation.
 
 Together, these questions covered three related areas:
 
@@ -60,14 +80,14 @@ One of the most consistent observations across the retrieved documentation is th
 
 The documented methodology describes a sequence involving:
 
-1. Observation.
-2. Context Collection.
-3. Event Recognition.
-4. Relationship Analysis.
-5. Pattern Evaluation.
-6. Behaviour Interpretation.
-7. Decision Logic.
-8. Action or Non-Action.
+- Observation.
+- Context Collection.
+- Event Recognition.
+- Relationship Analysis.
+- Pattern Evaluation.
+- Behaviour Interpretation.
+- Decision Logic.
+- Action or Non-Action.
 
 This distinction is important.
 
@@ -92,19 +112,19 @@ Examples include:
 - Low contextual confidence.
 - Behaviour consistent with an established music or programme profile.
 
-The documentation uses `PASS` as an outcome associated with the absence of an execution command.
+The documentation uses PASS as an outcome associated with the absence of an execution command.
 
 This suggests that non-action is not simply an absence of system activity. It is an important part of the documented decision model.
 
 However, the exact internal semantics of every non-action-related state require further verification.
 
-In particular, the terms `PASS`, `IGNORE`, and `HOLD` should not be treated as interchangeable.
+In particular, the terms PASS, IGNORE, and HOLD should not be treated as interchangeable.
 
 Based on the retrieved material:
 
-- `PASS` is associated with a decision not to issue an execution command.
-- `IGNORE` is used descriptively for disregarding short-lived or insignificant disturbances.
-- `HOLD` has not been sufficiently established as a formally defined CEPA state in the material retrieved.
+- PASS is associated with a decision not to issue an execution command.
+- IGNORE is used descriptively for disregarding short-lived or insignificant disturbances.
+- HOLD has not been sufficiently established as a formally defined CEPA state in the material retrieved.
 
 These distinctions should remain provisional until the relevant implementation and specification documents have been examined directly.
 
@@ -189,8 +209,8 @@ Although some signal characteristics may initially resemble advertisement behavi
 
 The documented outcome is:
 
-- Meaningful Event = FALSE
-- Action = PASS
+**Meaningful Event = FALSE**  
+**Action = PASS**
 
 This example illustrates how contextual information can prevent an inappropriate reaction.
 
@@ -234,7 +254,7 @@ However, the retrieved results did not provide enough underlying database record
 
 In particular, the following sequence could not be independently established from the retrieved excerpts:
 
-`Observation → Event Recognition → Context Evaluation → Decision → IR Command → Verified Result`
+**Observation → Event Recognition → Context Evaluation → Decision → IR Command → Verified Result**
 
 This does not demonstrate that such records are unavailable in the project.
 
@@ -254,13 +274,13 @@ Instead, they revealed several areas where more precise definitions or stronger 
 
 ### 7.1 Non-Action Terminology
 
-The relationship between `PASS`, `IGNORE`, and `HOLD` requires a more explicit specification.
+The relationship between PASS, IGNORE, and HOLD requires a more explicit specification.
 
 Questions for further verification include:
 
-- Is `PASS` a formal decision-engine output?
-- Is `IGNORE` a filtering operation, a behavioural classification, or both?
-- Does `HOLD` exist as an implemented state?
+- Is PASS a formal decision-engine output?
+- Is IGNORE a filtering operation, a behavioural classification, or both?
+- Does HOLD exist as an implemented state?
 - If it exists, what conditions initiate and terminate it?
 
 ### 7.2 Context Confidence
@@ -295,11 +315,11 @@ This would help distinguish:
 
 The searches identified references to several important CEPA documents, including:
 
-- `CEPA_Behaviour_Scenarios.md`
-- `CEPA_Behaviour_Flow.md`
-- `CEPA_Logic_Methodology.md`
-- `CEPA_Foundations.md`
-- `CEPA_Logic_Case_Studies.md`
+- CEPA_Behaviour_Scenarios.md
+- CEPA_Behaviour_Flow.md
+- CEPA_Logic_Methodology.md
+- CEPA_Foundations.md
+- CEPA_Logic_Case_Studies.md
 
 However, the assistant did not retrieve all requested documents or provide their complete contents in the relevant research results.
 
@@ -402,12 +422,12 @@ The six research queries provide a useful overview of how CEPA Logic is represen
 
 Several principles appear consistently:
 
-1. Detection and contextual decision-making are separate processes.
-2. Events should be interpreted within their surrounding context.
-3. Historical and temporal information contributes to behavioural interpretation.
-4. A detected event does not necessarily require an action.
-5. Non-action is an important part of the documented decision-making approach.
-6. Detection, contextual evaluation, and external execution have distinct responsibilities.
+- Detection and contextual decision-making are separate processes.
+- Events should be interpreted within their surrounding context.
+- Historical and temporal information contributes to behavioural interpretation.
+- A detected event does not necessarily require an action.
+- Non-action is an important part of the documented decision-making approach.
+- Detection, contextual evaluation, and external execution have distinct responsibilities.
 
 At the same time, the research identified areas requiring further examination.
 
@@ -425,18 +445,16 @@ The research also demonstrates that the documentation assistant can serve as a u
 
 The following activities would provide the most useful next steps:
 
-1. Review the complete contents of the five priority CEPA documentation files.
-2. Compare the Behaviour Scenarios and Behaviour Flow documents with the formal methodology.
-3. Establish precise definitions for `PASS`, `IGNORE`, and, if applicable, `HOLD`.
-4. Inspect the Event Recorder database schema and relevant logging implementation.
-5. Identify whether recorded observations can be linked to contextual decisions and execution requests.
-6. Examine the experimental dataset at field and record level.
-7. Separate evidence originating from AdBuster PRO from material describing AdBuster 3.0/NEXT.
-8. Repeat selected research queries after improving Agent AI retrieval and evidence classification.
+- Review the complete contents of the five priority CEPA documentation files.
+- Compare the Behaviour Scenarios and Behaviour Flow documents with the formal methodology.
+- Establish precise definitions for PASS, IGNORE, and, if applicable, HOLD.
+- Inspect the Event Recorder database schema and relevant logging implementation.
+- Identify whether recorded observations can be linked to contextual decisions and execution requests.
+- Examine the experimental dataset at field and record level.
+- Separate evidence originating from AdBuster PRO from material describing AdBuster 3.0/NEXT.
+- Repeat selected research queries after improving Agent AI retrieval and evidence classification.
 
 The purpose of these activities is to improve documentation traceability and research confidence without changing the underlying CEPA principles.
-
----
 
 ## 12. Final Research Perspective
 
@@ -457,6 +475,8 @@ Further verification should focus on the relationship between documented methodo
 This report is intended to support that investigation.
 
 It does not constitute a formal validation of CEPA Logic or a specification of a new implementation.
+
+This investigation forms part of an ongoing independent research and development effort. Neither CEPA Logic nor the associated AdBuster implementations or Agent AI assistant should be regarded as finished or validated systems. Their development and evaluation remain ongoing.
 
 ---
 
