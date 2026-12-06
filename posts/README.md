@@ -30,6 +30,16 @@ This directory may include:
 - [`demos/`](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/demos) — Demonstrations, videos and practical examples.
 - [`docs/`](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/docs) — Project documentation and reference material.
 
+  
+# Posts – Engineering Knowledge
+
+A collection of technical posts documenting engineering knowledge, research principles and lessons learned throughout the AdBuster project.
+
+## Contents
+
+1. [Engineering Research Memory](Engineering%20Research%20Memory.md)
+2. [From Project Documentation to Engineering Knowledge](From%20Project%20Documentation%20to%20Engineering%20Knowledge.md)
+
 ## Publication Status
 
 Materials in `posts/` represent short-form publications. Newsletter drafts in `newsletter/working-drafts/` may still be under development and should not automatically be treated as final publications.
