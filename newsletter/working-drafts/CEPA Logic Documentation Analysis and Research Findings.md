@@ -23,6 +23,14 @@ It is an analytical assessment of the information retrieved during the research 
 
 The distinction between documented concepts, implementation descriptions, experimental observations, and retrieval limitations is maintained throughout.
 
+### Scope and Interpretation of Findings
+
+This report evaluates the documentation retrieved during a limited set of six research queries. It is not a technical audit, implementation verification, or formal validation of CEPA Logic.
+
+The findings describe what could be established from the retrieved sources and identify areas requiring further examination. Retrieval limitations must not be interpreted as evidence of missing functionality or incomplete implementation.
+
+References to different AdBuster development versions are treated within their respective documented contexts. No assumption is made that architectural details or experimental behaviour are identical across versions.
+
 ## 2. Research Scope and Questions
 
 Six principal research topics were examined:
