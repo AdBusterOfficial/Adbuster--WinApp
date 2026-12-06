@@ -1,3 +1,5 @@
+![Posts](Posts.png)
+
 # AdBuster & CEPA — Posts
 
 This directory contains short technical publications, project updates and development notes related to AdBuster, AdBuster PRO and CEPA Logic.
