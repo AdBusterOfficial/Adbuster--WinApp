@@ -21,11 +21,12 @@ This directory may include:
 
 ## Relationship to Other Documentation
 
-- `posts/` — Short publications and technical updates.
-- `newsletter/` — Longer technical articles and research-oriented publications.
-- `newsletter/working-drafts/` — Draft newsletter articles and publications currently being developed.
-- `labs/` — Experimental implementations, prototypes and technical investigations.
-- `docs/` — Project documentation and reference material.
+- [`posts/`](../tree/main/posts) — Short publications and technical updates.
+- [`newsletter/`](../tree/main/newsletter) — Longer technical articles and research-oriented publications.
+- [`newsletter/working-drafts/`](../tree/main/newsletter/working-drafts) — Draft newsletter articles and publications currently being developed.
+- [`labs/`](../tree/main/labs) — Experimental implementations, prototypes and technical investigations.
+- [`demos/`](../tree/main/demos) — Demonstrations, videos and practical examples.
+- [`docs/`](../tree/main/docs) — Project documentation and reference material.
 
 ## Publication Status
 
