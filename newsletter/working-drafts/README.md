@@ -1,3 +1,5 @@
+![Newsletter — Working Drafts](working-drafts-banner.png)
+
 # Newsletter — Working Drafts
 
 This directory contains unpublished newsletter articles, preliminary research texts, technical observations and working drafts related to the AdBuster project and CEPA Logic.
