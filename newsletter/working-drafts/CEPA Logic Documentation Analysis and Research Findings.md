@@ -1,4 +1,4 @@
-![CEPA Logic](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/labs/cepa/CEPA_Logic_TM.png)
+
 
 # CEPA Logic — Documentation Analysis and Research Findings
 
