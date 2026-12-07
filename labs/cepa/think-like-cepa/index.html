@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,8 +25,7 @@
 
 body {
     margin: 0;
-    background:
-        radial-gradient(ellipse at top, #172b49 0%, var(--bg) 60%);
+    background: radial-gradient(ellipse at top, #172b49 0%, var(--bg) 60%);
     color: var(--text);
     font-family: "Segoe UI", Arial, sans-serif;
     min-height: 100vh;
@@ -87,9 +87,7 @@ header {
     color: var(--gold);
 }
 
-.progress-area {
-    margin-bottom: 22px;
-}
+.progress-area { margin-bottom: 22px; }
 
 .progress-label {
     display: flex;
@@ -349,6 +347,11 @@ h2 {
 
 .footer strong { color: var(--gold); }
 
+button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
 @media(max-width:650px) {
     .container { padding: 15px 13px 35px; }
     .card { padding: 19px; }
@@ -365,28 +368,24 @@ h2 {
 
 <header>
     <div class="logo">CEPA Logic™</div>
-    <div class="subtitle" id="subtitle">
-        Can You Think Like CEPA?
-    </div>
-    <div class="tagline" id="tagline">
-        Detection is easy. Understanding whether a system should react is much harder.
-    </div>
+    <div class="subtitle" id="subtitle"></div>
+    <div class="tagline" id="tagline"></div>
 </header>
 
 <div class="topbar">
     <div class="lang">
-        <button id="enBtn" class="active" onclick="setLanguage('en')">🇬🇧 English</button>
-        <button id="plBtn" onclick="setLanguage('pl')">🇵🇱 Polski</button>
+        <button id="enBtn" class="active" type="button" onclick="setLanguage('en')">🇬🇧 English</button>
+        <button id="plBtn" type="button" onclick="setLanguage('pl')">🇵🇱 Polski</button>
     </div>
-    <div class="eyebrow" id="roundLabel">DECISION CHALLENGE</div>
+    <div class="eyebrow" id="roundLabel"></div>
 </div>
 
 <div id="game">
 
     <div class="progress-area">
         <div class="progress-label">
-            <span id="progressText">Scenario 1 of 10</span>
-            <span id="progressPercent">10%</span>
+            <span id="progressText"></span>
+            <span id="progressPercent"></span>
         </div>
         <div class="progress">
             <div class="progress-fill" id="progressFill"></div>
@@ -394,45 +393,43 @@ h2 {
     </div>
 
     <div class="card">
-        <div class="eyebrow" id="scenarioNumber">SCENARIO 01</div>
+        <div class="eyebrow" id="scenarioNumber"></div>
         <h2 id="scenarioTitle"></h2>
         <div class="description" id="scenarioDescription"></div>
         <div class="signal">
-            <div class="eyebrow" id="observationLabel">OBSERVATION</div>
+            <div class="eyebrow" id="observationLabel"></div>
             <div id="scenarioObservation"></div>
         </div>
     </div>
 
     <div class="card" id="decisionCard">
-        <div class="eyebrow" id="yourTurn">YOUR DECISION</div>
-        <h2 id="question">What should the system do?</h2>
+        <div class="eyebrow" id="yourTurn"></div>
+        <h2 id="question"></h2>
 
         <div class="choices">
-            <button class="choice act" onclick="choose('ACT')">ACT</button>
-            <button class="choice wait" onclick="choose('WAIT')">WAIT</button>
-            <button class="choice ignore" onclick="choose('IGNORE')">IGNORE</button>
+            <button class="choice act" type="button" onclick="choose('ACT')">ACT</button>
+            <button class="choice wait" type="button" onclick="choose('WAIT')">WAIT</button>
+            <button class="choice ignore" type="button" onclick="choose('IGNORE')">IGNORE</button>
         </div>
 
-        <div class="hint" id="hint">
-            Choose carefully. Detection alone does not determine the decision.
-        </div>
+        <div class="hint" id="hint"></div>
     </div>
 
     <div class="card analysis" id="analysis">
-        <div class="eyebrow" id="analysisLabel">CEPA ANALYSIS</div>
-        <h2 id="analysisTitle">What happens beyond detection?</h2>
+        <div class="eyebrow" id="analysisLabel"></div>
+        <h2 id="analysisTitle"></h2>
 
         <div class="stages" id="stages"></div>
 
         <div class="outcome">
-            <div class="outcome-label" id="decisionLabel">ILLUSTRATIVE CEPA DECISION</div>
+            <div class="outcome-label" id="decisionLabel"></div>
             <div class="outcome-value" id="cepaDecision"></div>
             <div class="explanation" id="reason"></div>
         </div>
 
         <div class="comparison">
             <div class="compare-box">
-                <h3 id="yourChoiceTitle">YOUR DECISION</h3>
+                <h3 id="yourChoiceTitle"></h3>
                 <p id="yourChoiceText"></p>
             </div>
             <div class="compare-box">
@@ -441,52 +438,47 @@ h2 {
             </div>
         </div>
 
+        <div class="compare-box" style="margin-top:14px">
+            <h3 id="executionTitle"></h3>
+            <p id="executionText"></p>
+        </div>
+
         <div class="scoreline" id="roundScore"></div>
 
         <div class="controls">
-            <button class="primary" id="nextButton" onclick="nextScenario()">
-                NEXT SCENARIO →
-            </button>
+            <button class="primary" type="button" id="nextButton" onclick="nextScenario()"></button>
         </div>
     </div>
-
 </div>
 
 <div id="finish" class="hidden">
     <div class="card">
-        <div class="eyebrow" id="finishEyebrow">CHALLENGE COMPLETED</div>
-        <h2 id="finishTitle" style="text-align:center">
-            You have completed the CEPA challenge.
-        </h2>
+        <div class="eyebrow" id="finishEyebrow"></div>
+        <h2 id="finishTitle" style="text-align:center"></h2>
         <div class="final-score" id="finalScore">0 / 10</div>
         <div class="final-message" id="finishMessage"></div>
 
         <div class="comparison">
             <div class="compare-box">
-                <h3 id="correctLabel">MATCHED DECISIONS</h3>
+                <h3 id="correctLabel"></h3>
                 <p id="correctCount"></p>
             </div>
             <div class="compare-box">
-                <h3 id="lessonLabel">THE KEY IDEA</h3>
+                <h3 id="lessonLabel"></h3>
                 <p id="lessonText"></p>
             </div>
         </div>
 
         <div class="controls">
-            <button class="primary" onclick="restart()" id="restartButton">
-                PLAY AGAIN
-            </button>
+            <button class="primary" type="button" onclick="restart()" id="restartButton"></button>
         </div>
     </div>
 </div>
 
 <div class="footer">
     <strong>CEPA Logic™</strong><br>
-    Context Before Action<br><br>
-    <span id="disclaimer">
-        Educational demonstration of a decision-making concept.
-        Scenarios and outcomes are illustrative, not a validated CEPA engine.
-    </span>
+    <span id="footerTagline">Context Before Action</span><br><br>
+    <span id="disclaimer"></span>
     <br><br>
     © 2026 D.P-G. | AdBuster Research Labs, Dublin
 </div>
@@ -498,6 +490,7 @@ const data = {
 en: {
     subtitle: "Can You Think Like CEPA?",
     tagline: "Detection is easy. Understanding whether a system should react is much harder.",
+    round: "DECISION CHALLENGE",
     progress: "Scenario",
     observation: "OBSERVATION",
     yourTurn: "YOUR DECISION",
@@ -505,154 +498,175 @@ en: {
     hint: "Choose carefully. Detection alone does not determine the decision.",
     analysis: "CEPA ANALYSIS",
     analysisTitle: "What happens beyond detection?",
-    decisionLabel: "ILLUSTRATIVE CEPA DECISION",
+    decisionLabel: "ILLUSTRATIVE SCENARIO DECISION",
     yourChoice: "YOUR DECISION",
+    executionTitle: "ACTION / NON-ACTION",
     next: "NEXT SCENARIO →",
-    matched: "You matched the illustrative CEPA decision.",
-    different: "Your decision differed from the illustrative CEPA outcome.",
+    finishButton: "VIEW FINAL RESULTS →",
+    matched: "Your decision matches the intended outcome of this scenario.",
+    different: "Your decision differs from the intended outcome of this scenario.",
     finish: "You have completed all 10 scenarios.",
     lesson: "Detection does not automatically justify action. Context, relationships, patterns and interpretation help determine whether action, waiting or non-action is appropriate.",
-    disclaimer: "Educational demonstration of a decision-making concept. Scenarios and outcomes are illustrative, not a validated CEPA engine.",
+    disclaimer: "Educational demonstration of CEPA Logic principles. Scenarios and outcomes are illustrative, not a validated CEPA engine. The stages shown are a simplified teaching representation, not a literal execution trace.",
+    footer: "Context Before Action",
+    yourAnswer: "Your answer",
+    intended: "Scenario outcome",
+    actionText: {
+        ACT: "The decision supports proceeding with a justified response. Execution is a separate step and is not automatic.",
+        WAIT: "The system defers action while relevant information is missing, uncertain or contradictory.",
+        IGNORE: "No response is warranted because the event has been established as irrelevant in this scenario."
+    },
+    stages: ["Observation", "Event assessment", "Context", "Behaviour and patterns", "Decision", "Action / non-action"],
     cases: [
         {
             title: "High Confidence. No Context.",
-            description: "A system detects an event with very high confidence. At first glance, the signal looks convincing. But the system has no surrounding information.",
+            description: "A system detects an event with very high confidence. At first glance, the signal looks convincing. But the system has no supporting contextual information.",
             observation: "Detection confidence: 95%. Historical information: unavailable. Context: unknown.",
+            decision: "WAIT",
+            reason: "A strong detection result is not enough to establish what the event means or whether a response is justified. Confidence alone must not become an automatic instruction to act.",
             stages: [
-                ["Observation", "A strong event signal has been detected."],
-                ["Context", "No surrounding conditions or historical information are available."],
-                ["Relationships", "No supporting events or connections have been established."],
-                ["Patterns", "There is no confirmed recurring pattern."],
-                ["Interpretation", "A strong detection signal alone does not establish meaningful behaviour."]
-            ],
-            decision: "IGNORE",
-            reason: "The observation is not supported by context, relationships or history. The signal does not justify intervention in this illustrative scenario."
+                "A strong event signal has been observed.",
+                "An event has been detected, but its significance is not established.",
+                "Relevant contextual information is unavailable.",
+                "There is no reliable history or supporting pattern.",
+                "The available evidence does not justify an immediate response.",
+                "Defer action until relevant context can be assessed."
+            ]
         },
         {
-            title: "Low Confidence. Strong Pattern.",
-            description: "An individual detection is weak. However, several related observations over time form a consistent and meaningful pattern.",
-            observation: "Current detection confidence: 38%. Repeated related observations: strong. Pattern consistency: high.",
-            stages: [
-                ["Observation", "The current signal is weak."],
-                ["Context", "Previous observations provide relevant surrounding information."],
-                ["Relationships", "The current event is connected to several earlier observations."],
-                ["Patterns", "A stable and repeated behavioural pattern is emerging."],
-                ["Interpretation", "The current event gains meaning when considered alongside the accumulated evidence."]
-            ],
+            title: "Low Confidence. Strong Supporting Pattern.",
+            description: "An individual detection is weak, but several related observations and the current context support the same interpretation.",
+            observation: "Current detection confidence: 38%. Repeated related observations: strong. Current contextual conditions: consistent with the pattern.",
             decision: "ACT",
-            reason: "The decision is supported by the wider pattern rather than by the confidence of one isolated detection."
+            reason: "The decision is not based on the confidence value alone. The current context and repeated supporting behaviour provide a reasoned basis for a response in this particular scenario.",
+            stages: [
+                "A relatively weak signal has been observed.",
+                "The event is considered together with other available information.",
+                "Current conditions match a known relevant context.",
+                "Repeated observations support the same interpretation.",
+                "The combined evidence makes a response reasonable in this scenario.",
+                "A response may proceed, but execution remains a separate operation."
+            ]
         },
         {
             title: "Medium Confidence. Weak History.",
             description: "The signal looks plausible, but there is not enough historical evidence to understand whether it represents a meaningful event.",
             observation: "Detection confidence: 64%. Historical evidence: limited. Pattern stability: uncertain.",
-            stages: [
-                ["Observation", "A moderately convincing signal has been detected."],
-                ["Context", "Some contextual information is available."],
-                ["Relationships", "Connections to other events are incomplete."],
-                ["Patterns", "There is not enough evidence to confirm a stable pattern."],
-                ["Interpretation", "The available information is insufficient for a confident intervention."]
-            ],
             decision: "WAIT",
-            reason: "Waiting allows the system to collect additional observations before committing to an action."
+            reason: "A plausible detection and a limited history do not provide enough support for a confident response. More context is needed before deciding.",
+            stages: [
+                "A moderate signal has been observed.",
+                "The event is plausible but not sufficiently established.",
+                "There is no strong contextual confirmation.",
+                "The available history is too limited to establish a reliable pattern.",
+                "Immediate action would go beyond the available evidence.",
+                "Wait for additional information or stronger contextual support."
+            ]
         },
         {
-            title: "Repeated Event.",
-            description: "The same type of event appears repeatedly under comparable conditions. The observations are consistent and connected.",
-            observation: "Repeated event: confirmed. Context: consistent. Historical observations: supporting.",
+            title: "Repeated Event. Expected Behaviour.",
+            description: "The same event occurs repeatedly, but the surrounding context indicates that it is part of an expected routine.",
+            observation: "The event appears at predictable intervals. Timing and surrounding conditions match a known routine. No relevant change or unexpected consequence is observed.",
+            decision: "IGNORE",
+            reason: "Repetition alone does not make an event important. Here, the repeated behaviour is understood as expected and does not warrant a response.",
             stages: [
-                ["Observation", "The event has been detected more than once."],
-                ["Context", "The surrounding conditions are comparable."],
-                ["Relationships", "The observations are directly related."],
-                ["Patterns", "A repeated and consistent pattern is established."],
-                ["Interpretation", "The repeated behaviour is meaningful in the available context."]
-            ],
-            decision: "ACT",
-            reason: "Repeated observations and consistent context provide sufficient support for action in this scenario."
+                "The same event has been observed repeatedly.",
+                "The repetition is established rather than assumed.",
+                "The surrounding context matches a known routine.",
+                "The pattern is stable and expected, with no relevant deviation.",
+                "The event does not justify intervention in this scenario.",
+                "No response is required. This is a reasoned non-action decision."
+            ]
         },
         {
             title: "Contradictory Context.",
             description: "A strong event is detected, but the surrounding information points in different directions. Some evidence supports action while other evidence contradicts it.",
             observation: "Detection confidence: 91%. Contextual indicators: contradictory. Relationships: mixed.",
-            stages: [
-                ["Observation", "The event signal is strong."],
-                ["Context", "Available conditions do not point to one clear interpretation."],
-                ["Relationships", "Some related observations support the event; others conflict."],
-                ["Patterns", "The overall pattern is not sufficiently consistent."],
-                ["Interpretation", "The evidence does not yet support a stable conclusion."]
-            ],
             decision: "WAIT",
-            reason: "Contradictory evidence calls for further observation rather than an immediate intervention."
+            reason: "Conflicting information should not be resolved by simply choosing the strongest signal. The system needs to reassess the situation before committing to a response.",
+            stages: [
+                "A possible event has been observed.",
+                "The event is plausible but not conclusive.",
+                "Current contextual indicators disagree.",
+                "The available behaviour does not resolve the contradiction.",
+                "The evidence does not support a reliable decision to act.",
+                "Defer the response while the conflicting context is assessed."
+            ]
         },
         {
             title: "Emerging Pattern.",
             description: "Several observations suggest that a new pattern may be developing. It is interesting, but still too early to establish stability.",
             observation: "Related observations: increasing. Pattern consistency: developing. Historical depth: limited.",
-            stages: [
-                ["Observation", "Several related events have been observed."],
-                ["Context", "The events share some relevant conditions."],
-                ["Relationships", "Connections are beginning to appear."],
-                ["Patterns", "A possible pattern is emerging but is not yet stable."],
-                ["Interpretation", "The system should distinguish an emerging pattern from a confirmed one."]
-            ],
             decision: "WAIT",
-            reason: "A developing pattern deserves attention, but it should not automatically trigger action before sufficient confirmation."
+            reason: "An emerging pattern deserves attention, but it should not automatically trigger action. Its significance and relationship to the current context remain uncertain.",
+            stages: [
+                "Several related observations have been recorded.",
+                "The events appear connected, but their meaning is not settled.",
+                "The context provides incomplete confirmation.",
+                "A possible pattern is emerging but is not yet reliable.",
+                "An early pattern is not yet a confirmed reason to act.",
+                "Continue assessment without premature intervention."
+            ]
         },
         {
-            title: "False Trigger.",
-            description: "A detector reports an event, but closer examination shows that the signal was caused by an irrelevant or misleading input.",
-            observation: "Detection alert: triggered. Supporting evidence: absent. Relevant context: inconsistent.",
-            stages: [
-                ["Observation", "An event alert has been generated."],
-                ["Context", "The surrounding conditions do not support the alert."],
-                ["Relationships", "No meaningful related events are found."],
-                ["Patterns", "The signal does not fit an established pattern."],
-                ["Interpretation", "The alert is best treated as a false trigger in this example."]
-            ],
+            title: "Confirmed False Trigger.",
+            description: "An initial detection appears important, but further verified information establishes that it is an irrelevant trigger.",
+            observation: "A detector reports an event. Additional verified information identifies a known irrelevant source with no bearing on the system's intended task.",
             decision: "IGNORE",
-            reason: "The detection occurred, but the available evidence does not establish a meaningful event requiring intervention."
+            reason: "Unlike a situation with missing context, this scenario provides information that establishes the event as irrelevant. Non-action is therefore justified.",
+            stages: [
+                "An initial signal has been observed.",
+                "An apparent event has been identified.",
+                "Additional information establishes its irrelevant source.",
+                "The event does not form a meaningful pattern for the system's task.",
+                "There is no reason to intervene.",
+                "Do not act. The event is appropriately treated as irrelevant."
+            ]
         },
         {
-            title: "Historical Confirmation.",
-            description: "The current event resembles previously confirmed events. Historical evidence and the present context point in the same direction.",
-            observation: "Current event: detected. Historical matches: strong. Contextual consistency: high.",
+            title: "Historical Similarity. Changed Conditions.",
+            description: "The current event resembles a previous situation that required action, but important conditions have changed.",
+            observation: "Historical records show a similar event that previously led to a response. The current situation has different surrounding conditions, and their significance is not yet clear.",
+            decision: "WAIT",
+            reason: "Historical similarity can inform interpretation, but it cannot prove that the current situation has the same meaning. Changed conditions must be assessed before reusing a previous decision.",
             stages: [
-                ["Observation", "A familiar event has been detected."],
-                ["Context", "Current conditions resemble earlier confirmed situations."],
-                ["Relationships", "The current event is connected to relevant historical events."],
-                ["Patterns", "The pattern has been observed and confirmed over time."],
-                ["Interpretation", "Historical evidence supports the current interpretation."]
-            ],
-            decision: "ACT",
-            reason: "The present observation is reinforced by relevant historical evidence and consistent context."
+                "A current event has been observed.",
+                "It resembles an event in the historical record.",
+                "The present context differs in relevant ways.",
+                "Historical behaviour is informative but not conclusive.",
+                "The previous decision cannot simply be copied.",
+                "Wait until the changed conditions have been assessed."
+            ]
         },
         {
             title: "Context Collapse.",
-            description: "Information that previously supported an interpretation is no longer reliable. The conditions have changed, and the earlier assumptions may no longer apply.",
-            observation: "Previous context: available. Current conditions: changed. Earlier relationships: unreliable.",
+            description: "Information that previously supported an interpretation is no longer available or reliable. The event itself has not been disproved.",
+            observation: "The system had been relying on a contextual assumption. New information shows that this assumption can no longer be trusted.",
+            decision: "WAIT",
+            reason: "Losing context does not prove that an event is false or irrelevant. It removes the basis for the previous interpretation. The system should suspend that assumption and reassess.",
             stages: [
-                ["Observation", "The event is still being detected."],
-                ["Context", "The conditions that supported the previous interpretation have changed."],
-                ["Relationships", "Earlier connections may no longer be valid."],
-                ["Patterns", "The previously established pattern cannot safely be assumed to continue."],
-                ["Interpretation", "The system lacks a reliable basis for carrying forward the previous decision."]
-            ],
-            decision: "IGNORE",
-            reason: "The old interpretation should not be carried forward when its supporting context has collapsed. This scenario illustrates non-action until a reliable basis is restored."
+                "The event remains observable.",
+                "The event itself has not been confirmed as false.",
+                "The contextual information supporting the earlier interpretation is no longer reliable.",
+                "The previous behavioural interpretation cannot safely be maintained.",
+                "Neither action nor dismissal is justified by the remaining information.",
+                "Suspend the previous assumption and reassess before responding."
+            ]
         },
         {
             title: "Full Contextual Agreement.",
-            description: "The event, its surrounding conditions, relationships, recurring pattern and historical evidence all support the same interpretation.",
-            observation: "Detection: confirmed. Context: consistent. Relationships: aligned. Pattern: stable. History: supportive.",
-            stages: [
-                ["Observation", "The event has been reliably detected."],
-                ["Context", "The surrounding conditions support the observation."],
-                ["Relationships", "Relevant events and conditions are consistent."],
-                ["Patterns", "The behavioural pattern is stable and confirmed."],
-                ["Interpretation", "Independent contextual elements converge on the same meaning."]
-            ],
+            description: "The event, current context and established behaviour all support the same interpretation, and a response is justified.",
+            observation: "The event is confirmed by multiple relevant observations. Current conditions match the established context. The behaviour is consistent with a situation in which a response is required.",
             decision: "ACT",
-            reason: "All available contextual elements support the same interpretation. Action is justified within this illustrative scenario."
+            reason: "The decision is supported by the event, the current context and the established behaviour. In this scenario, the evidence provides a clear basis for proceeding with a response.",
+            stages: [
+                "The relevant observations are consistent.",
+                "The event is sufficiently established.",
+                "Current context supports the interpretation.",
+                "The established behaviour is consistent with the present situation.",
+                "A response is justified by the combined assessment.",
+                "Proceed to the separate action or execution stage."
+            ]
         }
     ]
 },
@@ -660,6 +674,7 @@ en: {
 pl: {
     subtitle: "Czy potrafisz myśleć jak CEPA?",
     tagline: "Wykrywanie jest łatwe. Zrozumienie, czy system powinien zareagować, jest znacznie trudniejsze.",
+    round: "WYZWANIE DECYZYJNE",
     progress: "Scenariusz",
     observation: "OBSERWACJA",
     yourTurn: "TWOJA DECYZJA",
@@ -667,154 +682,175 @@ pl: {
     hint: "Wybieraj uważnie. Sama detekcja nie przesądza o decyzji.",
     analysis: "ANALIZA CEPA",
     analysisTitle: "Co dzieje się poza samą detekcją?",
-    decisionLabel: "ILUSTRACYJNA DECYZJA CEPA",
+    decisionLabel: "ILUSTRACYJNA DECYZJA SCENARIUSZA",
     yourChoice: "TWOJA DECYZJA",
+    executionTitle: "DZIAŁANIE / BRAK DZIAŁANIA",
     next: "NASTĘPNY SCENARIUSZ →",
-    matched: "Twoja decyzja odpowiada ilustracyjnej decyzji CEPA.",
-    different: "Twoja decyzja różni się od ilustracyjnego wyniku CEPA.",
+    finishButton: "ZOBACZ WYNIK KOŃCOWY →",
+    matched: "Twoja decyzja odpowiada zamierzonemu wynikowi tego scenariusza.",
+    different: "Twoja decyzja różni się od zamierzonego wyniku tego scenariusza.",
     finish: "Ukończyłeś wszystkie 10 scenariuszy.",
     lesson: "Detekcja nie oznacza automatycznie konieczności działania. Kontekst, relacje, wzorce i interpretacja pomagają określić, czy właściwa jest akcja, oczekiwanie czy brak działania.",
-    disclaimer: "Demonstracja edukacyjna koncepcji podejmowania decyzji. Scenariusze i wyniki są ilustracyjne, a nie zweryfikowanym silnikiem CEPA.",
+    disclaimer: "Demonstracja edukacyjna zasad CEPA Logic. Scenariusze i wyniki są ilustracyjne, a nie zweryfikowanym silnikiem CEPA. Pokazane etapy są uproszczonym modelem edukacyjnym, a nie dosłownym przebiegiem wykonania.",
+    footer: "Kontekst przed działaniem",
+    yourAnswer: "Twoja odpowiedź",
+    intended: "Wynik scenariusza",
+    actionText: {
+        ACT: "Decyzja uzasadnia przejście do odpowiedniej reakcji. Wykonanie działania jest osobnym etapem i nie następuje automatycznie.",
+        WAIT: "System odracza działanie, ponieważ istotne informacje są niepełne, niepewne lub sprzeczne.",
+        IGNORE: "Reakcja nie jest uzasadniona, ponieważ w tym scenariuszu ustalono, że zdarzenie jest nieistotne."
+    },
+    stages: ["Obserwacja", "Ocena zdarzenia", "Kontekst", "Zachowanie i wzorce", "Decyzja", "Działanie / brak działania"],
     cases: [
         {
             title: "Wysoka pewność. Brak kontekstu.",
-            description: "System wykrywa zdarzenie z bardzo wysoką pewnością. Na pierwszy rzut oka sygnał wygląda przekonująco. System nie ma jednak żadnych informacji o otoczeniu.",
+            description: "System wykrywa zdarzenie z bardzo wysoką pewnością. Na pierwszy rzut oka sygnał wygląda przekonująco. Brakuje jednak informacji kontekstowych.",
             observation: "Pewność detekcji: 95%. Historia: niedostępna. Kontekst: nieznany.",
+            decision: "WAIT",
+            reason: "Silny wynik detekcji nie wystarcza do ustalenia znaczenia zdarzenia ani uzasadnienia reakcji. Sama pewność nie może automatycznie oznaczać polecenia działania.",
             stages: [
-                ["Obserwacja", "Wykryto silny sygnał zdarzenia."],
-                ["Kontekst", "Brak informacji o warunkach otoczenia i historii."],
-                ["Relacje", "Nie ustalono powiązań z innymi zdarzeniami."],
-                ["Wzorce", "Brak potwierdzonego, powtarzalnego wzorca."],
-                ["Interpretacja", "Silny sygnał detekcji sam w sobie nie potwierdza znaczącego zachowania."]
-            ],
-            decision: "IGNORE",
-            reason: "Obserwacja nie ma potwierdzenia w kontekście, relacjach ani historii. W tym przykładzie sygnał nie uzasadnia interwencji."
+                "Zaobserwowano silny sygnał zdarzenia.",
+                "Wykryto zdarzenie, ale nie ustalono jego znaczenia.",
+                "Brakuje istotnych informacji kontekstowych.",
+                "Nie ma wiarygodnej historii ani wzorca potwierdzającego interpretację.",
+                "Dostępne dane nie uzasadniają natychmiastowej reakcji.",
+                "Należy odroczyć działanie do czasu oceny kontekstu."
+            ]
         },
         {
-            title: "Niska pewność. Silny wzorzec.",
-            description: "Pojedyncza detekcja jest słaba. Jednak kilka powiązanych obserwacji z upływem czasu tworzy spójny i znaczący wzorzec.",
-            observation: "Pewność bieżącej detekcji: 38%. Powiązane obserwacje: liczne. Spójność wzorca: wysoka.",
-            stages: [
-                ["Obserwacja", "Bieżący sygnał jest słaby."],
-                ["Kontekst", "Wcześniejsze obserwacje dostarczają istotnych informacji."],
-                ["Relacje", "Bieżące zdarzenie jest powiązane z wcześniejszymi obserwacjami."],
-                ["Wzorce", "Wyłania się stabilny i powtarzalny wzorzec zachowania."],
-                ["Interpretacja", "Zdarzenie nabiera znaczenia w połączeniu ze zgromadzonymi dowodami."]
-            ],
+            title: "Niska pewność. Silny wzorzec potwierdzający.",
+            description: "Pojedyncza detekcja jest słaba, ale kilka powiązanych obserwacji i aktualny kontekst wspierają tę samą interpretację.",
+            observation: "Pewność bieżącej detekcji: 38%. Powiązane obserwacje: liczne. Aktualne warunki kontekstowe: zgodne ze wzorcem.",
             decision: "ACT",
-            reason: "Decyzję wspiera szerszy wzorzec, a nie pewność pojedynczej, odizolowanej detekcji."
+            reason: "Decyzja nie opiera się wyłącznie na wartości pewności. Aktualny kontekst i powtarzające się zachowanie dostarczają uzasadnienia dla reakcji w tym konkretnym scenariuszu.",
+            stages: [
+                "Zaobserwowano stosunkowo słaby sygnał.",
+                "Zdarzenie jest oceniane razem z innymi dostępnymi informacjami.",
+                "Obecne warunki odpowiadają znanemu, istotnemu kontekstowi.",
+                "Powtarzające się obserwacje wspierają tę samą interpretację.",
+                "Łączne informacje uzasadniają reakcję w tym scenariuszu.",
+                "Można przejść do reakcji, ale wykonanie pozostaje osobną operacją."
+            ]
         },
         {
             title: "Średnia pewność. Słaba historia.",
             description: "Sygnał wygląda wiarygodnie, ale brakuje wystarczających danych historycznych, aby zrozumieć jego znaczenie.",
             observation: "Pewność detekcji: 64%. Dane historyczne: ograniczone. Stabilność wzorca: niepewna.",
-            stages: [
-                ["Obserwacja", "Wykryto sygnał o umiarkowanej wiarygodności."],
-                ["Kontekst", "Dostępne są pewne informacje o otoczeniu."],
-                ["Relacje", "Powiązania z innymi zdarzeniami są niepełne."],
-                ["Wzorce", "Brakuje danych, aby potwierdzić stabilny wzorzec."],
-                ["Interpretacja", "Dostępne informacje nie wystarczają do uzasadnienia interwencji."]
-            ],
             decision: "WAIT",
-            reason: "Oczekiwanie pozwala zebrać dodatkowe obserwacje przed podjęciem działania."
-        },
-        {
-            title: "Powtarzające się zdarzenie.",
-            description: "Ten sam rodzaj zdarzenia pojawia się wielokrotnie w porównywalnych warunkach. Obserwacje są spójne i powiązane.",
-            observation: "Powtarzalność: potwierdzona. Kontekst: spójny. Historia: wspierająca.",
+            reason: "Prawdopodobna detekcja i ograniczona historia nie zapewniają wystarczającego uzasadnienia dla reakcji. Przed podjęciem decyzji potrzebny jest dodatkowy kontekst.",
             stages: [
-                ["Obserwacja", "Zdarzenie zostało wykryte więcej niż jeden raz."],
-                ["Kontekst", "Warunki otoczenia są porównywalne."],
-                ["Relacje", "Obserwacje są ze sobą bezpośrednio powiązane."],
-                ["Wzorce", "Ustalono powtarzalny i spójny wzorzec."],
-                ["Interpretacja", "Powtarzalne zachowanie ma znaczenie w dostępnym kontekście."]
-            ],
-            decision: "ACT",
-            reason: "Powtarzalne obserwacje i spójny kontekst uzasadniają działanie w tym scenariuszu."
+                "Zaobserwowano sygnał o umiarkowanej sile.",
+                "Zdarzenie jest prawdopodobne, ale nie zostało dostatecznie potwierdzone.",
+                "Brakuje silnego potwierdzenia kontekstowego.",
+                "Dostępna historia jest zbyt ograniczona, by ustalić wiarygodny wzorzec.",
+                "Natychmiastowe działanie wykraczałoby poza dostępne informacje.",
+                "Należy poczekać na dodatkowe dane lub silniejsze potwierdzenie kontekstowe."
+            ]
         },
         {
-            title: "Sprzeczny kontekst.",
-            description: "Wykryto silne zdarzenie, ale informacje z otoczenia wskazują różne kierunki. Część dowodów wspiera działanie, a część mu przeczy.",
+            title: "Powtarzające się zdarzenie. Oczekiwane zachowanie.",
+            description: "To samo zdarzenie występuje wielokrotnie, ale kontekst wskazuje, że jest częścią znanej rutyny.",
+            observation: "Zdarzenie pojawia się w przewidywalnych odstępach czasu. Pora i otaczające warunki odpowiadają znanej rutynie. Nie zaobserwowano istotnej zmiany.",
+            decision: "IGNORE",
+            reason: "Sama powtarzalność nie oznacza, że zdarzenie jest ważne. W tym przypadku powtarzające się zachowanie jest zrozumiałe i oczekiwane, dlatego nie wymaga reakcji.",
+            stages: [
+                "To samo zdarzenie zaobserwowano wielokrotnie.",
+                "Powtarzalność została potwierdzona, a nie tylko założona.",
+                "Otaczający kontekst odpowiada znanej rutynie.",
+                "Wzorzec jest stabilny i oczekiwany, bez istotnych odchyleń.",
+                "Zdarzenie nie uzasadnia interwencji w tym scenariuszu.",
+                "Reakcja nie jest potrzebna. Jest to uzasadniona decyzja o braku działania."
+            ]
+        },
+        {
+            title: "Sprzeczne informacje kontekstowe.",
+            description: "Wykryto silne zdarzenie, ale informacje z otoczenia wskazują różne kierunki. Część danych wspiera działanie, a część mu przeczy.",
             observation: "Pewność detekcji: 91%. Wskaźniki kontekstowe: sprzeczne. Relacje: mieszane.",
-            stages: [
-                ["Obserwacja", "Sygnał zdarzenia jest silny."],
-                ["Kontekst", "Dostępne warunki nie wskazują jednej interpretacji."],
-                ["Relacje", "Część obserwacji wspiera zdarzenie, inne są sprzeczne."],
-                ["Wzorce", "Cały wzorzec nie jest wystarczająco spójny."],
-                ["Interpretacja", "Dowody nie pozwalają jeszcze na stabilny wniosek."]
-            ],
             decision: "WAIT",
-            reason: "Sprzeczne informacje przemawiają za dalszą obserwacją zamiast natychmiastowej interwencji."
+            reason: "Sprzecznych informacji nie należy rozstrzygać przez automatyczny wybór najsilniejszego sygnału. Przed podjęciem reakcji system powinien ponownie ocenić sytuację.",
+            stages: [
+                "Zaobserwowano możliwe zdarzenie.",
+                "Zdarzenie jest prawdopodobne, ale nie rozstrzygające.",
+                "Aktualne wskaźniki kontekstowe są ze sobą sprzeczne.",
+                "Dostępne informacje o zachowaniu nie wyjaśniają sprzeczności.",
+                "Dane nie uzasadniają wiarygodnej decyzji o działaniu.",
+                "Należy odroczyć reakcję i ocenić sprzeczne informacje."
+            ]
         },
         {
             title: "Wyłaniający się wzorzec.",
             description: "Kilka obserwacji sugeruje powstawanie nowego wzorca. Jest interesujący, ale zbyt wcześnie, aby potwierdzić jego stabilność.",
-            observation: "Powiązane obserwacje: coraz liczniejsze. Spójność: rozwijająca się. Historia: ograniczona.",
-            stages: [
-                ["Obserwacja", "Zaobserwowano kilka powiązanych zdarzeń."],
-                ["Kontekst", "Zdarzenia mają pewne wspólne warunki."],
-                ["Relacje", "Zaczynają pojawiać się powiązania."],
-                ["Wzorce", "Wzorzec się wyłania, ale nie jest jeszcze stabilny."],
-                ["Interpretacja", "Należy odróżnić rozwijający się wzorzec od wzorca potwierdzonego."]
-            ],
+            observation: "Powiązane obserwacje: coraz liczniejsze. Spójność wzorca: rozwijająca się. Historia: ograniczona.",
             decision: "WAIT",
-            reason: "Rozwijający się wzorzec zasługuje na uwagę, ale nie powinien automatycznie uruchamiać działania bez potwierdzenia."
+            reason: "Nowy wzorzec zasługuje na uwagę, ale nie powinien automatycznie uruchamiać działania. Jego znaczenie i związek z aktualnym kontekstem pozostają niepewne.",
+            stages: [
+                "Zarejestrowano kilka powiązanych obserwacji.",
+                "Zdarzenia wydają się ze sobą związane, ale ich znaczenie nie jest ustalone.",
+                "Kontekst dostarcza niepełnego potwierdzenia.",
+                "Możliwy wzorzec zaczyna się kształtować, ale nie jest jeszcze wiarygodny.",
+                "Wczesny wzorzec nie stanowi jeszcze potwierdzonego powodu do działania.",
+                "Należy kontynuować ocenę bez przedwczesnej interwencji."
+            ]
         },
         {
-            title: "Fałszywy sygnał.",
-            description: "Detektor zgłasza zdarzenie, ale dokładniejsza analiza wskazuje, że sygnał powstał wskutek nieistotnego lub mylącego wejścia.",
-            observation: "Alarm detekcji: aktywny. Dowody wspierające: brak. Kontekst: niespójny.",
-            stages: [
-                ["Obserwacja", "Wygenerowano alert zdarzenia."],
-                ["Kontekst", "Warunki otoczenia nie potwierdzają alertu."],
-                ["Relacje", "Nie znaleziono znaczących powiązanych zdarzeń."],
-                ["Wzorce", "Sygnał nie pasuje do ustalonego wzorca."],
-                ["Interpretacja", "W tym przykładzie alert należy potraktować jako fałszywy sygnał."]
-            ],
+            title: "Potwierdzony fałszywy sygnał.",
+            description: "Początkowa detekcja wygląda na istotną, ale dodatkowe, zweryfikowane informacje potwierdzają, że jest to nieistotny sygnał.",
+            observation: "Detektor zgłasza zdarzenie. Dodatkowe, zweryfikowane informacje wskazują znane, nieistotne źródło bez związku z zadaniem systemu.",
             decision: "IGNORE",
-            reason: "Detekcja wystąpiła, ale dostępne dowody nie potwierdzają znaczącego zdarzenia wymagającego interwencji."
+            reason: "W przeciwieństwie do sytuacji z brakującym kontekstem, tutaj dostępne informacje potwierdzają nieistotność zdarzenia. Brak działania jest więc uzasadniony.",
+            stages: [
+                "Początkowo zaobserwowano sygnał.",
+                "Zidentyfikowano pozorne zdarzenie.",
+                "Dodatkowe informacje ustalają jego nieistotne źródło.",
+                "Zdarzenie nie tworzy znaczącego wzorca z punktu widzenia zadania systemu.",
+                "Nie ma powodu do interwencji.",
+                "Nie podejmuj działania. Zdarzenie można uznać za nieistotne."
+            ]
         },
         {
-            title: "Potwierdzenie historyczne.",
-            description: "Bieżące zdarzenie przypomina wcześniej potwierdzone przypadki. Historia i aktualny kontekst wskazują ten sam kierunek.",
-            observation: "Bieżące zdarzenie: wykryte. Zgodność historyczna: wysoka. Spójność kontekstu: wysoka.",
+            title: "Podobieństwo historyczne. Zmienione warunki.",
+            description: "Obecne zdarzenie przypomina wcześniejszą sytuację, która wymagała reakcji, ale istotne warunki uległy zmianie.",
+            observation: "Historia wskazuje podobne zdarzenie, które wcześniej doprowadziło do reakcji. Obecna sytuacja ma jednak inne warunki otoczenia.",
+            decision: "WAIT",
+            reason: "Podobieństwo historyczne może pomóc w interpretacji, ale nie dowodzi, że obecna sytuacja ma takie samo znaczenie. Przed ponownym wykorzystaniem wcześniejszej decyzji trzeba ocenić zmienione warunki.",
             stages: [
-                ["Obserwacja", "Wykryto znane zdarzenie."],
-                ["Kontekst", "Obecne warunki przypominają wcześniejsze potwierdzone sytuacje."],
-                ["Relacje", "Bieżące zdarzenie jest powiązane z istotnymi zdarzeniami historycznymi."],
-                ["Wzorce", "Wzorzec był obserwowany i potwierdzany w czasie."],
-                ["Interpretacja", "Dane historyczne wspierają bieżącą interpretację."]
-            ],
-            decision: "ACT",
-            reason: "Bieżąca obserwacja znajduje potwierdzenie w istotnych danych historycznych i spójnym kontekście."
+                "Zaobserwowano aktualne zdarzenie.",
+                "Przypomina ono zdarzenie zapisane w historii.",
+                "Obecny kontekst różni się pod istotnymi względami.",
+                "Wcześniejsze zachowanie jest pomocne, ale nie rozstrzygające.",
+                "Nie można po prostu skopiować poprzedniej decyzji.",
+                "Należy poczekać na ocenę zmienionych warunków."
+            ]
         },
         {
             title: "Utrata kontekstu.",
-            description: "Informacje, które wcześniej wspierały interpretację, przestały być wiarygodne. Warunki się zmieniły, a wcześniejsze założenia mogą już nie obowiązywać.",
-            observation: "Poprzedni kontekst: dostępny. Obecne warunki: zmienione. Wcześniejsze relacje: niewiarygodne.",
+            description: "Informacje, które wcześniej wspierały interpretację, przestały być dostępne lub wiarygodne. Samo zdarzenie nie zostało jednak obalone.",
+            observation: "System opierał się na określonym założeniu kontekstowym. Nowe informacje pokazują, że nie można już ufać temu założeniu.",
+            decision: "WAIT",
+            reason: "Utrata kontekstu nie dowodzi, że zdarzenie jest fałszywe lub nieistotne. Odbiera jedynie podstawę wcześniejszej interpretacji. System powinien zawiesić to założenie i ponownie ocenić sytuację.",
             stages: [
-                ["Obserwacja", "Zdarzenie nadal jest wykrywane."],
-                ["Kontekst", "Warunki wspierające wcześniejszą interpretację uległy zmianie."],
-                ["Relacje", "Wcześniejsze powiązania mogą już nie być aktualne."],
-                ["Wzorce", "Nie można bezpiecznie zakładać, że wcześniejszy wzorzec nadal obowiązuje."],
-                ["Interpretacja", "Brakuje wiarygodnej podstawy do kontynuowania poprzedniej decyzji."]
-            ],
-            decision: "IGNORE",
-            reason: "Nie należy przenosić starej interpretacji na nową sytuację, gdy jej podstawa kontekstowa przestała być wiarygodna. Ten scenariusz pokazuje brak działania do czasu odzyskania wiarygodnej podstawy."
+                "Zdarzenie nadal pozostaje obserwowalne.",
+                "Nie potwierdzono, że samo zdarzenie jest fałszywe.",
+                "Informacje kontekstowe wspierające wcześniejszą interpretację nie są już wiarygodne.",
+                "Nie można bezpiecznie utrzymać wcześniejszej interpretacji zachowania.",
+                "Pozostałe informacje nie uzasadniają ani działania, ani odrzucenia zdarzenia.",
+                "Należy zawiesić wcześniejsze założenie i ponownie ocenić sytuację."
+            ]
         },
         {
             title: "Pełna zgodność kontekstowa.",
-            description: "Zdarzenie, warunki otoczenia, relacje, powtarzalny wzorzec i historia wspierają tę samą interpretację.",
-            observation: "Detekcja: potwierdzona. Kontekst: spójny. Relacje: zgodne. Wzorzec: stabilny. Historia: wspierająca.",
-            stages: [
-                ["Obserwacja", "Zdarzenie zostało wiarygodnie wykryte."],
-                ["Kontekst", "Warunki otoczenia wspierają obserwację."],
-                ["Relacje", "Istotne zdarzenia i warunki są ze sobą zgodne."],
-                ["Wzorce", "Wzorzec zachowania jest stabilny i potwierdzony."],
-                ["Interpretacja", "Niezależne elementy kontekstu prowadzą do tego samego znaczenia."]
-            ],
+            description: "Zdarzenie, aktualny kontekst i ustalone zachowanie wspierają tę samą interpretację, a reakcja jest uzasadniona.",
+            observation: "Zdarzenie potwierdzają liczne istotne obserwacje. Aktualne warunki odpowiadają ustalonemu kontekstowi. Zachowanie wskazuje na sytuację wymagającą reakcji.",
             decision: "ACT",
-            reason: "Wszystkie dostępne elementy kontekstowe wspierają tę samą interpretację. W tym ilustracyjnym scenariuszu działanie jest uzasadnione."
+            reason: "Decyzję wspierają obserwacja zdarzenia, aktualny kontekst i ustalone zachowanie. W tym scenariuszu łączne informacje dają wyraźną podstawę do przejścia do reakcji.",
+            stages: [
+                "Istotne obserwacje są ze sobą zgodne.",
+                "Zdarzenie zostało wystarczająco potwierdzone.",
+                "Aktualny kontekst wspiera daną interpretację.",
+                "Ustalone zachowanie odpowiada obecnej sytuacji.",
+                "Łączna ocena uzasadnia reakcję.",
+                "Można przejść do osobnego etapu działania lub wykonania."
+            ]
         }
     ]
 }
@@ -825,17 +861,24 @@ let index = 0;
 let score = 0;
 let userAnswer = null;
 let answered = false;
+let finished = false;
 
-function t() { return data[language]; }
+function t() {
+    return data[language];
+}
 
 function setLanguage(lang) {
+    if (lang !== "en" && lang !== "pl") return;
+
     language = lang;
     document.documentElement.lang = lang;
+
     document.getElementById("enBtn").classList.toggle("active", lang === "en");
     document.getElementById("plBtn").classList.toggle("active", lang === "pl");
 
     document.getElementById("subtitle").textContent = t().subtitle;
     document.getElementById("tagline").textContent = t().tagline;
+    document.getElementById("roundLabel").textContent = t().round;
     document.getElementById("observationLabel").textContent = t().observation;
     document.getElementById("yourTurn").textContent = t().yourTurn;
     document.getElementById("question").textContent = t().question;
@@ -844,13 +887,18 @@ function setLanguage(lang) {
     document.getElementById("analysisTitle").textContent = t().analysisTitle;
     document.getElementById("decisionLabel").textContent = t().decisionLabel;
     document.getElementById("yourChoiceTitle").textContent = t().yourChoice;
+    document.getElementById("executionTitle").textContent = t().executionTitle;
     document.getElementById("disclaimer").textContent = t().disclaimer;
+    document.getElementById("footerTagline").textContent = t().footer;
 
-    if (!document.getElementById("finish").classList.contains("hidden")) {
-        showFinish();
+    if (finished) {
+        showFinish(false);
     } else {
         renderScenario();
-        if (answered) renderAnalysis();
+
+        if (answered) {
+            renderAnalysis(false);
+        }
     }
 }
 
@@ -872,51 +920,50 @@ function renderScenario() {
     document.getElementById("progressPercent").textContent = percent + "%";
     document.getElementById("progressFill").style.width = percent + "%";
 
-    document.getElementById("analysis").style.display = "none";
-    document.getElementById("decisionCard").style.display = "block";
+    document.getElementById("analysis").style.display = answered ? "block" : "none";
+    document.getElementById("decisionCard").style.display = answered ? "none" : "block";
 
     document.querySelectorAll(".choice").forEach(button => {
-        button.disabled = false;
+        button.disabled = answered;
         button.classList.remove("selected");
-    });
 
-    answered = false;
-    userAnswer = null;
+        if (answered && button.textContent.trim() === userAnswer) {
+            button.classList.add("selected");
+        }
+    });
 }
 
 function choose(choice) {
-    if (answered) return;
+    if (answered || finished) return;
+    if (!["ACT", "WAIT", "IGNORE"].includes(choice)) return;
 
     userAnswer = choice;
     answered = true;
 
-    if (choice === t().cases[index].decision) score++;
+    if (choice === t().cases[index].decision) {
+        score++;
+    }
 
-    document.querySelectorAll(".choice").forEach(button => {
-        button.disabled = true;
-        if (button.textContent.trim() === choice) {
-            button.classList.add("selected");
-        }
-    });
-
-    renderAnalysis();
+    renderScenario();
+    renderAnalysis(true);
 }
 
-function renderAnalysis() {
+function renderAnalysis(shouldScroll = false) {
     const item = t().cases[index];
-
     const stages = document.getElementById("stages");
+
     stages.innerHTML = "";
 
-    item.stages.forEach((stage, i) => {
+    item.stages.forEach((stageText, i) => {
         const div = document.createElement("div");
         div.className = "stage";
 
         const heading = document.createElement("h3");
-        heading.textContent = String(i + 1).padStart(2, "0") + " — " + stage[0];
+        heading.textContent =
+            String(i + 1).padStart(2, "0") + " — " + t().stages[i];
 
         const paragraph = document.createElement("p");
-        paragraph.textContent = stage[1];
+        paragraph.textContent = stageText;
 
         div.appendChild(heading);
         div.appendChild(paragraph);
@@ -930,43 +977,52 @@ function renderAnalysis() {
     document.getElementById("reason").textContent = item.reason;
 
     document.getElementById("yourChoiceText").textContent =
-        userAnswer + (userAnswer === item.decision ? " ✓" : "");
+        t().yourAnswer + ": " + userAnswer;
 
-    document.getElementById("cepaChoiceText").textContent = item.decision;
+    document.getElementById("cepaChoiceText").textContent =
+        t().intended + ": " + item.decision;
+
+    document.getElementById("executionText").textContent =
+        t().actionText[item.decision];
 
     document.getElementById("roundScore").textContent =
         userAnswer === item.decision ? t().matched : t().different;
 
     document.getElementById("nextButton").textContent =
-        index === 9
-            ? (language === "en" ? "VIEW FINAL RESULTS →" : "ZOBACZ WYNIK KOŃCOWY →")
-            : t().next;
+        index === 9 ? t().finishButton : t().next;
 
     document.getElementById("decisionCard").style.display = "none";
     document.getElementById("analysis").style.display = "block";
 
-    document.getElementById("analysis").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+    if (shouldScroll) {
+        document.getElementById("analysis").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
 }
 
 function nextScenario() {
-    if (!answered) return;
+    if (!answered || finished) return;
 
     if (index < 9) {
         index++;
+        answered = false;
+        userAnswer = null;
+
         renderScenario();
+
         document.getElementById("game").scrollIntoView({
             behavior: "smooth",
             block: "start"
         });
     } else {
-        showFinish();
+        finished = true;
+        showFinish(true);
     }
 }
 
-function showFinish() {
+function showFinish(shouldScroll = false) {
     document.getElementById("game").classList.add("hidden");
     document.getElementById("finish").classList.remove("hidden");
 
@@ -985,7 +1041,8 @@ function showFinish() {
         language === "en" ? "MATCHED DECISIONS" : "ZGODNE DECYZJE";
 
     document.getElementById("correctCount").textContent =
-        score + " / 10 " + (language === "en" ? "decisions matched." : "zgodnych decyzji.");
+        score + " / 10 " +
+        (language === "en" ? "decisions matched." : "zgodnych decyzji.");
 
     document.getElementById("lessonLabel").textContent =
         language === "en" ? "THE KEY IDEA" : "NAJWAŻNIEJSZA IDEA";
@@ -995,10 +1052,12 @@ function showFinish() {
     document.getElementById("restartButton").textContent =
         language === "en" ? "PLAY AGAIN" : "ZAGRAJ PONOWNIE";
 
-    document.getElementById("finish").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+    if (shouldScroll) {
+        document.getElementById("finish").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
 }
 
 function restart() {
@@ -1006,11 +1065,13 @@ function restart() {
     score = 0;
     answered = false;
     userAnswer = null;
+    finished = false;
 
     document.getElementById("finish").classList.add("hidden");
     document.getElementById("game").classList.remove("hidden");
 
     renderScenario();
+
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -1023,4 +1084,3 @@ init();
 </script>
 </body>
 </html>
-
