@@ -58,8 +58,6 @@ No installation, server or external dependencies are required.
 D.P-G.  
 AdBuster Research Labs, Dublin
 
-© 2026 D.P-G. | AdBuster Research Labs, Dublin
-
 <br>
 
 <p align="center">
