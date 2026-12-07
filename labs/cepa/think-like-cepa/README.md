@@ -3,6 +3,8 @@
 
 ## An Interactive Demonstration of Contextual Decision-Making
 
+🎮 **[Play the Interactive Demo](https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/think-like-cepa/)**
+
 **Can You Think Like CEPA™?** is an interactive educational game designed to introduce the core ideas behind CEPA Logic™ through practical scenarios.
 
 Instead of focusing only on event detection, the game explores how contextual information can influence a system's decision to:
