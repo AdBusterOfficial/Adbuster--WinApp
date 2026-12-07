@@ -1,4 +1,4 @@
-![AdBuster Research Notes](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/newsletter/AdBuster%20Research%20Notes%20Cover.png)
+
 
 # The Challenge of Measuring Audio in Real-World Environments
 
