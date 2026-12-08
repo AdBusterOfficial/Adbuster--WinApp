@@ -51,8 +51,6 @@
 <hr>
 <br>
 
-
-
 <h1 align="center">AdBuster 2.0 PRO – TV Volume Stabilizer</h1>
 
 <p align="center">
