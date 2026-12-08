@@ -72,8 +72,8 @@
 </p>
 
 <p align="center">
-  ⚠️ CEPA Logic is covered by an additional proprietary license included in this repository.<br>
-  See: <a href="CEPA_LOGIC_LICENSE.md">CEPA_LOGIC_LICENSE.md</a>
+⚠️ CEPA Logic is covered by an additional proprietary license included in this repository.<br>
+See: [CEPA_LOGIC_LICENSE](CEPA_LOGIC_LICENSE.md)
 </p>
 
 <p align="center">
