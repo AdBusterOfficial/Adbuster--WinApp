@@ -42,3 +42,5 @@ it may first need to understand what it is looking at.
 
 **CEPA Logic Wiki:**  
 https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki
+
+© 2026 D.P-G. | AdBuster Research Labs, Dublin
