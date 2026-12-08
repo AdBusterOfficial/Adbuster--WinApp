@@ -1223,13 +1223,19 @@ This protection prevents:
 - reuse of proprietary ML models  
 - replication of internal algorithms
 
+
 ---
 
 ## 📜 Licensing
 
-AdBuster 2.0 PRO is not open‑source.  
-The repository is public for transparency, but all application code and models are covered by:  
-**[LICENSE](./LICENSE.md)**
+AdBuster 2.0 PRO is not open-source.  
+The repository is public for transparency, but all application code and models are covered by this proprietary license.
+
+<p align="center">
+  ⚠️ AdBuster 2.0 PRO is covered by a proprietary license.<br>
+  Website: <a href="https://adbusterofficial.github.io/Adbuster--WinApp/LICENSE.html">AdBuster 2.0 PRO License</a><br>
+  Repository: <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/LICENSE.md">AdBuster 2.0 PRO License (.md)</a>
+</p>
 
 No redistribution, modification or commercial use is permitted.
 
