@@ -74,7 +74,7 @@
 <p align="center">
   ⚠️ CEPA Logic is covered by an additional proprietary license included in this repository.<br>
   Website: <a href="https://adbusterofficial.github.io/Adbuster--WinApp/CEPA_LOGIC_LICENSE.html">CEPA Logic License</a><br>
-  Repository: <a href="CEPA_LOGIC_LICENSE.md">Source Markdown</a>
+  Repository: <a href="CEPA_LOGIC_LICENSE.md">CEPA Logic License</a>
 </p>
 
 <p align="center">
