@@ -4,7 +4,7 @@
   <img
     src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/header.png"
     width="1010"
-    style="max-width: 100%; height: auto;"
+    style="max-width:100%; height:auto;"
     alt="AdBuster Header">
 </p>
 
