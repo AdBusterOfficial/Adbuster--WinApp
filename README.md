@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <a href="https://adbusterofficial.github.io/Adbuster--WinApp/demos/README.html">DEMOS</a>
+  <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/demos">
     <img src="https://img.shields.io/badge/DEMOS-Video_Demonstrations-17263d?style=for-the-badge&labelColor=263953">
   </a>
   &nbsp;
