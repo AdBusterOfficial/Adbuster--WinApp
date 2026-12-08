@@ -39,8 +39,8 @@ Before an intelligent system decides what to do...
 it may first need to understand what it is looking at.
 
 ---
+  
+🌍 [Explore the CEPA Logic Wiki →](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki)
 
-**CEPA Logic Wiki:**  
-https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki
 
 © 2026 D.P-G. | AdBuster Research Labs, Dublin
