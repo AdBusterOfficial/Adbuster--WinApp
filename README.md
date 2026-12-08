@@ -1223,24 +1223,32 @@ This protection prevents:
 - reuse of proprietary ML models  
 - replication of internal algorithms
 
-
 ---
 
 ## 📜 Licensing
 
-AdBuster 2.0 PRO is not open-source.  
-The repository is public for transparency, but all application code and models are covered by this proprietary license.
+AdBuster 2.0 PRO is proprietary software and is not open-source.  
+The repository is public for transparency, but all application code and models remain protected by the AdBuster 2.0 PRO Proprietary License.
+
+**AdBuster 2.0 PRO License**
 
 <p>
-⚠️ AdBuster 2.0 PRO is covered by a proprietary license.<br>
 Website: <a href="https://adbusterofficial.github.io/Adbuster--WinApp/LICENSE.html">AdBuster 2.0 PRO License</a><br>
 Repository: <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/LICENSE.md">AdBuster 2.0 PRO License (.md)</a>
 </p>
 
 No redistribution, modification or commercial use is permitted.
 
-A separate proprietary license applies to CEPA Logic:  
-**[CEPA_LOGIC_LICENSE](CEPA_LOGIC_LICENSE.md)**
+<hr>
+
+**CEPA Logic License**
+
+CEPA Logic is covered by a separate proprietary license.
+
+<p>
+Website: <a href="https://adbusterofficial.github.io/Adbuster--WinApp/CEPA_LOGIC_LICENSE.html">CEPA Logic License</a><br>
+Repository: <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/CEPA_LOGIC_LICENSE.md">CEPA Logic License (.md)</a>
+</p>
 
 ---
 
