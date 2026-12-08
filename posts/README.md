@@ -39,6 +39,7 @@ A collection of technical posts documenting engineering knowledge, research prin
 
 1. [Engineering Research Memory](Engineering%20Research%20Memory.md)
 2. [From Project Documentation to Engineering Knowledge](From%20Project%20Documentation%20to%20Engineering%20Knowledge.md)
+3. [Beyond Detection: Understanding Meaning Before Action](Beyond%20Detection%20—%20Understanding%20Meaning%20Before%20Action.md)
 
 ## Publication Status
 
