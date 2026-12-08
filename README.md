@@ -71,10 +71,9 @@
   ❖ Offline audio stabilization engine powered by ML/AI and CEPA Logic.
 </p>
 
-<p align="center">
-⚠️ CEPA Logic is covered by an additional proprietary license included in this repository.<br>
+⚠️ **CEPA Logic is covered by an additional proprietary license included in this repository.**
+
 See: [CEPA_LOGIC_LICENSE](CEPA_LOGIC_LICENSE.md)
-</p>
 
 <p align="center">
   A small Windows tool that lowers loud TV ads automatically and restores normal volume smoothly.
