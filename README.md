@@ -8,8 +8,6 @@
     alt="AdBuster Header">
 </p>
 
----
-
 <br>
 
 
