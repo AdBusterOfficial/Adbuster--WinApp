@@ -40,7 +40,5 @@ it may first need to understand what it is looking at.
 
 ---
 
-#CEPALogic #AI #ArtificialIntelligence #DecisionMaking #ContextAwareAI
-
 **CEPA Logic Wiki:**  
 https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki
