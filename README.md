@@ -71,10 +71,16 @@
   ❖ Offline audio stabilization engine powered by ML/AI and CEPA Logic.
 </p>
 
-<p align="center">
-  ⚠️ CEPA Logic is covered by an additional proprietary license included in this repository.<br>
-  Website: <a href="https://adbusterofficial.github.io/Adbuster--WinApp/CEPA_LOGIC_LICENSE.html">CEPA Logic License</a><br>
-  Repository: <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/CEPA_LOGIC_LICENSE.md">CEPA Logic License (.md)</a>
+<p>
+⚠️ <strong>AdBuster 2.0 PRO</strong> is covered by a proprietary software license.<br>
+Website: <a href="https://adbusterofficial.github.io/Adbuster--WinApp/LICENSE.html">AdBuster 2.0 PRO License</a><br>
+Repository: <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/LICENSE.md">AdBuster 2.0 PRO License (.md)</a>
+</p>
+
+<p>
+⚠️ <strong>CEPA Logic</strong> is covered by a separate proprietary license.<br>
+Website: <a href="https://adbusterofficial.github.io/Adbuster--WinApp/CEPA_LOGIC_LICENSE.html">CEPA Logic License</a><br>
+Repository: <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/CEPA_LOGIC_LICENSE.md">CEPA Logic License (.md)</a>
 </p>
 
 <p align="center">
