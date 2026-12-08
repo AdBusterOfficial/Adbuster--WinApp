@@ -1231,9 +1231,6 @@ AdBuster 2.0 PRO is not open‑source.
 The repository is public for transparency, but all application code and models are covered by:  
 **[LICENSE](./LICENSE.md)**
 
-Website: [AdBuster 2.0 PRO License](https://adbusterofficial.github.io/Adbuster--WinApp/LICENSE.html)
-
-Repository: [AdBuster 2.0 PRO License (.md)](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/LICENSE.md)
 No redistribution, modification or commercial use is permitted.
 
 A separate proprietary license applies to CEPA Logic:  
