@@ -370,15 +370,16 @@ Evaluates long‑term stability, drift, compression and contextual loudness patt
 This model is part of the **development branch** and is not included in the public ZIP release.  
 It is trained using the new CSV‑based pipeline and provides an additional AD/NORMAL confirmation layer.
 
+
 📌 **ad_detector.pkl preview**
 
-![ad_detector.pkl](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/ad_detector.pkl.png)
+![ad_detector.pkl](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/labs/ad_detector.pkl.png)
 
 <br>
 
 📌 **data.csv preview**
 
-![data.csv](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/data.csv.png)
+![data.csv](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/labs/data.csv.png)
 
 ---
 
