@@ -9,9 +9,48 @@
 <br>
 <br>
 
+
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/9af9e7e2-2091-43f6-bb97-bdb2a31181e1" width="200">
+    <img src="https://github.com/user-attachments/assets/9af9e7e2-2091-43f6-bb97-bdb2a31181e1" width="200">
 </p>
+
+<h2 align="center">Explore the AdBuster Project</h2>
+
+<p align="center">
+    <i>Research · Documentation · Experiments · Publications</i>
+</p>
+
+<table align="center">
+<tr>
+<td align="center" width="20%">
+<a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/demos">
+▶<br><b>DEMOS</b><br><sub>Video demonstrations</sub>
+</a>
+</td>
+<td align="center" width="20%">
+<a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/docs">
+📘<br><b>DOCUMENTATION</b><br><sub>Technical resources</sub>
+</a>
+</td>
+<td align="center" width="20%">
+<a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/labs">
+⚗<br><b>RESEARCH LABS</b><br><sub>CEPA and experiments</sub>
+</a>
+</td>
+<td align="center" width="20%">
+<a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter">
+✉<br><b>NEWSLETTER</b><br><sub>Research articles</sub>
+</a>
+</td>
+<td align="center" width="20%">
+<a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/posts">
+▤<br><b>POSTS</b><br><sub>Project publications</sub>
+</a>
+</td>
+</tr>
+</table>
+
+<br>
 
 <h1 align="center">AdBuster 2.0 PRO – TV Volume Stabilizer</h1>
 
