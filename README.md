@@ -1,7 +1,11 @@
 ![AdBuster Banner](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/banner.png?raw=true)
 
-<p align="center" style="padding-left: 1.5cm; padding-right: 1.5cm;">
-  <img src="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/header.png" width="1010">
+<p align="center">
+  <img
+    src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/header.png"
+    width="1010"
+    style="max-width: 100%; height: auto;"
+    alt="AdBuster Header">
 </p>
 
 ---
