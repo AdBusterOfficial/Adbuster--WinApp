@@ -164,7 +164,7 @@ The newsletter documents engineering observations, experimental development and 
 
 ---
 
-I welcome discussions with engineers and researchers interested in real-time systems, automation, observability and behavioural decision-making.
+I welcome conversations with engineers and researchers interested in how real-time systems observe, interpret and respond to the world around them.
 
 © 2026 D.P-G. | AdBuster Research Labs, Dublin
 
