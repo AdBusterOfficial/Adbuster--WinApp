@@ -82,7 +82,11 @@ For example, a recorded sequence might resemble:
 
 Rather than examining a single detection event in isolation, the recorder made it possible to analyse the entire decision chain, from context and detection through decisions, actions and eventual return to a stable operating state.
 
-An important distinction must be maintained: recording that a command was dispatched does not independently confirm that the television physically responded. Software activity and verified device behaviour remain separate stages of the process.
+An important distinction must be maintained: recording that a command was dispatched does not independently confirm that the television physically responded.
+
+The recorder can show that a decision was made and a command was sent. Whether the external device actually performed the requested action may require additional verification.
+
+For this reason, software activity and confirmed device behaviour are treated as separate stages of the overall system.
 
 ---
 
