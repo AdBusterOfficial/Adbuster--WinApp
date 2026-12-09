@@ -51,6 +51,12 @@ Recorded information was organised in a dedicated database table called `observa
 
 This architecture allowed event collection and database operations to remain separated, helping preserve real-time performance.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/newsletter/Cepa_Event_Recorder_2.png" alt="CEPA Event Recorder Architecture" width="100%">
+</p>
+
+*Figure 1. CEPA Event Recorder architecture used for asynchronous collection and storage of behavioural observations generated during experimental sessions.*
+
 ---
 
 ## What Could Be Recorded?
