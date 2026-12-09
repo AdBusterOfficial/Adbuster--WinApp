@@ -84,7 +84,7 @@ Rather than examining a single detection event in isolation, the recorder made i
 
 An important distinction must be maintained: recording that a command was dispatched does not independently confirm that the television physically responded.
 
-The recorder can show that a decision was made and a command was sent. Whether the external device actually performed the requested action may require additional verification.
+The recorder can show that a decision was made and that a command was sent. Whether the external device actually performed the requested action may require additional verification.
 
 For this reason, software activity and confirmed device behaviour are treated as separate stages of the overall system.
 
