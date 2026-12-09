@@ -23,4 +23,3 @@ Keeping these working materials documented creates a traceable record of the dev
 
 © 2026 D.P-G. | AdBuster Research Labs, Dublin
 
-#IndependentResearch #Engineering #SystemDesign #CEPA #AdBusterPRO
