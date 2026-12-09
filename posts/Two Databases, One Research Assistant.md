@@ -1,6 +1,7 @@
-![Two Databases — Separating Memory from Knowledge](Two_Databases_Separating_Memory.png)
 
 # Two Databases, One Research Assistant — Separating Memory from Knowledge
+
+![Two Databases — Separating Memory from Knowledge](Two_Databases_Separating_Memory.png)
 
 As the development of Agent AI progressed, an important architectural decision emerged: separating the assistant's existing memory from its expanding research knowledge.
 
