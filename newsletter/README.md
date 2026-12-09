@@ -16,6 +16,7 @@ AdBuster Research Notes documents the ongoing development of AdBuster and CEPA L
 
 ## ✅ Editions
 
+- **2026-12-09** (13) –  [CEPA Event Recorder — Observing, Recording and Understanding System Behaviour](./CEPA%20Event%20Recorder%20—%20Observing%2C%20Recording%20and%20Understanding%20System%20Behaviour.md)
 - **2026-11-30** (12) –  [Why AdBuster 3.0 (NEXT) Now Has Two Decision Engines](./Two%20Decision%20Engines.md)
 - **2026-11-22** (11) –  [The Last Mile Problem in Real-Time Systems](./The%20Verification%20Gap.md)
 - **2026-11-15** (10) –  [Why Successful Demos Don't Prove Reliability](./Why%20Successful%20Demos%20Don't%20Prove%20Reliability.md)
