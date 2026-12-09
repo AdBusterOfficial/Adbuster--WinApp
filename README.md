@@ -1050,6 +1050,8 @@ RF‑only or cloud‑only devices are not supported.
 
 [Official Contact Form](https://sites.google.com/view/adbuster-winapp/contact?authuser=0)
 
+<br>
+
 ---
 
 ## 📘 Technical Transparency
