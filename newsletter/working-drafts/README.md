@@ -10,19 +10,19 @@ The documents are part of an ongoing independent research and development proces
 
 ### 1. Audio Measurement Conditions
 
-[**Audio Measurement Conditions.md**](Audio%20Measurement%20Conditions.md)
+[**Audio Measurement Conditions.md**](Audio%20Measurement%20Conditions.md) *(Unpubl.)*
 
 Research notes concerning audio measurement conditions and the challenges of obtaining reliable measurements in real-world environments.
 
 ### 2. CEPA Logic Documentation Analysis and Research Findings
 
-[**CEPA Logic Documentation Analysis and Research Findings.md**](CEPA%20Logic%20Documentation%20Analysis%20and%20Research%20Findings.md)
+[**CEPA Logic Documentation Analysis and Research Findings.md**](CEPA%20Logic%20Documentation%20Analysis%20and%20Research%20Findings.md) *(Unpubl.)*
 
 An analysis of the available CEPA Logic documentation, examining how contextual decision-making, behaviour and system logic are described across the project materials.
 
 ### 3. From Detection to Decisions — CEPA
 
-[**From Detection to Decisions CEPA.md**](From%20Detection%20to%20Decisions%20CEPA.md)
+[**From Detection to Decisions CEPA.md**](From%20Detection%20to%20Decisions%20CEPA.md) *(Unpubl.)*
 
 A working article exploring the distinction between event detection and contextual decision-making in the CEPA Logic concept.
 
