@@ -1,3 +1,5 @@
+![Beyond Detection: Understanding Meaning Before Action](CEPA_Logic_TM_4.png)
+
 # Beyond Detection: Understanding Meaning Before Action
 
 Artificial intelligence has become very good at detecting things.
