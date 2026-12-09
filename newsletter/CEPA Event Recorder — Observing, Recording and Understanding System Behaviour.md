@@ -164,7 +164,7 @@ The newsletter documents engineering observations, experimental development and 
 
 ---
 
-I welcome conversations with engineers and researchers interested in how real-time systems observe, interpret and respond to the world around them.
+Questions, feedback and alternative perspectives are always welcome. Research advances through discussion, testing and shared experience.
 
 © 2026 D.P-G. | AdBuster Research Labs, Dublin
 
