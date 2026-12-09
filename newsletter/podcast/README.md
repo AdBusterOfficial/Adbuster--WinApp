@@ -10,6 +10,10 @@ This page provides a central index of published audio editions, with direct link
 
 ## Available Episodes
 
+### 13. CEPA Event Recorder — Observing, Recording and Understanding System Behaviour
+
+[▶ Listen on Spotify](https:)
+
 ### 12. Why AdBuster 3.0 (NEXT) Now Has Two Decision Engines
 
 [▶ Listen on Spotify](https://open.spotify.com/episode/0xFTbUB91SztpjSCxk599V?si=e56290894f844273)
