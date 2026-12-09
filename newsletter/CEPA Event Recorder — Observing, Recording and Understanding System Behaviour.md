@@ -66,6 +66,22 @@ The recorder provided a foundation for collecting different categories of system
 
 The collected information could support investigations into relationships between detection, context, decisions and system actions.
 
+For example, a recorded sequence might resemble:
+
+```text
+09:01:13  CONTEXT      Movie Playback
+09:01:15  DETECTION    Advertisement Identified
+09:01:15  DECISION     Volume Reduction Requested
+09:01:16  COMMAND      TV_VOLUME_DOWN Sent
+09:01:18  OBSERVATION  Audio Level Reduced
+09:01:45  DETECTION    Advertisement Ended
+09:01:46  DECISION     Restore Previous Volume
+09:01:47  COMMAND      TV_VOLUME_UP Sent
+09:01:50  CONTEXT      Stable Playback Restored
+```
+
+Rather than examining a single detection event in isolation, the recorder made it possible to analyse the entire decision chain, from context and detection through decisions, actions and eventual return to a stable operating state.
+
 An important distinction must be maintained: recording that a command was dispatched does not independently confirm that the television physically responded. Software activity and verified device behaviour remain separate stages of the process.
 
 ---
