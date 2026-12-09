@@ -88,6 +88,18 @@ The recorder can show that a decision was made and a command was sent. Whether t
 
 For this reason, software activity and confirmed device behaviour are treated as separate stages of the overall system.
 
+For example:
+
+```text
+09:01:15  DECISION     Volume Reduction Requested
+09:01:16  COMMAND      TV_VOLUME_DOWN Sent
+```
+
+The recorded events confirm that the system decided to reduce the volume and that a control command was transmitted.
+
+However, these records alone do not prove that the television actually reduced its volume. Confirming physical device behaviour requires additional evidence beyond the command dispatch itself.
+```
+
 ---
 
 ## Why This Was Important for CEPA Logic
