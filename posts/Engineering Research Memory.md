@@ -1,3 +1,5 @@
+![Building a Memory System for Long-Term Engineering Research](AdB_memory_system.png)
+
 # Building a Memory System for Long-Term Engineering Research
 
 ### An internal research tool developed alongside AdBuster PRO
