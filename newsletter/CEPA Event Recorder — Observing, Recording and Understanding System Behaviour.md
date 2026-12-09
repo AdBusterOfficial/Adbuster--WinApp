@@ -148,6 +148,24 @@ These questions are central to systems that must do more than detect events. The
 
 ---
 
+## About AdBuster Research Notes
+
+AdBuster Research Notes explores my ongoing work on AdBuster PRO, system architecture, contextual decision-making and the development of CEPA Logic.
+
+The newsletter documents engineering observations, experimental development and practical lessons learned while building real-time systems.
+
+## Project and Technical Documentation
+
+🟢 **Website:** [AdBuster PRO – Official Project Website](https://sites.google.com/view/adbuster-winapp)
+
+🔵 **GitHub:** [Complete Project Documentation](https://github.com/AdBusterOfficial/Adbuster--WinApp)
+
+🟣 **LinkedIn Newsletter:** [AdBuster Research Notes](https://www.linkedin.com/newsletters/adbuster-research-notes-7515027727326916608/)
+
+---
+
+I welcome discussions with engineers and researchers interested in real-time systems, automation, observability and behavioural decision-making.
+
 © 2026 D.P-G. | AdBuster Research Labs, Dublin
 
 <br>
