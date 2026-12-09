@@ -1,4 +1,4 @@
-![Newsletter — Working Drafts](working-drafts-banner.png)
+![Newsletter — Working Drafts](newsletter/working-drafts-banner.png)
 
 # Behind the Research — The Role of Working Drafts
 
