@@ -1,4 +1,4 @@
-![Posts](../working-drafts-banner.png)
+![posts](working-drafts-banner.png)
 
 # Behind the Research — The Role of Working Drafts
 
