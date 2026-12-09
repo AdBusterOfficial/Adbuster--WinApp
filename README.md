@@ -1042,7 +1042,6 @@ RF‑only or cloud‑only devices are not supported.
 
 ---
 
-<br>
 <a id="contact-section"></a>
 
 ## 📩 Contact
