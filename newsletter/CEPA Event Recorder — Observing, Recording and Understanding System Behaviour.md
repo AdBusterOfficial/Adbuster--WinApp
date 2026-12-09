@@ -99,7 +99,6 @@ The recorded events confirm that the system decided to reduce the volume and tha
 
 However, these records alone do not prove that the television actually reduced its volume. Confirming physical device behaviour requires additional evidence beyond the command dispatch itself.
 ```
----
 
 ## Why This Was Important for CEPA Logic
 
