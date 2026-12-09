@@ -4,27 +4,19 @@
 
 ## From System Operation to Behavioural Observation
 
-As AdBuster PRO evolved, an important research question emerged: how can we understand not only what the system detects and how it reacts, but also the sequence of events leading to its decisions?
+As AdBuster PRO evolved, an important research question emerged: how can we understand not only what a system detects and how it reacts, but also the sequence of events leading to its decisions?
 
-Advertisement detection, context classification and automatic volume control provided only part of the picture. To investigate system behaviour more thoroughly, we needed a structured way to record observations, contextual changes and control-related events during real operating sessions.
+Advertisement detection, context classification and automatic volume control provided only part of the picture. To investigate system behaviour more thoroughly, we needed a structured way to record observations, contextual changes and control-related events during experimental sessions.
 
-This requirement led to the integration of the CEPA Event Recorder.
+This requirement led to the development and integration of the CEPA Event Recorder during September 2026.
 
 ## A Dedicated Observation Component
 
-The Event Recorder was introduced as a separate Python module, `cepa_observer.py`, integrated into the AdBuster PRO application.
+The Event Recorder was implemented as a separate Python module, `cepa_observer.py`, integrated into the AdBuster PRO experimental architecture.
 
-Its implementation can be identified in the experimental build labelled:
+Its purpose was to provide a dedicated observation mechanism, independent of the main audio-processing workflow.
 
-**FILE NR 15 — HYBRID STABILIZED FIXED v.2 — 25/09/2026**
-
-The main application imported and instantiated the recorder through:
-
-`from cepa_observer import CepaEventRecorder`
-
-`cepa_observer = CepaEventRecorder()`
-
-This established a separate observation component within the application architecture.
+Rather than treating system activity as a collection of isolated log messages, the recorder introduced a structured approach to collecting information for subsequent analysis.
 
 ## Designed Not to Interrupt the Main Process
 
@@ -39,28 +31,30 @@ The recorder therefore used an asynchronous architecture based on:
 - Aggregation of repetitive command-related events.
 - Session identifiers and UTC timestamps.
 
-The implementation also introduced queue limits and a mechanism for tracking dropped records.
+The implementation also included queue limits and a mechanism for tracking records that could not be accepted.
 
 The default database location was:
 
 `pro_data/cepa_behavior.sqlite3`
 
-The recorder's implementation defined an `observations` table for structured event storage.
+Recorded information was organised in a dedicated database table called `observations`.
 
-## What Was the Recorder Intended to Capture?
+This architecture allowed the application to separate event collection from database writing.
 
-The architecture provided a foundation for recording different categories of system activity, including:
+## What Could Be Observed?
+
+The recorder provided a foundation for collecting different categories of system activity, including:
 
 - Audio observations.
 - Advertisement detection events.
 - Contextual information.
 - Command-related events.
-- Dispatch results.
+- Command dispatch results.
 - Repeated event patterns.
 
-This information could support subsequent investigation of the relationships between detection, context, decisions and system actions.
+The collected information could support investigations into relationships between detection, context, decisions and system actions.
 
-Importantly, an issued command and a confirmed physical response from a television are not the same thing. The recorder could document software-side activity, but that alone did not establish that the television had changed its volume.
+An important distinction must be maintained: recording that a command was dispatched does not independently confirm that the television physically responded. Software activity and verified device behaviour are separate stages of the process.
 
 ## Why This Was Important for CEPA Logic
 
@@ -89,13 +83,19 @@ Keeping observation separate from decision-making helped preserve a clear distin
 
 This separation is particularly valuable when investigating stability and the possible influence of additional software components on real-time processing.
 
-## A Step Towards More Structured Research
+## From Detection to Structured Research
 
-The integration of the CEPA Event Recorder marked an important development in the experimental architecture of AdBuster PRO.
+The integration of the CEPA Event Recorder represented an important development in the experimental architecture of AdBuster PRO.
 
-It represented a move beyond immediate detection and reaction towards structured behavioural observation.
+It extended the research environment beyond immediate detection and reaction towards structured behavioural observation.
 
-The objective was not simply to collect more logs. It was to establish a basis for asking better research questions about how a system behaves, how its decisions relate to context and whether its actions are justified.
+The objective was not simply to collect more logs. It was to establish a basis for asking better research questions:
+
+Why did a particular event occur? How did the system interpret it? What action followed? Was that action appropriate? And did the system return to stable behaviour afterwards?
+
+These questions are central to investigating systems that must do more than simply detect events.
+
+They must also determine when a response is justified.
 
 **Detection is easy. Understanding whether a system should react is much harder.**
 
