@@ -1,4 +1,8 @@
-![Posts](AdBuster_AI_Agent.png)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/posts/AdBuster_AI_Agent.png"
+       alt="AdBuster AI Agent"
+       width="900">
+</p>
 
 # Building a Documentation Retrieval Agent for Engineering Research
 
