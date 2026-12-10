@@ -26,3 +26,7 @@ The objective is not simply to build a larger search engine, but to develop a lo
 This is an ongoing development effort. The next step is to stabilise the existing application, protect its knowledge databases and verify its current functionality before introducing the new research capabilities.
 
 **Research direction: From finding information to understanding evidence.**
+
+<br>
+
+© 2026 D.P-G. | AdBuster Research Labs, Dublin
