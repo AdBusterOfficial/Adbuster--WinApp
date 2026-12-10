@@ -26,6 +26,11 @@ An analysis of the available CEPA Logic documentation, examining how contextual 
 
 A working article exploring the distinction between event detection and contextual decision-making in the CEPA Logic concept.
 
+### 4. From Document Search to Research Intelligence
+[**From Document Search to Research Intelligence.md**](From%20Document%20Search%20to%20Research%20Intelligence.md) *(Unpubl.)*
+
+Explores the development direction of AdBuster Agent AI — from document retrieval towards research synthesis, source verification and evidence-based analysis.
+
 ---
 
 ## Research Status
