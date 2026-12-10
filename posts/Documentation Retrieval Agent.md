@@ -1,3 +1,5 @@
+![Posts](AdBuster_AI_Agent.png)
+
 # Building a Documentation Retrieval Agent for Engineering Research
 
 *An internal research tool developed alongside AdBuster PRO*
