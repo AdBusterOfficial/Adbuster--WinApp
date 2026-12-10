@@ -43,6 +43,7 @@ A collection of technical posts documenting engineering knowledge, research prin
 4. [CEPA Event Recorder — From System Operation to Behavioural Analysis](CEPA%20Event%20Recorder%20From%20System%20Operation%20to%20Behavioural%20Analysis.md) *(Unpubl.)*
 5. [Behind the Research — The Role of Working Drafts](Behind%20the%20Research%20-%20The%20Role%20of%20Working%20Drafts.md)
 6. [Two Databases, One Research Assistant — Separating Memory from Knowledge](Two%20Databases,%20One%20Research%20Assistant.md) *(Unpubl.)*
+7. [Building a Documentation Retrieval Agent for Engineering Research](Documentation%20Retrieval%20Agent.md) *(Unpubl.)*
 
 ## Publication Status
 
