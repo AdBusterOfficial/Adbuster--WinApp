@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="CEPA_Play_Demo.png" alt="CEPA Play Demo" width="700">
+  <img src="CEPA_Play_Demo.png" alt="CEPA Play Demo" width="800">
 </p>
 
 # Can You Think Like CEPA™?
