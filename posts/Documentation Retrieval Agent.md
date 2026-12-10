@@ -1,30 +1,53 @@
+# Building a Documentation Retrieval Agent for Engineering Research
 
-Most project documentation eventually becomes a collection of disconnected files.
+*An internal research tool developed alongside AdBuster PRO*
 
-Configuration notes end up in one document.
+Most engineering knowledge does not disappear.
 
-Implementation decisions in another.
+It becomes buried.
 
-Test results somewhere else.
+Project decisions are documented.
 
-The information exists, but finding the right piece of knowledge at the moment it becomes relevant becomes increasingly difficult.
+Experiments are recorded.
+
+Problems are solved.
+
+Parameters are adjusted.
+
+But months later, finding the reason behind a specific decision can be surprisingly difficult.
 
 As part of my work on AdBuster PRO, I have been experimenting with a local Documentation Retrieval Agent.
 
-Instead of searching folders and filenames, the agent searches concepts, identifies related technical fragments, ranks them by relevance, and returns the original sources together with their context.
+The idea is simple.
 
-One important distinction remains:
+Instead of manually searching folders, notes and technical documents, the system searches a local knowledge base and retrieves information related to a specific question.
 
-Finding a document is not the same as proving that a system behaves that way.
+The agent identifies relevant documentation fragments, ranks them by relevance and presents the original sources together with their context.
 
-Documentation can describe an idea.
+The interesting part is not the search itself.
 
-Logs can record an event.
+It is the separation between information retrieval and verification.
 
-Code determines what actually happens.
+A document can describe an intention.
 
-Keeping these layers separate allows project knowledge to be explored without confusing assumptions, design notes, observations, and verified behaviour.
+A configuration file can describe a setting.
 
-The goal is simple: transform scattered project information into searchable contextual knowledge.
+A log can describe an event.
+
+But none of these independently prove how a system actually behaved.
+
+That distinction becomes increasingly important as projects grow and knowledge becomes distributed across multiple sources.
+
+The objective is not to replace engineering judgement.
+
+The objective is to make project knowledge easier to find, easier to understand and harder to lose.
+
+One thing is becoming clear during the development of AdBuster PRO:
+
+**Creating knowledge is valuable.**
+
+**Being able to retrieve that knowledge months later may be even more valuable.**
+
+© 2026 D.P-G. | AdBuster Research Labs, Dublin
 
 #AI #SoftwareEngineering #KnowledgeManagement #Documentation #AdBusterPRO #CEPALogic
