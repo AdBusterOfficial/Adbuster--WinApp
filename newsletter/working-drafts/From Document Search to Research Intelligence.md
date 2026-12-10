@@ -27,6 +27,10 @@ This is an ongoing development effort. The next step is to stabilise the existin
 
 **Research direction: From finding information to understanding evidence.**
 
-<br>
+---
+
+**Document Status:** Unpublished — Internal Research Draft  
+**Project:** AdBuster Agent AI   
+**Author:** D.P-G
 
 © 2026 D.P-G. | AdBuster Research Labs, Dublin
