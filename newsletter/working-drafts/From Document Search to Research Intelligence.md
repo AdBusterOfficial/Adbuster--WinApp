@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/posts/AdBuster_AI_Agent.png"
+       alt="AdBuster AI Agent"
+       width="800">
+</p>
+
 # From Document Search to Research Intelligence
 ### The Next Step for Agent AI
 
