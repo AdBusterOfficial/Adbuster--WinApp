@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="CEPA_Decision_Lab.png" alt="CEPA Decision Lab" width="700">
+  <img src="CEPA_Decision_Lab.png" alt="CEPA Decision Lab" width="800">
 </p>
 
 # CEPA Decision Lab
