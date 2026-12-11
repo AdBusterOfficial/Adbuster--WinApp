@@ -4,9 +4,10 @@
 
 # CEPA Decision Lab
 
-## An Interactive Demonstration of Context-Aware Decision-Making
+*An Interactive Demonstration of Context-Aware Decision-Making*
 
-🔬 **[Open the CEPA Decision Lab](https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/think-like-cepa/decision-lab/)**
+🔬 **Open the CEPA Decision Lab**  
+https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/think-like-cepa/decision-lab/
 
 **CEPA Decision Lab** is an interactive educational prototype designed to explore how contextual information can influence decision-making beyond basic event detection.
 
