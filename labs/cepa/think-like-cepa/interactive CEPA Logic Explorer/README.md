@@ -1,6 +1,6 @@
 # Interactive CEPA Logic Explorer
 
-**[▶ OPEN THE LIVE INTERACTIVE DEMO](https://adbusterofficial.github.io/AdBuster--WinApp/labs/cepa/think-like-cepa/interactive%20CEPA%20Logic%20Explorer/)**
+**[▶ OPEN THE LIVE INTERACTIVE DEMO](https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/think-like-cepa/interactive%20CEPA%20Logic%20Explorer/)**
 
 An interactive introduction to CEPA Logic and its application in the AdBuster research environment.
 
