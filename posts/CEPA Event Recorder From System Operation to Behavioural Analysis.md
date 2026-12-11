@@ -1,4 +1,5 @@
 ![CEPA Event Recorder](../../../newsletter/Cepa_Event_Recorder_2.png)
+![CEPA Event Recorder](../newsletter/Cepa_Event_Recorder_2.png)
 
 # CEPA Event Recorder — From System Operation to Behavioural Analysis
 
