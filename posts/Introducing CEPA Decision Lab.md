@@ -1,4 +1,6 @@
-![CEPA Decision Lab](CEPA_Decision_Lab.png)
+<img src="../labs/cepa/think-like-cepa/decision-lab/CEPA_Decision_Lab.png"
+     alt="CEPA Decision Lab"
+     width="700">
 
 # Introducing CEPA Decision Lab
 
