@@ -44,6 +44,7 @@ A collection of technical posts documenting engineering knowledge, research prin
 5. [Behind the Research — The Role of Working Drafts](Behind%20the%20Research%20-%20The%20Role%20of%20Working%20Drafts.md)
 6. [Two Databases, One Research Assistant — Separating Memory from Knowledge](Two%20Databases,%20One%20Research%20Assistant.md) *(Unpubl.)*
 7. [Building a Documentation Retrieval Agent for Engineering Research](Documentation%20Retrieval%20Agent.md) *(Unpubl.)*
+8. [Introducing CEPA Decision Lab](Introducing%20CEPA%20Decision%20Lab.md)
 
 ## Publication Status
 
