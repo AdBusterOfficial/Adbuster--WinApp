@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="CEPA_Decision_Lab.png" alt="CEPA Decision Lab" width="700">
-</p>
+<img src="CEPA_Decision_Lab.png" alt="CEPA Decision Lab" width="700">
 
 # Introducing CEPA Decision Lab
 
