@@ -1,4 +1,4 @@
-**Introducing CEPA Decision Lab**
+# Introducing CEPA Decision Lab
 
 Most systems can detect events.
 
@@ -8,24 +8,34 @@ Much fewer systems can answer a harder question:
 
 A detected event may justify action, waiting for additional information, or no response at all.
 
-CEPA Decision Lab is an interactive demonstration exploring how context, relationships and changing conditions can influence a decision.
+**CEPA Decision Lab** is an interactive demonstration exploring how context, relationships and changing conditions can influence a decision.
 
-Three possible outcomes:
+## Three Possible Outcomes
 
-**ACT. WAIT. IGNORE.**
+- **ACT**
+- **WAIT**
+- **IGNORE**
 
-The idea behind the demonstration is simple:
+## Core Principle
 
 **Context Before Action.**
 
-Rather than asking *"What happened?"*, it asks:
+Rather than asking:
 
-**"Given the context, what should happen now?"**
+> *"What happened?"*
 
-🔬 Explore the interactive demonstration:
+it asks:
 
-https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/think-like-cepa/decision-lab/
+> **"Given the context, what should happen now?"**
 
-An independent research and development project by D.P-G.
+## Interactive Demonstration
+
+🔬 **[Explore the CEPA Decision Lab](https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/think-like-cepa/decision-lab/)**
+
+## About
+
+An independent research and development project by **D.P-G.**
+
+---
 
 #CEPALogic #DecisionMaking #SystemDesign #ContextAwareSystems #Engineering #Research
