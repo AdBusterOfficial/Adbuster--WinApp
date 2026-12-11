@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Interactive_CEPA_Logic_Explorer.png" alt="Interactive CEPA Logic Explorer" width="700">
+</p>
+
 # Interactive CEPA Logic Explorer
 
 **[▶ OPEN THE LIVE INTERACTIVE DEMO](https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/think-like-cepa/interactive%20CEPA%20Logic%20Explorer/)**
