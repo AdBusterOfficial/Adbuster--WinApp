@@ -43,6 +43,7 @@ Prefer listening to reading? Listen to AdBuster Research Notes on Spotify.
 ## 🔼 Upcoming Editions
 
 - **Coming Next** – Beyond Event Recording
+- Inside a Local Knowledge Agent
 
 
 --- 
