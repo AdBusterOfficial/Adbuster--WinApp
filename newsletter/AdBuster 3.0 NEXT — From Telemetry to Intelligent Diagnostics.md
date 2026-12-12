@@ -202,7 +202,7 @@ The supplied implementation includes several rule-based checks.
 
 **Repeated downward drift**
 
-If downward drift events reach at least 120 and significantly exceed upward drift events, the engine can suggest checking the input signal or calibration.
+If downward drift events reach at least 12 and significantly exceed upward drift events, the engine can suggest checking the input signal or calibration.
 
 **Repeated upward drift**
 
