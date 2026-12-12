@@ -42,7 +42,8 @@ Prefer listening to reading? Listen to AdBuster Research Notes on Spotify.
 
 ## 🔼 Upcoming Editions
 
-- **Coming Next** – Beyond Event Recording
+- **Coming Next** - AdBuster 3.0 NEXT — From Telemetry to Intelligent Diagnostics
+– Beyond Event Recording
 - Inside a Local Knowledge Agent
 
 
