@@ -714,8 +714,16 @@ A system whose behaviour can be inspected, understood and evaluated provides a m
 
 ---
 
-**AdBuster 3.0 NEXT**  
-Independent Research & Development  
-Dublin, Ireland
+## Project and Technical Documentation
+
+Explore the AdBuster research project, the CEPA Logic framework and related technical documentation.
+
+- **AdBuster 2.0 Prototype Website:** [AdBuster — Experimental Prototype](https://sites.google.com/view/adbuster-winapp)
+- **GitHub Repository:** [AdBuster — Project Documentation and Development](https://github.com/AdBusterOfficial/Adbuster--WinApp)
+- **LinkedIn Newsletter:** [AdBuster Research Notes](https://www.linkedin.com/newsletters/adbuster-research-notes-7515027727326916608/)
+
+I welcome conversations with engineers and researchers interested in reliable real-time systems, complex signal analysis, contextual decision-making and turning observations into evidence.
+
+---
 
 © 2026 D.P-G. | AdBuster Research Labs, Dublin
