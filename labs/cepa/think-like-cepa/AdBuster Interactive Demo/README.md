@@ -55,6 +55,18 @@ CEPA Logic (Contextual Event Pattern Analysis) is an independent concept under o
 
 ---
 
+## ▶️ AdBuster — From Detection to Action
+
+**Interactive Concept Demonstration**
+
+[**Launch Interactive Demo →**](https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/think-like-cepa/AdBuster%20Interactive%20Demo/)
+
+Explore a simulated AdBuster scenario illustrating the progression from microphone measurement and RMS analysis to event detection, an illustrated infrared command and the expected TV response.
+
+The demonstration uses simulated values and events. It does not access a microphone, control a television or transmit actual Broadlink infrared commands.
+
+---
+
 **AdBuster Research Labs**  
 Dublin, Ireland  
 © 2026 D.P-G.
