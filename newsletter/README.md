@@ -42,7 +42,7 @@ Prefer listening to reading? Listen to AdBuster Research Notes on Spotify.
 
 ## 🔼 Upcoming Editions
 
-- **Coming Next** – ?
+- **Coming Next** – Beyond Event Recording
 
 
 --- 
