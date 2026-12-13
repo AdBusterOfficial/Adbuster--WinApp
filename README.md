@@ -25,10 +25,10 @@
     <img src="https://img.shields.io/badge/RESEARCH_LABS-CEPA_&_Experiments-17263d?style=for-the-badge&labelColor=263953">
   </a>
   &nbsp;
-  <a href="newsletter/">
-    <img src="https://img.shields.io/badge/NEWSLETTER-Research_Articles-17263d?style=for-the-badge&labelColor=263953">
-  </a>
-</p>
+  # <a href="newsletter/">
+  #  <img src="https://img.shields.io/badge/NEWSLETTER-Research_Articles-17263d?style=for-the-badge&labelColor=263953">
+  #</a>
+#</p>
 
 <p align="center">
   <a href="posts/">
