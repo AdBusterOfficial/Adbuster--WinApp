@@ -1,1 +1,935 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
 
+<title>AdBuster Research Labs — R&D Branch</title>
+
+<style>
+:root {
+    --bg: #ffffff;
+    --panel: #f6f8fa;
+    --border: #d1d9e0;
+    --text: #1f2328;
+    --muted: #59636e;
+    --link: #0969da;
+    --hover: #f3f4f6;
+    --green: #1a7f37;
+    --orange: #9a6700;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.banner {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+
+.header {
+    display: block;
+    width: 100%;
+    margin: 0 auto 25px;
+}
+
+hr {
+    height: 1px;
+    border: 0;
+    background: var(--border);
+    margin: 28px 0;
+}
+
+h1 {
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 25px 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+h2 {
+    font-size: 23px;
+    font-weight: 600;
+    margin: 32px 0 14px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+}
+
+h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 25px 0 12px;
+}
+
+p {
+    margin: 12px 0;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+ul, ol {
+    padding-left: 28px;
+}
+
+li {
+    margin: 5px 0;
+}
+
+strong {
+    font-weight: 600;
+}
+
+code {
+    background: var(--panel);
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.intro {
+    color: var(--muted);
+}
+
+.notice {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--orange);
+    border-radius: 6px;
+    padding: 15px 18px;
+    margin: 20px 0;
+}
+
+.research-note {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--green);
+    border-radius: 6px;
+    padding: 15px 18px;
+    margin: 20px 0;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin: 18px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+th {
+    background: var(--panel);
+    font-weight: 600;
+    text-align: left;
+}
+
+th, td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: var(--hover);
+}
+
+.download-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 15px 0;
+}
+
+.screenshot {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin: 18px 0;
+}
+
+.metric-list {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 20px 14px 42px;
+}
+
+.roadmap-item {
+    margin: 20px 0;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.navigation a {
+    font-weight: 500;
+}
+
+.footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer img {
+    display: block;
+    width: 100%;
+    margin-top: 22px;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 18px 12px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .navigation {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+
+<img
+    class="banner"
+    src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/labs/Banner_NEW_Blue_labs.png"
+    alt="AdBuster Hardware Concept"
+>
+
+<img
+    class="header"
+    src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/header.png"
+    alt="AdBuster Research Labs"
+>
+
+<hr>
+
+<h1>AdBuster Research Labs — R&amp;D Branch</h1>
+
+<p class="intro">
+This directory contains research-only materials used during development
+and prototyping of the offline AdBuster machine learning pipeline.
+</p>
+
+<div class="notice">
+<strong>Research status:</strong><br>
+Nothing in this folder is part of the main AdBuster PRO application.
+</div>
+
+<p>
+The image above is a <strong>fictional hardware concept</strong> —
+a futuristic vision of how AdBuster could look as a dedicated
+CEPA-powered device.
+</p>
+
+<hr>
+
+<!-- CEPA BEHAVIOUR EXAMPLES -->
+
+<h2>🎧 CEPA Behaviour Examples</h2>
+
+<p>
+The AdBuster lab also contains behaviour previews showing how
+CEPA PRO reacts in real time:
+</p>
+
+<h3>📘 CEPA Logic PRO — Three Core Components</h3>
+
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+    <th>Component</th>
+    <th>Description</th>
+    <th>Logic Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+    <td>Pattern Analysis</td>
+    <td>Recognizes signal behaviour patterns</td>
+    <td>Interpretation</td>
+</tr>
+<tr>
+    <td>Signal Flow (v13)</td>
+    <td>Processes signal through CEPA layers</td>
+    <td>Architecture</td>
+</tr>
+<tr>
+    <td>Behaviour Flow</td>
+    <td>Executes real-time CEPA decisions</td>
+    <td>Operations</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<ul>
+<li><a href="./CEPA_ads_behaviour.md">CEPA_ads_behaviour</a></li>
+<li><a href="./AD_mode_logic.md">AD_mode_logic</a></li>
+<li><a href="./fallback_logic.md">fallback_logic</a></li>
+<li><a href="./mode_ML-Auto_on.md">mode_ML-Auto_on</a></li>
+<li><a href="./CEPA_music_behaviour.md">CEPA_music_behaviour</a></li>
+<li><a href="./CEPA_dialog_behaviour.md">CEPA_dialog_behaviour</a></li>
+<li><a href="./music_mode_logic.md">music_mode_logic</a></li>
+<li><a href="./CEPA_normal_behaviour.md">CEPA_normal_behaviour</a></li>
+<li><a href="./cepa/human_volume_logic.md">human_volume_logic</a></li>
+<li><a href="./cepa/CEPA_Foundations.md">CEPA_Foundations</a></li>
+<li><a href="./cepa/CEPA_Reaction_Margin_Evolution.md">CEPA_Reaction_Margin_Evolution</a></li>
+<li><a href="./cepa/CEPA_Truth_Validation.md">CEPA_Truth_Validation</a></li>
+<li><a href="./cepa/CEPA_Behaviour_Scenarios.md">CEPA_Behaviour_Scenarios</a></li>
+<li><a href="./cepa/CEPA_vs_DSP.md">CEPA vs DSP — Fundamental Difference</a></li>
+<li><a href="./hybrid/CEPA%20Logic-Signal%20Flow_v13%20Hybrid.md">CEPA Logic — Signal Flow (v13 Hybrid)</a></li>
+<li><a href="./hybrid/CEPA_Pattern_Analysis.md">CEPA_Pattern_Analysis</a></li>
+<li><a href="./cepa/CEPA_EVENT_RECORDER.md">CEPA Event Recorder</a></li>
+</ul>
+
+<h3>🔵 Core Research Files</h3>
+
+<p>
+The core research files contain the main DSP/ML prototypes used during
+development of the offline AdBuster pipeline, including training
+workflows, feature extraction logic, model evaluation, and CEPA PRO
+decision-flow experiments.
+</p>
+
+<ul>
+<li><a href="./training_pipeline.md">training_pipeline</a></li>
+<li><a href="./model.md">model</a></li>
+<li><a href="./ad_detection_upgrade.md">ad_detection_upgrade</a></li>
+<li><a href="./CEPA_PRO_Overview.md">CEPA_PRO_Overview</a></li>
+<li><a href="./Behaviour_Zones.md">Behaviour_Zones</a></li>
+<li><a href="./CEPA_RealTimeDecision_v2.md">CEPA_RealTimeDecision_v2</a></li>
+<li><a href="./real-time-flow.md">real-time-flow</a></li>
+<li><a href="./model_feature_reduction.md">model_feature_reduction</a></li>
+<li><a href="./ML_CEPA_Synchronization.md">ML_CEPA_Synchronization</a></li>
+<li><a href="./AdBuster_PRO_Overview.md">AdBuster_PRO_Overview</a></li>
+<li><a href="./hybrid/AdBuster_Hybrid_Engine_v13.md">AdBuster_Hybrid_Engine_v13</a></li>
+<li><a href="./hybrid/System_Report_13-09-2026.md">System_Report_13-09-2026</a></li>
+<li><a href="./hybrid/CEPA_Context_Aware_Engine.md">CEPA_Context_Aware_Engine</a></li>
+<li><a href="./hybrid/AdBuster_Engine_Technical_Overview.md">AdBuster_Engine_Technical_Overview</a></li>
+<li><a href="./From_DSP_To_CEPA.md">From_DSP_To_CEPA</a></li>
+</ul>
+
+<h3>📦 Other Markdown Files</h3>
+
+<ul>
+<li><a href="./README.md">README</a></li>
+</ul>
+
+<hr>
+
+<!-- BEHAVIOUR FLOW -->
+
+<h2>📘 CEPA Behaviour Flow (v13 Hybrid)</h2>
+
+<p>
+The table below summarizes the internal behaviour pipeline used by
+CEPA Logic PRO. It describes how each stage contributes to stable,
+human-like loudness control.
+</p>
+
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+    <th>Stage</th>
+    <th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+    <td>Audio Input</td>
+    <td>Captures real-time amplitude and converts it into a normalized GUI level.</td>
+</tr>
+<tr>
+    <td>Context Detection</td>
+    <td>Identifies playback type (AD / Music / Normal) and sets behavioural flags.</td>
+</tr>
+<tr>
+    <td>CEPA FIRST</td>
+    <td>Primary decision layer; executes immediate corrections when triggers fire.</td>
+</tr>
+<tr>
+    <td>Anti-Drift</td>
+    <td>Prevents slow upward loudness drift; maintains long-term stability.</td>
+</tr>
+<tr>
+    <td>Threshold Correction</td>
+    <td>Adjusts sensitivity based on long-term averages; disabled during ADS/music.</td>
+</tr>
+<tr>
+    <td>Fallback</td>
+    <td>Secondary safety layer; reacts when other modules are idle.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<hr>
+
+<!-- DATASET -->
+
+<h2>📄 Research Dataset — <code>data.csv</code></h2>
+
+<p>
+<code>data.csv</code> is a MFCC-based feature dataset generated from
+a small, controlled set of audio samples (AD vs NORMAL).
+</p>
+
+<div class="download-box">
+<strong>Download:</strong><br>
+<a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/data.csv">
+📦 data.csv
+</a>
+</div>
+
+<p>It exists solely for:</p>
+
+<ul>
+<li>validating MFCC feature stability,</li>
+<li>testing RandomForest behavior,</li>
+<li>demonstrating the offline DSP → ML workflow,</li>
+<li>serving as a baseline for future dataset expansion.</li>
+</ul>
+
+<p><strong>This is not production data.</strong></p>
+
+<hr>
+
+<!-- MODEL -->
+
+<h2>🧠 Research Model — <code>ad_detector.pkl</code></h2>
+
+<p>
+<code>ad_detector.pkl</code> is a research-only RandomForest model
+trained inside the offline AdusterML pipeline.
+</p>
+
+<p>It was generated using:</p>
+
+<ul>
+<li>29 MFCC-based audio features</li>
+<li>a 300-tree RandomForest (depth-limited, bootstrap-stable)</li>
+<li>a controlled AD/NORMAL dataset</li>
+</ul>
+
+<div class="download-box">
+<strong>Download:</strong><br>
+<a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/ad_detector.pkl">
+📦 ad_detector.pkl
+</a>
+</div>
+
+<p>
+This model is <strong>not</strong> used in AdBuster PRO.
+It serves only as a prototype for testing binary audio classification
+and future multi-class logic.
+</p>
+
+<hr>
+
+<!-- DATA GENERATION -->
+
+<h2>⚙️ How <code>data.csv</code> Was Generated</h2>
+
+<p>
+The dataset was created entirely offline inside AdusterML using
+the following workflow:
+</p>
+
+<ol>
+<li>Recording short audio samples (AD and NORMAL conditions)</li>
+<li>Extracting 29 MFCC-based features from each sample</li>
+<li>Normalizing and structuring the feature vectors</li>
+<li>Exporting all processed samples into a single <code>data.csv</code> file</li>
+</ol>
+
+<p>
+This CSV serves as the input for training the research RandomForest
+model (<code>ad_detector.pkl</code>).
+</p>
+
+<hr>
+
+<!-- LIMITATIONS -->
+
+<h2>⚠️ Limitations</h2>
+
+<ul>
+<li>The dataset is small and controlled (AD vs NORMAL only)</li>
+<li>The model is not optimized for real-world audio variability</li>
+<li>It is not intended for production use inside AdBuster PRO</li>
+<li>It serves only as a baseline for future multi-class audio logic</li>
+</ul>
+
+<hr>
+
+<!-- FUTURE RESEARCH -->
+
+<h2>🔭 Future Research Directions</h2>
+
+<ul>
+<li>Expanding the dataset with more diverse audio conditions</li>
+<li>Adding multi-class classification (music, speech, noise, AD types)</li>
+<li>Testing alternative feature spaces (spectral contrast, chroma, tonnetz)</li>
+<li>Evaluating lightweight models for real-time inference</li>
+</ul>
+
+<hr>
+
+<!-- CEPA ROADMAP -->
+
+<h3>🧩 CEPA Logic Roadmap</h3>
+
+<p>
+Future development of CEPA focuses on expanding the behaviour engine
+with richer decision rules, adaptive stability thresholds, extended
+behaviour zones and improved context interpretation. Additional
+research will explore dynamic stability evaluation, trend-based signal
+movement analysis, context-aware decision pathways and more granular
+fallback intelligence. CEPA does not learn from data, but its behaviour
+engine grows through refined logic and tighter integration with future
+multi-class classifiers.
+</p>
+
+<hr>
+
+<!-- RESEARCH SUMMARY -->
+
+<h2>🧪 Research Summary</h2>
+
+<p>
+An offline ML pipeline was developed for AdBuster PRO — covering the
+full workflow from raw audio samples to a fully trained RandomForest model.
+</p>
+
+<p>The workflow includes:</p>
+
+<ul>
+<li>audio recording</li>
+<li>MFCC feature extraction</li>
+<li>CSV dataset generation</li>
+<li>RandomForest model training</li>
+<li>model export (<code>ad_detector.pkl</code>)</li>
+</ul>
+
+<p>Initial evaluation shows:</p>
+
+<ul class="metric-list">
+<li><strong>87% accuracy</strong></li>
+<li><strong>0.87 weighted F1-score</strong></li>
+<li><strong>perfect recall for AD detection</strong></li>
+</ul>
+
+<p>
+These results confirm that the MFCC feature space and RandomForest
+decision paths form a stable baseline for future research.
+</p>
+
+<hr>
+
+<!-- SCREENSHOT -->
+
+<h2>📷 Research Screenshot</h2>
+
+<img
+    class="screenshot"
+    src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/labs/AdusterML_data_builder.png"
+    alt="AdusterML Data Builder"
+>
+
+<hr>
+
+<!-- METRICS -->
+
+<h2>🔍 Why Metrics Differ Between Runs</h2>
+
+<p>
+This section explains why evaluation results may differ from the
+metrics shown in the upgrade analysis:
+</p>
+
+<ul>
+<li><a href="./ad_detection_upgrade.md">AD Detection Upgrade</a></li>
+</ul>
+
+<p>
+Small research datasets naturally produce fluctuating accuracy and
+F1-scores between runs, especially when AD and NORMAL classes are
+imbalanced or highly variable.
+</p>
+
+<h3>🔹 1. Small Dataset Sensitivity</h3>
+
+<p>
+With limited samples, even minor changes in train/test splits can
+significantly affect metrics. Small datasets do not represent full
+real-world variability, so results fluctuate more than in large-scale
+ML pipelines.
+</p>
+
+<h3>🔹 2. Random Train/Test Splits</h3>
+
+<p>
+Each evaluation uses a different random split unless explicitly fixed.
+This changes:
+</p>
+
+<ul>
+<li>how many AD samples land in training vs testing</li>
+<li>how many NORMAL samples land in training vs testing</li>
+<li>the balance between classes</li>
+</ul>
+
+<p><strong>Different splits → different metrics.</strong></p>
+
+<h3>🔹 3. Class Difficulty Differences</h3>
+
+<p>
+The AD class is more uniform and has stronger MFCC signatures.
+The NORMAL class is more diverse and harder to model.
+</p>
+
+<p>This naturally leads to:</p>
+
+<ul>
+<li><strong>higher AD precision/recall</strong></li>
+<li><strong>lower NORMAL precision/recall</strong></li>
+<li>overall accuracy shifting depending on class distribution in the test set</li>
+</ul>
+
+<h3>🔹 4. RandomForest Variability</h3>
+
+<p>RandomForest uses:</p>
+
+<ul>
+<li>bootstrap sampling</li>
+<li>random feature selection</li>
+<li>tree-level randomness</li>
+</ul>
+
+<p>
+Even with the same dataset, the ensemble can produce slightly
+different decision boundaries between runs.
+</p>
+
+<h3>🔹 5. MFCC Feature Variability</h3>
+
+<p>MFCC features are stable but still sensitive to:</p>
+
+<ul>
+<li>sample length</li>
+<li>noise floor</li>
+<li>slight differences in preprocessing</li>
+</ul>
+
+<p>
+This can shift decision paths in the RandomForest.
+</p>
+
+<hr>
+
+<h2>🔹 Summary</h2>
+
+<p>Differences such as:</p>
+
+<ul>
+<li><strong>87% → 80% accuracy</strong></li>
+<li><strong>0.87 → 0.80 weighted F1-score</strong></li>
+<li>class-level changes (AD 0.83 vs NORMAL 0.74)</li>
+</ul>
+
+<p>
+are <strong>normal and expected</strong> for a small research dataset.
+They do not indicate a problem with the model — they simply reflect
+the statistical nature of ML evaluation at early R&amp;D stages.
+</p>
+
+<hr>
+
+<!-- PURPOSE -->
+
+<h2>📌 Purpose of this folder</h2>
+
+<p>
+The <code>labs/</code> directory is a sandbox for experimentation, used to:
+</p>
+
+<ul>
+<li>test offline DSP/ML workflows,</li>
+<li>validate feature extraction logic,</li>
+<li>prototype future multi-class audio detection,</li>
+<li>store temporary research artifacts.</li>
+</ul>
+
+<p>
+This folder contains research artifacts only and is not part of the
+AdBuster PRO WinApp release.
+</p>
+
+<hr>
+
+<!-- PROTOTYPE DOWNLOAD -->
+
+<h2>📦 Prototype Download — AdBuster v2.0</h2>
+
+<p>
+The standalone AdBuster prototype (v2.0) is available as a public
+release containing the early build and open technical documentation:
+</p>
+
+<div class="download-box">
+<strong>➡️
+<a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/releases/tag/v2.0">
+AdBuster v2.0 Prototype Release
+</a>
+</strong>
+</div>
+
+<p>
+This version includes the prototype application and non-proprietary
+documentation used during early development.
+</p>
+
+<hr>
+
+<p>
+© 2026 — D.P-G &amp; AdBuster Team Dublin. All rights reserved.
+</p>
+
+<hr>
+
+<!-- CEPA V3 ROADMAP -->
+
+<h2>🚀 CEPA v3.0 Product Roadmap</h2>
+
+<p><em>
+The following roadmap outlines long-term, future-facing directions
+for CEPA development beyond the current AdBuster PRO architecture.
+</em></p>
+
+<div class="roadmap-item">
+<h3>1. Behaviour Engine 2.0</h3>
+<p>
+CEPA evolves from simple rule-based logic into a fully adaptive
+behaviour engine. It introduces micro-zones, dynamic stability
+thresholds and context-aware interpretation of signal conditions,
+enabling precise real-time behaviour control.
+</p>
+</div>
+
+<div class="roadmap-item">
+<h3>2. Adaptive Behaviour Zones</h3>
+<p>
+CEPA dynamically adjusts the boundaries between behaviour zones
+based on signal trends, temporal history, classification context and
+intensity of changes. Adaptive micro-zones reduce false triggers and
+improve decision accuracy in stable, chaotic and borderline scenarios.
+</p>
+</div>
+
+<div class="roadmap-item">
+<h3>3. Multi-Class Behaviour Intelligence</h3>
+<p>
+CEPA v3.0 responds to multiple audio classes beyond AD/NORMAL,
+including speech, music, noise and AD-types. Each class receives its
+own behaviour pathway, allowing more intelligent and context-specific
+reactions.
+</p>
+</div>
+
+<div class="roadmap-item">
+<h3>4. Temporal Memory Window</h3>
+<p>
+CEPA incorporates a short temporal memory window (1–2 seconds),
+enabling decisions based on signal trends rather than single frames.
+This significantly improves stability and reduces false activations.
+</p>
+</div>
+
+<div class="roadmap-item">
+<h3>5. Trend-Based Stability System</h3>
+<p>
+CEPA evaluates the direction of signal movement—rising, falling or
+chaotic—to refine stability assessment. Trend-based logic allows
+more adaptive and responsive behaviour in dynamic audio environments.
+</p>
+</div>
+
+<div class="roadmap-item">
+<h3>6. Signal-Movement Analysis</h3>
+<p>
+CEPA v3.0 understands signal dynamics such as jumps, fluctuations
+and micro-changes. This deeper movement analysis enhances precision
+in real-time behaviour control, especially under challenging acoustic
+conditions.
+</p>
+</div>
+
+<div class="roadmap-item">
+<h3>7. Context-Aware Decision Pathways</h3>
+<p>
+CEPA adapts its behaviour based on contextual scenarios: long AD
+segments, short bursts, speech presence, music background, noise
+interference or borderline AD. Each scenario triggers a dedicated
+decision pathway.
+</p>
+</div>
+
+<div class="roadmap-item">
+<h3>8. Fallback Intelligence</h3>
+<p>
+When classification is uncertain or the signal becomes chaotic,
+CEPA activates intelligent fallback behaviours. This increases
+robustness and ensures predictable system responses under difficult
+conditions.
+</p>
+</div>
+
+<div class="roadmap-item">
+<h3>9. Full Integration with AdBuster PRO</h3>
+<p>
+CEPA v3.0 becomes the central behaviour engine of AdBuster PRO,
+orchestrating stability, reactions, filtering and logic in real time.
+It transforms CEPA from a standalone module into a fully integrated
+decision system.
+</p>
+</div>
+
+<hr>
+
+<!-- PODCAST -->
+
+<h2>🔊 AdBuster PRO — Technical Podcast Series</h2>
+
+<p><strong>YouTube Playlist</strong><br>
+<a href="https://tinyurl.com/45m4uwdf">
+AdBuster PRO — YouTube
+</a>
+</p>
+
+<p><strong>Spotify</strong><br>
+<a href="https://open.spotify.com/show/51ElzhLJe01hzCwZXciK8w">
+AdBuster PRO — Spotify
+</a>
+</p>
+
+<p>
+This podcast covers the full AdBuster 2.0 PRO process, including
+ML audio understanding, CEPA decision logic, real-time loudness
+stabilization, and more.
+</p>
+
+<hr>
+
+<!-- NAVIGATION -->
+
+<nav class="navigation">
+
+<a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter">
+← Go to Newsletter
+</a>
+
+<a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki">
+← Go to CEPA Logic Wiki
+</a>
+
+<a href="https://github.com/AdBusterOfficial/Adbuster--WinApp">
+← Go to AdBuster PRO Repository
+</a>
+
+</nav>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<p>
+© 2026 — <strong>D.P-G &amp; AdBuster Team Dublin. All rights reserved.</strong>
+</p>
+
+<img
+    src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png"
+    alt="Footer"
+>
+
+</footer>
+
+</div>
+
+</body>
+</html>
+```
