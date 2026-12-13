@@ -10,36 +10,28 @@
 
 <br>
 
-
 <p align="center">
-    <img src="https://github.com/user-attachments/assets/9af9e7e2-2091-43f6-bb97-bdb2a31181e1" width="200">
-</p>
-
-
-<h2 align="center">Explore the AdBuster Project</h2>
-
-<p align="center">
-  <a href="https://adbusterofficial.github.io/Adbuster--WinApp/demos/">
+  <a href="demos/">
     <img src="https://img.shields.io/badge/DEMOS-Video_Demonstrations-17263d?style=for-the-badge&labelColor=263953">
   </a>
   &nbsp;
-  <a href="https://adbusterofficial.github.io/Adbuster--WinApp/docs/">
+  <a href="docs/">
     <img src="https://img.shields.io/badge/DOCUMENTATION-Technical_Resources-17263d?style=for-the-badge&labelColor=263953">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://adbusterofficial.github.io/Adbuster--WinApp/labs/">
+  <a href="labs/">
     <img src="https://img.shields.io/badge/RESEARCH_LABS-CEPA_&_Experiments-17263d?style=for-the-badge&labelColor=263953">
   </a>
   &nbsp;
-  <a href="https://adbusterofficial.github.io/Adbuster--WinApp/newsletter/">
+  <a href="newsletter/">
     <img src="https://img.shields.io/badge/NEWSLETTER-Research_Articles-17263d?style=for-the-badge&labelColor=263953">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://adbusterofficial.github.io/Adbuster--WinApp/posts/">
+  <a href="posts/">
     <img src="https://img.shields.io/badge/POSTS-Project_Publications-17263d?style=for-the-badge&labelColor=263953">
   </a>
 </p>
