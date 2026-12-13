@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -253,12 +252,67 @@ tbody tr:hover {
         gap: 12px;
     }
 }
+
+
+/* Markdown article view — same GitHub-style presentation as Posts and Demos */
+#article-view {
+    display: none;
+    margin-top: 25px;
+}
+#article-content { overflow-wrap: break-word; }
+#article-content img { max-width: 100%; height: auto; }
+#article-content pre {
+    overflow-x: auto;
+    padding: 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+#article-content pre code { padding: 0; background: transparent; }
+#article-content blockquote {
+    margin-left: 0;
+    padding: 2px 18px;
+    border-left: 4px solid var(--border);
+    color: var(--muted);
+}
+#article-content table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+#article-content th, #article-content td {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+}
+#article-content hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+}
+.back-button {
+    display: inline-block;
+    margin-bottom: 22px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--link);
+    font-weight: 500;
+}
+.back-button:hover {
+    background: var(--panel);
+    text-decoration: none;
+}
+
 </style>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 
 <body>
 
 <div class="container">
+
+<div id="main-page">
 
 <!-- HEADER -->
 
@@ -913,6 +967,13 @@ stabilization, and more.
 
 </nav>
 
+</div><!-- end main-page -->
+
+<div id="article-view">
+    <a href="#" class="back-button" id="back-button">← Back to Research Labs</a>
+    <div id="article-content"></div>
+</div>
+
 <!-- FOOTER -->
 
 <footer class="footer">
@@ -930,6 +991,121 @@ stabilization, and more.
 
 </div>
 
+
+<script>
+const mainPage = document.getElementById("main-page");
+const articleView = document.getElementById("article-view");
+const articleContent = document.getElementById("article-content");
+const pageFooter = document.querySelector(".footer");
+
+function showMainPage() {
+    articleView.style.display = "none";
+    mainPage.style.display = "block";
+    pageFooter.style.display = "block";
+    window.scrollTo(0, 0);
+}
+
+async function openArticle(file, updateHistory = true) {
+    try {
+        const articleURL = new URL(file, window.location.href);
+        if (articleURL.origin !== window.location.origin ||
+            !articleURL.pathname.toLowerCase().endsWith(".md")) {
+            throw new Error("Invalid Markdown article path.");
+        }
+
+        articleContent.innerHTML = "<p>Loading article...</p>";
+        mainPage.style.display = "none";
+        articleView.style.display = "block";
+        pageFooter.style.display = "none";
+
+        const response = await fetch(articleURL.href);
+        if (!response.ok) {
+            throw new Error("Article could not be loaded: " + response.status);
+        }
+        const markdown = await response.text();
+        if (typeof marked === "undefined") {
+            throw new Error("Markdown renderer could not be loaded.");
+        }
+
+        articleContent.innerHTML = marked.parse(markdown);
+
+        // Images and relative links are resolved from the actual Markdown file,
+        // including files located in cepa/ and hybrid/ subfolders.
+        articleContent.querySelectorAll("img[src]").forEach(img => {
+            img.src = new URL(img.getAttribute("src"), articleURL).href;
+        });
+
+        articleContent.querySelectorAll("a[href]").forEach(link => {
+            const href = link.getAttribute("href");
+            if (!href || href.startsWith("#")) return;
+
+            const targetURL = new URL(href, articleURL);
+            if (targetURL.origin === window.location.origin &&
+                targetURL.pathname.toLowerCase().endsWith(".md")) {
+                link.addEventListener("click", event => {
+                    event.preventDefault();
+                    openArticle(targetURL.href);
+                });
+            } else {
+                link.href = targetURL.href;
+            }
+        });
+
+        if (updateHistory) {
+            const basePath = new URL(".", window.location.href).pathname;
+            const relativePath = articleURL.pathname.startsWith(basePath)
+                ? articleURL.pathname.slice(basePath.length)
+                : articleURL.pathname;
+            const hash = "#" + encodeURIComponent(relativePath);
+            history.pushState({ article: articleURL.href }, "", hash);
+        }
+        window.scrollTo(0, 0);
+    } catch (error) {
+        articleContent.innerHTML = "<h2>Unable to load article</h2><p>" +
+            error.message + "</p>";
+        mainPage.style.display = "none";
+        articleView.style.display = "block";
+        pageFooter.style.display = "none";
+    }
+}
+
+// Open every Markdown link on the Labs index, including nested paths.
+mainPage.querySelectorAll('a[href]').forEach(link => {
+    const href = link.getAttribute("href");
+    if (!href) return;
+    const targetURL = new URL(href, window.location.href);
+    if (targetURL.origin === window.location.origin &&
+        targetURL.pathname.toLowerCase().endsWith(".md")) {
+        link.addEventListener("click", event => {
+            event.preventDefault();
+            openArticle(targetURL.href);
+        });
+    }
+});
+
+document.getElementById("back-button").addEventListener("click", event => {
+    event.preventDefault();
+    history.pushState({}, "", window.location.pathname);
+    showMainPage();
+});
+
+window.addEventListener("popstate", event => {
+    if (event.state && event.state.article) {
+        openArticle(event.state.article, false);
+    } else {
+        showMainPage();
+    }
+});
+
+// Direct links preserve the complete relative path (including subfolders).
+const initialHash = window.location.hash;
+if (initialHash) {
+    const file = decodeURIComponent(initialHash.substring(1));
+    if (file.toLowerCase().endsWith(".md")) {
+        openArticle(new URL(file, window.location.href).href, false);
+    }
+}
+</script>
+
 </body>
 </html>
-```
