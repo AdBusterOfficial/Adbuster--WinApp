@@ -143,6 +143,7 @@ All processing remains on your PC. No data is uploaded.
 
 The **CEPA Logic Wiki** documents the framework's concepts, methodology, design principles, processing models, case studies, publications, and ongoing research.
 
+---
 
 📖 [Explore the CEPA Logic Wiki →](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki)
 
@@ -156,19 +157,7 @@ Explore CEPA Logic through 10 interactive educational scenarios.
 
 <sub>Educational demonstration. Scenarios and outcomes are illustrative and do not represent a validated CEPA implementation.</sub>
 
----
-
----
-▶️ [Explore the AdBuster Interactive Demo →](https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/think-like-cepa/)
-
-🎬 **AdBuster — From Detection to Action**
-
-Watch a simulated real-world scenario showing how AdBuster can detect a loud advertisement and illustrate an automated response.
-
-📂 [View Demo Files in the Repository](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/labs/cepa/think-like-cepa)
-
-<sub>Demonstration uses simulated values and events. It does not access a microphone, control a television or transmit actual 
-
+ 
 ## 🧮 Why AdBuster Exists
 
 Television audio has suffered from the same problems for decades:
