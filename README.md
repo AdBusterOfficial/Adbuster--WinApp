@@ -10,11 +10,7 @@
 
 <br>
 
-<p align="center">
-  <a href="https://adbusterofficial.github.io/Adbuster--WinApp/demos/">
-    <img src="https://img.shields.io/badge/DEMOS-Video_Demonstrations-17263d?style=for-the-badge&labelColor=263953">
-  </a>
-</p>
+
 
 <h1 align="center">AdBuster 2.0 PRO – TV Volume Stabilizer</h1>
 
