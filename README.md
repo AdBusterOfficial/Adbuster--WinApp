@@ -1287,7 +1287,7 @@ Repository: <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/m
 
 🔵 [Audio‑ML Training Pipeline](labs/training_pipeline.md)  
 🟣 [Model & Dataset Overview](labs/model.md)  
-🟠 [Research Labs Overview](labs/README.md)  
+🟠 [Research Labs Overview](labs/)  
 🟡 [AD Detection Upgrade](labs/ad_detection_upgrade.md)  
 🔴 [CEPA PRO Overview](labs/CEPA_PRO_Overview.md)  
 🟢 [Behaviour Zones](labs/Behaviour_Zones.md)  
