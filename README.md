@@ -153,7 +153,7 @@ Explore CEPA Logic through 10 interactive educational scenarios.
 
 **[▶ Play the Interactive Demo](https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/think-like-cepa/)**
 
-[View demo files in the repository](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/labs/cepa/think-like-cepa)
+[View Demo Files in the Repository](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/labs/cepa/think-like-cepa)
 
 <sub>Educational demonstration. Scenarios and outcomes are illustrative and do not represent a validated CEPA implementation.</sub>
 
