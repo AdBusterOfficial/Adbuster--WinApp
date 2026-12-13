@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AdBuster &amp; CEPA — Posts</title>
 
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
 <style>
 * {
     box-sizing: border-box;
@@ -102,6 +104,45 @@ hr {
     margin-top: 18px;
 }
 
+#article-view {
+    display: none;
+    margin-top: 25px;
+}
+
+#article-view img {
+    max-width: 100%;
+    height: auto;
+}
+
+#article-view pre {
+    overflow-x: auto;
+    padding: 16px;
+    background: #f6f8fa;
+    border-radius: 6px;
+}
+
+#article-view table {
+    border-collapse: collapse;
+    width: 100%;
+    display: block;
+    overflow-x: auto;
+}
+
+#article-view th,
+#article-view td {
+    border: 1px solid #d1d9e0;
+    padding: 8px 12px;
+}
+
+.back-button {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 8px 14px;
+    border: 1px solid #d1d9e0;
+    border-radius: 6px;
+    color: #0969da;
+}
+
 @media (max-width: 600px) {
     body {
         padding: 20px 14px;
@@ -120,6 +161,8 @@ hr {
 
 <body>
 <div class="container">
+
+<div id="main-page">
 
 <img class="header-image" src="./Posts.png" alt="Posts">
 
@@ -155,12 +198,12 @@ The objective is to maintain an organised record of shorter publications that co
 <h2>Relationship to Other Documentation</h2>
 
 <ul>
-<li><a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/posts"><code>posts/</code></a> — Short publications and technical updates.</li>
-<li><a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter"><code>newsletter/</code></a> — Longer technical articles and research-oriented publications.</li>
-<li><a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter/working-drafts"><code>newsletter/working-drafts/</code></a> — Draft newsletter articles and publications currently being developed.</li>
-<li><a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/labs"><code>labs/</code></a> — Experimental implementations, prototypes and technical investigations.</li>
-<li><a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/demos"><code>demos/</code></a> — Demonstrations, videos and practical examples.</li>
-<li><a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/docs"><code>docs/</code></a> — Project documentation and reference material.</li>
+<li><a href="../posts/">posts/</a> — Short publications and technical updates.</li>
+<li><a href="../newsletter/">newsletter/</a> — Longer technical articles and research-oriented publications.</li>
+<li><a href="../newsletter/working-drafts/">newsletter/working-drafts/</a> — Draft newsletter articles and publications currently being developed.</li>
+<li><a href="../labs/">labs/</a> — Experimental implementations, prototypes and technical investigations.</li>
+<li><a href="../demos/">demos/</a> — Demonstrations, videos and practical examples.</li>
+<li><a href="../docs/">docs/</a> — Project documentation and reference material.</li>
 </ul>
 
 <hr>
@@ -174,25 +217,32 @@ A collection of technical posts documenting engineering knowledge, research prin
 <h2>Contents</h2>
 
 <ol>
-<li><a href="./Engineering%20Research%20Memory.md">Engineering Research Memory</a></li>
-<li><a href="./From%20Project%20Documentation%20to%20Engineering%20Knowledge.md">From Project Documentation to Engineering Knowledge</a></li>
-<li><a href="./Beyond%20Detection%20%E2%80%94%20Understanding%20Meaning%20Before%20Action.md">Beyond Detection: Understanding Meaning Before Action</a></li>
-<li><a href="./CEPA%20Event%20Recorder%20From%20System%20Operation%20to%20Behavioural%20Analysis.md">CEPA Event Recorder — From System Operation to Behavioural Analysis</a></li>
-<li><a href="./Behind%20the%20Research%20-%20The%20Role%20of%20Working%20Drafts.md">Behind the Research — The Role of Working Drafts</a></li>
-<li><a href="./Two%20Databases,%20One%20Research%20Assistant.md">Two Databases, One Research Assistant — Separating Memory from Knowledge</a> <span class="status">(Unpubl.)</span></li>
-<li><a href="./Documentation%20Retrieval%20Agent.md">Building a Documentation Retrieval Agent for Engineering Research</a> <span class="status">(Unpubl.)</span></li>
-<li><a href="./Introducing%20CEPA%20Decision%20Lab.md">Introducing CEPA Decision Lab</a></li>
+<li><a href="./Engineering%20Research%20Memory.md" class="article-link">Engineering Research Memory</a></li>
+<li><a href="./From%20Project%20Documentation%20to%20Engineering%20Knowledge.md" class="article-link">From Project Documentation to Engineering Knowledge</a></li>
+<li><a href="./Beyond%20Detection%20%E2%80%94%20Understanding%20Meaning%20Before%20Action.md" class="article-link">Beyond Detection: Understanding Meaning Before Action</a></li>
+<li><a href="./CEPA%20Event%20Recorder%20From%20System%20Operation%20to%20Behavioural%20Analysis.md" class="article-link">CEPA Event Recorder — From System Operation to Behavioural Analysis</a></li>
+<li><a href="./Behind%20the%20Research%20-%20The%20Role%20of%20Working%20Drafts.md" class="article-link">Behind the Research — The Role of Working Drafts</a></li>
+<li><a href="./Two%20Databases,%20One%20Research%20Assistant.md" class="article-link">Two Databases, One Research Assistant — Separating Memory from Knowledge</a> <span class="status">(Unpubl.)</span></li>
+<li><a href="./Documentation%20Retrieval%20Agent.md" class="article-link">Building a Documentation Retrieval Agent for Engineering Research</a> <span class="status">(Unpubl.)</span></li>
+<li><a href="./Introducing%20CEPA%20Decision%20Lab.md" class="article-link">Introducing CEPA Decision Lab</a></li>
 </ol>
 
 <h2>Publication Status</h2>
 
 <p>
-Materials in <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/posts"><code>posts/</code></a> represent short-form publications. Newsletter drafts in <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter/working-drafts"><code>newsletter/working-drafts/</code></a> may still be under development and should not automatically be treated as final publications.
+Materials in <a href="../posts/"><code>posts/</code></a> represent short-form publications. Newsletter drafts in <a href="../newsletter/working-drafts/"><code>newsletter/working-drafts/</code></a> may still be under development and should not automatically be treated as final publications.
 </p>
 
 <p>
 Posts and articles may describe different development stages, including concepts, experiments and implemented features. A publication should not automatically be interpreted as confirmation that a described feature is available in a public release.
 </p>
+
+</div>
+
+<div id="article-view">
+<a href="#" class="back-button" id="back-button">← Back to Posts</a>
+<div id="article-content"></div>
+</div>
 
 <hr>
 
@@ -202,6 +252,81 @@ Posts and articles may describe different development stages, including concepts
 </div>
 
 </div>
+
+<script>
+const mainPage = document.getElementById("main-page");
+const articleView = document.getElementById("article-view");
+const articleContent = document.getElementById("article-content");
+
+async function openArticle(file, updateHistory = true) {
+    try {
+        articleContent.innerHTML = "<p>Loading article...</p>";
+
+        const response = await fetch(file);
+
+        if (!response.ok) {
+            throw new Error("Article could not be loaded: " + response.status);
+        }
+
+        const markdown = await response.text();
+
+        articleContent.innerHTML = marked.parse(markdown);
+
+        mainPage.style.display = "none";
+        articleView.style.display = "block";
+
+        if (updateHistory) {
+            history.pushState({ article: file }, "", "#" + encodeURIComponent(file));
+        }
+
+        window.scrollTo(0, 0);
+
+    } catch (error) {
+        articleContent.innerHTML =
+            "<h2>Unable to load article</h2><p>" +
+            error.message +
+            "</p><p><a href='./'>Return to Posts</a></p>";
+
+        mainPage.style.display = "none";
+        articleView.style.display = "block";
+    }
+}
+
+document.querySelectorAll(".article-link").forEach(link => {
+    link.addEventListener("click", event => {
+        event.preventDefault();
+        openArticle(link.getAttribute("href"));
+    });
+});
+
+document.getElementById("back-button").addEventListener("click", event => {
+    event.preventDefault();
+    history.pushState({}, "", window.location.pathname);
+    articleView.style.display = "none";
+    mainPage.style.display = "block";
+    window.scrollTo(0, 0);
+});
+
+window.addEventListener("popstate", event => {
+    if (event.state && event.state.article) {
+        openArticle(event.state.article, false);
+    } else {
+        articleView.style.display = "none";
+        mainPage.style.display = "block";
+    }
+});
+
+const initialHash = window.location.hash;
+
+if (initialHash) {
+    const file = decodeURIComponent(initialHash.substring(1));
+
+    if (file.endsWith(".md")) {
+        openArticle(file, false);
+    }
+}
+</script>
+
 </body>
 </html>
 ```
