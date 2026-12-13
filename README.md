@@ -19,39 +19,6 @@
 <h2 align="center">Explore the AdBuster Project</h2>
 
 <p align="center">
-  <sub>RESEARCH · DOCUMENTATION · EXPERIMENTS · PUBLICATIONS</sub>
-</p>
-
-<p align="center">
-  <a href="demos/">
-    <img src="https://img.shields.io/badge/DEMOS-Video_Demonstrations-17263d?style=for-the-badge&labelColor=263953">
-  </a>
-  &nbsp;
-  <a href="docs/">
-    <img src="https://img.shields.io/badge/DOCUMENTATION-Technical_Resources-17263d?style=for-the-badge&labelColor=263953">
-  </a>
-</p>
-
-<p align="center">
-  <a href="labs/">
-    <img src="https://img.shields.io/badge/RESEARCH_LABS-CEPA_&_Experiments-17263d?style=for-the-badge&labelColor=263953">
-  </a>
-  &nbsp;
-  <a href="newsletter/">
-    <img src="https://img.shields.io/badge/NEWSLETTER-Research_Articles-17263d?style=for-the-badge&labelColor=263953">
-  </a>
-</p>
-
-<p align="center">
-  <a href="posts/">
-    <img src="https://img.shields.io/badge/POSTS-Project_Publications-17263d?style=for-the-badge&labelColor=263953">
-  </a>
-</p>
-
-<br>
-<hr>
-
-<p align="center">
   <a href="https://adbusterofficial.github.io/Adbuster--WinApp/demos/">
     <img src="https://img.shields.io/badge/DEMOS-Video_Demonstrations-17263d?style=for-the-badge&labelColor=263953">
   </a>
