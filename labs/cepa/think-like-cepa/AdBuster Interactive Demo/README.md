@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Interactive_Concept_Demonstration.png" alt="Interactive_Concept_Demonstration" width="700">
+</p>
+
 # AdBuster — From Detection to Action
 
 ### Interactive Concept Demonstration
