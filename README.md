@@ -168,6 +168,7 @@ Watch a simulated real-world scenario showing how AdBuster can detect a loud adv
 [View Demo Files in the Repository](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/labs/cepa/think-like-cepa/AdBuster%20Interactive%20Demo)
 
 <sub>Demonstration uses simulated values and events. It does not access a microphone, control a television or transmit actual.</sub>
+
 <sub>(*𝘛𝘩𝘪𝘴 𝘪𝘴 𝘢𝘯 𝘪𝘯𝘥𝘦𝘱𝘦𝘯𝘥𝘦𝘯𝘵 𝘳𝘦𝘴𝘦𝘢𝘳𝘤𝘩 𝘱𝘳𝘰𝘫𝘦𝘤𝘵, 𝘯𝘰𝘵 𝘢𝘧𝘧𝘪𝘭𝘪𝘢𝘵𝘦𝘥 𝘸𝘪𝘵𝘩 𝘰𝘳 𝘦𝘯𝘥𝘰𝘳𝘴𝘦𝘥 𝘣𝘺 𝘉𝘳𝘰𝘢𝘥𝘭𝘪𝘯𝘬.)</sub>
 
 ---
