@@ -425,8 +425,8 @@ header{
 @keyframes pulse{to{transform:scale(1.12);opacity:.55}}
 
 .ir-beam{
-  position:absolute;right:21%;bottom:34%;
-  width:38%;height:2px;
+  position:absolute;right:21%;bottom:42%;
+  width:30%;height:2px;
   background:linear-gradient(90deg,transparent,var(--cyan),#fff);
   transform:rotate(-18deg);transform-origin:right;
   opacity:0;filter:drop-shadow(0 0 8px var(--cyan));
@@ -437,6 +437,43 @@ header{
   border-left:10px solid white;
   border-top:5px solid transparent;
   border-bottom:5px solid transparent;
+}
+
+.broadlink-ir{
+ position:absolute;
+ left:53%;
+ bottom:31%;
+ width:16%;
+ height:2px;
+ background:linear-gradient(
+   90deg,
+   transparent,
+   var(--cyan),
+   #ffffff
+ );
+ transform:rotate(-25deg);
+ transform-origin:left center;
+ opacity:0;
+ filter:drop-shadow(0 0 8px var(--cyan));
+}
+
+.room.ir-sent .broadlink-ir{
+ opacity:1;
+ animation:broadlinkBeam .8s ease-out 2;
+}
+
+@keyframes broadlinkBeam{
+ 0%{
+   transform:scaleX(.05) rotate(-25deg);
+   opacity:0;
+ }
+ 30%{
+   opacity:1;
+ }
+ 100%{
+   transform:scaleX(1) rotate(-25deg);
+   opacity:0;
+ }
 }
 
 .room.ir-sent .ir-beam{opacity:1;animation:beam .8s ease-out 2}
@@ -755,17 +792,23 @@ header{
     </div>
 
 <div class="broadlink-device" style="margin-left:20px;">
-  <div class="broadlink-indicator"></div>
-  <div class="broadlink-logo">B</div>
-  <div class="broadlink-name">BROADLINK</div>
-  <div class="broadlink-model">IR CONTROLLER</div>
+    <div class="broadlink-indicator"></div>
+    <div class="broadlink-logo">B</div>
+    <div class="broadlink-name">BROADLINK</div>
+    <div class="broadlink-model">IR CONTROLLER</div>
 </div>
 
+<!-- Broadlink → TV -->
+<div class="broadlink-ir"></div>
+
+<!-- Laptop → Broadlink -->
 <div class="ir-beam"></div>
-    <div class="remote-label">
-      AUTOMATED IR CONTROL VIA BROADLINK
-    </div>
-  </div>
+
+<div class="remote-label">
+    AUTOMATED IR CONTROL VIA BROADLINK
+</div>
+
+</div>
 </section>
 
 <aside class="console">
