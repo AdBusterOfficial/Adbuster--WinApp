@@ -378,10 +378,15 @@ a:hover {
 const mainPage = document.getElementById("main-page");
 const articleView = document.getElementById("article-view");
 const articleContent = document.getElementById("article-content");
+const pageFooter = document.querySelector(".footer");
 
 function showMainPage() {
     articleView.style.display = "none";
     mainPage.style.display = "block";
+
+    // Show the main page footer.
+    pageFooter.style.display = "block";
+
     window.scrollTo(0, 0);
 }
 
@@ -393,6 +398,10 @@ async function openArticle(file, updateHistory = true) {
 
         mainPage.style.display = "none";
         articleView.style.display = "block";
+
+        // Hide the main page footer.
+        // The Markdown article displays its own footer.
+        pageFooter.style.display = "none";
 
         const articleURL = new URL(file, window.location.href);
 
@@ -434,11 +443,7 @@ async function openArticle(file, updateHistory = true) {
                 link.addEventListener("click", event => {
                     event.preventDefault();
 
-                    const relativePath = targetURL.pathname.substring(
-                        window.location.pathname.lastIndexOf("/") + 1
-                    );
-
-                    openArticle(relativePath);
+                    openArticle(targetURL.href);
                 });
 
             } else {
@@ -466,6 +471,7 @@ async function openArticle(file, updateHistory = true) {
 
         mainPage.style.display = "none";
         articleView.style.display = "block";
+        pageFooter.style.display = "none";
 
     }
 }
@@ -499,11 +505,7 @@ window.addEventListener("popstate", event => {
 
     if (event.state && event.state.article) {
 
-        const articleName = decodeURIComponent(
-            event.state.article.split("/").pop()
-        );
-
-        openArticle(articleName, false);
+        openArticle(event.state.article, false);
 
     } else {
 
