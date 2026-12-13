@@ -2,6 +2,8 @@
   <img src="Interactive_Concept_Demonstration.png" alt="Interactive_Concept_Demonstration" width="700">
 </p>
 
+Concept illustration of the AdBuster PRO signal flow: laptop-to-Broadlink communication via Wi-Fi, followed by infrared (IR) transmission from Broadlink to the television. The image illustrates the intended system architecture and does not represent a commercial product or an official Broadlink publication.
+
 # AdBuster — From Detection to Action
 
 ### Interactive Concept Demonstration
