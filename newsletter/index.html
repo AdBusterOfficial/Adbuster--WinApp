@@ -1,1 +1,442 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
 
+<title>AdBuster Research Notes</title>
+
+<style>
+:root {
+    --bg: #ffffff;
+    --panel: #f6f8fa;
+    --border: #d1d9e0;
+    --text: #1f2328;
+    --muted: #59636e;
+    --link: #0969da;
+    --hover: #f3f4f6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.banner {
+    display: block;
+    width: 100%;
+    margin-bottom: 28px;
+    border-radius: 6px;
+}
+
+h1 {
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 30px 0 15px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+}
+
+p {
+    margin: 12px 0;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+blockquote {
+    margin: 16px 0 22px;
+    padding: 4px 16px;
+    color: var(--muted);
+    border-left: 4px solid var(--border);
+}
+
+hr {
+    height: 1px;
+    border: 0;
+    background: var(--border);
+    margin: 28px 0;
+}
+
+.newsletter-intro {
+    margin-bottom: 20px;
+}
+
+.linkedin-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 15px 18px;
+    margin: 22px 0;
+}
+
+.editions {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+}
+
+.editions li {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.55;
+}
+
+.editions li:first-child {
+    border-top: 1px solid var(--border);
+}
+
+.editions li:hover {
+    background: var(--hover);
+}
+
+.edition-date {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.edition-number {
+    display: inline-block;
+    min-width: 28px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.audio-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin: 18px 0;
+}
+
+.upcoming {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 15px 20px;
+    margin: 18px 0;
+}
+
+.upcoming li {
+    margin: 10px 0;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.navigation a {
+    font-weight: 500;
+}
+
+.footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer img {
+    display: block;
+    width: 100%;
+    margin-top: 22px;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 18px 12px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .editions li {
+        padding: 11px 8px;
+        font-size: 13px;
+    }
+
+    .edition-date {
+        white-space: normal;
+    }
+
+    .navigation {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+
+<img
+    class="banner"
+    src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/newsletter/AdBuster_Research_Notes_2.png"
+    alt="AdBuster Research Notes"
+>
+
+<!-- INTRODUCTION -->
+
+<h1>📝 AdBuster Research Notes</h1>
+
+<blockquote>
+Technical research notes documenting the development of AdBuster
+and CEPA Logic.
+</blockquote>
+
+<h2>🔁 Articles originally published on LinkedIn</h2>
+
+<p class="newsletter-intro">
+AdBuster Research Notes documents the ongoing development of
+AdBuster and CEPA Logic, including research findings, architectural
+decisions, engineering challenges, experiments, failures, and
+breakthroughs encountered throughout the project.
+</p>
+
+<div class="linkedin-box">
+<strong>🔗 LinkedIn Newsletter</strong><br>
+<a href="https://www.linkedin.com/newsletters/adbuster-research-notes-7515027727326916608/">
+AdBuster Research Notes — LinkedIn
+</a>
+</div>
+
+<hr>
+
+<!-- EDITIONS -->
+
+<h2>✅ Editions</h2>
+
+<ul class="editions">
+
+<li>
+<span class="edition-date">2026-12-09</span>
+<span class="edition-number">(13)</span> –
+<a href="./CEPA%20Event%20Recorder%20—%20Observing%2C%20Recording%20and%20Understanding%20System%20Behaviour.md">
+CEPA Event Recorder — Observing, Recording and Understanding System Behaviour
+</a>
+</li>
+
+<li>
+<span class="edition-date">2026-11-30</span>
+<span class="edition-number">(12)</span> –
+<a href="./Two%20Decision%20Engines.md">
+Why AdBuster 3.0 (NEXT) Now Has Two Decision Engines
+</a>
+</li>
+
+<li>
+<span class="edition-date">2026-11-22</span>
+<span class="edition-number">(11)</span> –
+<a href="./The%20Verification%20Gap.md">
+The Last Mile Problem in Real-Time Systems
+</a>
+</li>
+
+<li>
+<span class="edition-date">2026-11-15</span>
+<span class="edition-number">(10)</span> –
+<a href="./Why%20Successful%20Demos%20Don't%20Prove%20Reliability.md">
+Why Successful Demos Don't Prove Reliability
+</a>
+</li>
+
+<li>
+<span class="edition-date">2026-11-10</span>
+<span class="edition-number">(9)</span> –
+<a href="./A%20Month%20of%20AdBuster%20Research%20Notes.md">
+A Month of AdBuster Research Notes: What I Learned
+</a>
+</li>
+
+<li>
+<span class="edition-date">2026-11-06</span>
+<span class="edition-number">(8)</span> –
+<a href="./AdBuster%203.0%20-%20Inside%20the%20Hybrid%20Prototype.md">
+AdBuster 3.0 - Inside the Hybrid Prototype
+</a>
+</li>
+
+<li>
+<span class="edition-date">2026-11-02</span>
+<span class="edition-number">(7)</span> –
+<a href="./Why%20Context%20Matters%20in%20Intelligent%20Decision-Making.md">
+Why Context Matters in Intelligent Decision-Making
+</a>
+</li>
+
+<li>
+<span class="edition-date">2026-10-28</span>
+<span class="edition-number">(6)</span> –
+<a href="./Why%20Stability%20Matters%20More%20Than%20Accuracy.md">
+Why Stability Matters More Than Accuracy
+</a>
+</li>
+
+<li>
+<span class="edition-date">2026-10-24</span>
+<span class="edition-number">(5)</span> –
+<a href="./Why%20CEPA%20Doesnt%20Use%20AGC-DRC.md">
+Why CEPA Doesn’t Use AGC/DRC: Context Before Action
+</a>
+</li>
+
+<li>
+<span class="edition-date">2026-10-21</span>
+<span class="edition-number">(4)</span> –
+<a href="./CEPA_Logic_Wiki_Introduction.md">
+CEPA Logic Wiki Introduction
+</a>
+</li>
+
+<li>
+<span class="edition-date">2026-10-19</span>
+<span class="edition-number">(3)</span> –
+<a href="./Why%20Most%20Automation%20Systems%20Overreact.md">
+Why Most Automation Systems Overreact
+</a>
+</li>
+
+<li>
+<span class="edition-date">2026-10-15</span>
+<span class="edition-number">(2)</span> –
+<a href="./The%20Story%20Behind%20987%20Commits.md">
+The Story Behind 987 Commits
+</a>
+</li>
+
+<li>
+<span class="edition-date">2026-10-11</span>
+<span class="edition-number">(1)</span> –
+<a href="./Why%20I%20Created%20CEPA%20Logic.md">
+Why I Created CEPA Logic
+</a>
+</li>
+
+</ul>
+
+<hr>
+
+<!-- AUDIO EDITIONS -->
+
+<h2>🎧 Audio Editions — Podcast</h2>
+
+<div class="audio-box">
+
+<p>
+Prefer listening to reading? Listen to AdBuster Research Notes
+on Spotify.
+</p>
+
+<p>
+<a href="./podcast/README.md">
+<strong>← Browse Research Notes Audio Library</strong>
+</a>
+</p>
+
+</div>
+
+<hr>
+
+<!-- UPCOMING -->
+
+<h2>🔼 Upcoming Editions</h2>
+
+<div class="upcoming">
+
+<ul>
+<li><strong>Coming Next</strong> — AdBuster 3.0 NEXT - From Telemetry to Intelligent Diagnostics</li>
+<li>Beyond Event Recording</li>
+<li>Inside a Local Knowledge Agent</li>
+</ul>
+
+</div>
+
+<hr>
+
+<!-- NAVIGATION -->
+
+<nav class="navigation">
+
+<a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki">
+← Go to CEPA Logic Wiki
+</a>
+
+<a href="https://github.com/AdBusterOfficial/Adbuster--WinApp">
+← Go to AdBuster PRO Repository
+</a>
+
+</nav>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<p>
+© 2026 D.P-G. | AdBuster Research Labs, Dublin
+</p>
+
+<img
+    src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png"
+    alt="Footer"
+>
+
+</footer>
+
+</div>
+
+</body>
+</html>
+```
