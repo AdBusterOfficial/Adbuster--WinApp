@@ -159,7 +159,7 @@ Explore CEPA Logic through 10 interactive educational scenarios.
 
 ---
 
-**AdBuster — From Detection to Action**
+### 🎬 AdBuster™ — From Detection to Action
 
 Watch a simulated real-world scenario showing how AdBuster can detect a loud advertisement and illustrate an automated response.
 
