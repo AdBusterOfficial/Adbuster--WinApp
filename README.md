@@ -159,7 +159,7 @@ Explore CEPA Logic through 10 interactive educational scenarios.
 
 ---
 
-**[▶ the AdBuster Interactive Demo →]](https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/think-like-cepa/AdBuster%20Interactive%20Demo/)
+**[▶ Explore the AdBuster Interactive Demo](https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/think-like-cepa/AdBuster%20Interactive%20Demo/)**
 
  🎬 **AdBuster — From Detection to Action**
 
