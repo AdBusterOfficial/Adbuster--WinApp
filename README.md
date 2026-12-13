@@ -158,6 +158,18 @@ Explore CEPA Logic through 10 interactive educational scenarios.
 <sub>Educational demonstration. Scenarios and outcomes are illustrative and do not represent a validated CEPA implementation.</sub>
 
 ---
+
+🎬 [Explore the AdBuster Interactive Demo →](https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/think-like-cepa/AdBuster%20Interactive%20Demo/)
+
+ **AdBuster — From Detection to Action**
+
+Watch a simulated real-world scenario showing how AdBuster can detect a loud advertisement and illustrate an automated response.
+
+📂 [View Demo Files in the Repository](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/labs/cepa/think-like-cepa/AdBuster%20Interactive%20Demo)
+
+<sub>Demonstration uses simulated values and events. It does not access a microphone, control a television or transmit actual
+
+---
  
 ## 🧮 Why AdBuster Exists
 
