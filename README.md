@@ -40,6 +40,12 @@
   </a>
 </p>
 
+<p align="center">
+  <a href="labs/agent-ai/">
+    <img src="https://img.shields.io/badge/AI_AGENT-Engineering_Research-17263d?style=for-the-badge&labelColor=263953">
+  </a>
+</p>
+
 <br>
 <hr>
 
