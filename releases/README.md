@@ -1,3 +1,4 @@
+![AdBuster Banner](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/banner.png?raw=true)
 
 # AdBuster 2.0 — Experimental Test Build
 
