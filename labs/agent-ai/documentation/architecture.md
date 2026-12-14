@@ -442,5 +442,3 @@ The current system should be understood as an evolving research assistant rather
 ---
 
 © 2026 D.P-G. | AdBuster Research Labs, Dublin
-
-*Independent Research & Development*
