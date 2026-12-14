@@ -73,7 +73,7 @@ Repository: <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/m
 
 <p align="center">
   <a href="releases/">
-    <img src="https://img.shields.io/badge/DOWNLOAD-AdBuster_2.0-17263d?style=for-the-badge&labelColor=263953">
+    <img src="https://img.shields.io/badge/Download-Windows%20ZIP-blue?style=for-the-badge">
   </a>
 </p>
 
