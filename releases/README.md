@@ -1,4 +1,6 @@
-![AdBuster Banner](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/banner.png?raw=true)
+<p align="center">
+  <img src="https://github.com/AdBusterOfficial/Adbuster--WinApp/raw/main/banner.png" alt="AdBuster Banner" width="700">
+</p>
 
 # AdBuster 2.0 — Experimental Test Build
 
