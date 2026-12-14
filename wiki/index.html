@@ -3,23 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>CEPA Logic Knowledge Base</title>
 
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
-    padding: 0;
     background: #ffffff;
     color: #24292f;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-                 Helvetica, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     font-size: 16px;
     line-height: 1.6;
 }
@@ -30,17 +25,7 @@ body {
     padding: 0 32px;
 }
 
-#home-view,
-#article-view {
-    width: 100%;
-}
-
-#article-view {
-    display: none;
-}
-
 .markdown-body {
-    line-height: 1.6;
     overflow-wrap: break-word;
 }
 
@@ -65,23 +50,16 @@ body {
     border-bottom: 1px solid #d1d9e0;
 }
 
-.markdown-body h3 {
-    font-size: 1.25em;
-}
+.markdown-body h3 { font-size: 1.25em; }
 
-.markdown-body p {
-    margin-top: 0;
-    margin-bottom: 16px;
-}
+.markdown-body p { margin: 0 0 16px; }
 
 .markdown-body a {
     color: #0969da;
     text-decoration: none;
 }
 
-.markdown-body a:hover {
-    text-decoration: underline;
-}
+.markdown-body a:hover { text-decoration: underline; }
 
 .markdown-body img {
     max-width: 100%;
@@ -94,20 +72,15 @@ body {
     margin-bottom: 16px;
 }
 
-.markdown-body li {
-    margin-top: .25em;
-}
-
 .markdown-body blockquote {
     margin: 0 0 16px;
     padding: 0 1em;
-    color: #59636e;
+    color: #656d76;
     border-left: .25em solid #d1d9e0;
 }
 
 .markdown-body hr {
     height: .25em;
-    padding: 0;
     margin: 24px 0;
     background: #d1d9e0;
     border: 0;
@@ -132,25 +105,24 @@ body {
     background: transparent;
 }
 
+#article-view { display: none; }
+
 .back-button {
     display: inline-block;
-    margin: 0 0 24px;
+    margin-bottom: 24px;
     padding: 7px 14px;
     color: #24292f;
     background: #f6f8fa;
     border: 1px solid #d1d9e0;
     border-radius: 6px;
     font-size: 14px;
-    font-weight: 500;
     cursor: pointer;
 }
 
-.back-button:hover {
-    background: #eaeef2;
-}
+.back-button:hover { background: #eaeef2; }
 
 #loading {
-    padding: 30px 0;
+    padding: 25px 0;
     color: #656d76;
 }
 
@@ -164,425 +136,228 @@ body {
     border-radius: 6px;
 }
 
-.site-footer {
-    margin-top: 45px;
-    padding-top: 20px;
-    border-top: 1px solid #d1d9e0;
-    text-align: center;
-    color: #656d76;
-    font-size: 13px;
-}
-
-.site-footer img {
-    max-width: 100%;
-    height: auto;
-    margin-top: 18px;
-}
-
 @media (max-width: 600px) {
     .container {
         margin: 20px auto;
         padding: 0 16px;
     }
-
-    .markdown-body h1 {
-        font-size: 1.7em;
-    }
-
-    .markdown-body h2 {
-        font-size: 1.35em;
-    }
+    .markdown-body h1 { font-size: 1.7em; }
+    .markdown-body h2 { font-size: 1.35em; }
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-    <div id="loading">
-        Loading CEPA Logic Knowledge Base...
-    </div>
-
+    <div id="loading">Loading CEPA Logic Knowledge Base...</div>
     <div id="error-message"></div>
 
-    <div id="home-view" class="markdown-body"></div>
+    <main id="home-view" class="markdown-body"></main>
 
-    <div id="article-view">
-
-        <button class="back-button" onclick="goHome()">
+    <section id="article-view">
+        <button class="back-button" id="back-button">
             ← Back to CEPA Logic Knowledge Base
         </button>
-
         <div id="article-content" class="markdown-body"></div>
-
-    </div>
-
-    <footer class="site-footer" id="site-footer">
-        © 2026 D.P-G. | AdBuster Research Labs, Dublin
-        <br>
-        <img
-            src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png"
-            alt="AdBuster Footer">
-    </footer>
+    </section>
 
 </div>
 
 <script>
-
-const WIKI_RAW_BASE =
+const RAW_BASE =
     "https://raw.githubusercontent.com/wiki/AdBusterOfficial/Adbuster--WinApp/";
 
-const HOME_FILE = "Home.md";
+const HOME_URL = RAW_BASE + "Home.md";
 
 const homeView = document.getElementById("home-view");
 const articleView = document.getElementById("article-view");
 const articleContent = document.getElementById("article-content");
 const loading = document.getElementById("loading");
-const errorMessage = document.getElementById("error-message");
-const siteFooter = document.getElementById("site-footer");
+const errorBox = document.getElementById("error-message");
 
 let currentPage = "Home";
 
-
-// --------------------------------------------------
-// GITHUB WIKI PAGE URL
-// --------------------------------------------------
-
-function getWikiURL(page) {
-    return WIKI_RAW_BASE + encodeURIComponent(page) + ".md";
+function pageSlug(title) {
+    return title.trim().replace(/\s+/g, "-");
 }
 
+function pageURL(title) {
+    return RAW_BASE + encodeURIComponent(pageSlug(title)) + ".md";
+}
 
-// --------------------------------------------------
-// CONVERT WIKI LINKS [[Page Name]]
-// --------------------------------------------------
+function showError(message) {
+    loading.style.display = "none";
+    errorBox.textContent = message;
+    errorBox.style.display = "block";
+}
 
 function convertWikiLinks(markdown) {
-
-    return markdown.replace(
-        /\[\[([^\]]+)\]\]/g,
-        function(match, pageName) {
-
-            const page = pageName.trim();
-
-            return `[${page}](wiki:${encodeURIComponent(page)})`;
-        }
-    );
+    return markdown.replace(/\[\[([^\]]+)\]\]/g, (match, title) => {
+        const page = title.trim();
+        return `[${page}](wiki:${encodeURIComponent(page)})`;
+    });
 }
 
+function renderMarkdown(markdown, sourceURL) {
+    const html = marked.parse(convertWikiLinks(markdown));
+    const wrapper = document.createElement("div");
+    wrapper.innerHTML = html;
 
-// --------------------------------------------------
-// RENDER MARKDOWN
-// --------------------------------------------------
-
-function renderMarkdown(markdown, baseURL) {
-
-    let processed = convertWikiLinks(markdown);
-
-    const html = marked.parse(processed);
-
-    const temporary = document.createElement("div");
-    temporary.innerHTML = html;
-
-    // Resolve relative image paths
-
-    temporary.querySelectorAll("img").forEach(img => {
-
+    wrapper.querySelectorAll("img").forEach(img => {
         const src = img.getAttribute("src");
 
-        if (
-            src &&
-            !src.startsWith("http://") &&
-            !src.startsWith("https://") &&
-            !src.startsWith("data:")
-        ) {
-            img.src = new URL(src, baseURL).href;
+        if (src && !/^(https?:|data:|blob:)/i.test(src)) {
+            img.src = new URL(src, sourceURL).href;
         }
-
     });
 
-    // Handle links inside Wiki documents
-
-    temporary.querySelectorAll("a").forEach(link => {
-
+    wrapper.querySelectorAll("a").forEach(link => {
         const href = link.getAttribute("href");
-
         if (!href) return;
 
         if (href.startsWith("wiki:")) {
-
-            const page = decodeURIComponent(
-                href.substring(5)
-            );
-
+            const page = decodeURIComponent(href.slice(5));
             link.href = "#wiki=" + encodeURIComponent(page);
             link.dataset.wikiPage = page;
-
+            return;
         }
 
-        else if (
-            href.endsWith(".md") ||
-            href.includes(".md#")
-        ) {
-
-            const target = new URL(href, baseURL);
-
+        if (/\.md(?:#.*)?$/i.test(href)) {
+            const target = new URL(href, sourceURL);
             const filename = target.pathname.split("/").pop();
-
-            const page = filename.replace(/\.md$/i, "");
-
+            const page = decodeURIComponent(filename.replace(/\.md$/i, ""));
             link.href = "#wiki=" + encodeURIComponent(page);
             link.dataset.wikiPage = page;
-
         }
-
     });
 
-    return temporary.innerHTML;
+    return wrapper.innerHTML;
 }
 
+async function fetchMarkdown(url) {
+    const response = await fetch(url, { cache: "no-cache" });
 
-// --------------------------------------------------
-// LOAD WIKI PAGE
-// --------------------------------------------------
+    if (!response.ok) {
+        throw new Error("HTTP " + response.status + " — " + url);
+    }
 
-async function openWikiPage(page, addHistory = true) {
+    return await response.text();
+}
 
-    currentPage = page;
-
+async function openHome(updateHistory = false) {
     loading.style.display = "block";
-    loading.textContent = "Loading " + page + "...";
-
-    errorMessage.style.display = "none";
-
+    loading.textContent = "Loading CEPA Logic Knowledge Base...";
+    errorBox.style.display = "none";
     homeView.style.display = "none";
     articleView.style.display = "none";
-    siteFooter.style.display = "none";
 
     try {
+        // Home.md is already included in this URL.
+        const markdown = await fetchMarkdown(HOME_URL);
 
-        const response = await fetch(getWikiURL(page));
-
-        if (!response.ok) {
-            throw new Error(
-                "Wiki page could not be loaded. HTTP " +
-                response.status
-            );
-        }
-
-        const markdown = await response.text();
-
-        articleContent.innerHTML = renderMarkdown(
-            markdown,
-            getWikiURL(page)
-        );
+        homeView.innerHTML = renderMarkdown(markdown, HOME_URL);
 
         loading.style.display = "none";
+        homeView.style.display = "block";
 
+        currentPage = "Home";
+        document.title = "CEPA Logic Knowledge Base";
+
+        if (updateHistory) {
+            history.pushState({ page: "Home" }, "", location.pathname);
+        }
+    } catch (error) {
+        showError("Unable to load CEPA Logic Knowledge Base: " + error.message);
+        console.error(error);
+    }
+}
+
+async function openArticle(page, updateHistory = true) {
+    loading.style.display = "block";
+    loading.textContent = "Loading " + page + "...";
+    errorBox.style.display = "none";
+    homeView.style.display = "none";
+    articleView.style.display = "none";
+
+    try {
+        const url = pageURL(page);
+        const markdown = await fetchMarkdown(url);
+
+        articleContent.innerHTML = renderMarkdown(markdown, url);
+
+        loading.style.display = "none";
         articleView.style.display = "block";
 
+        currentPage = page;
         document.title = page + " | CEPA Logic Knowledge Base";
 
-        if (addHistory) {
-
+        if (updateHistory) {
             history.pushState(
                 { page: page },
                 "",
                 "#wiki=" + encodeURIComponent(page)
             );
-
         }
 
         window.scrollTo(0, 0);
-
-    }
-
-    catch (error) {
-
-        loading.style.display = "none";
-
-        errorMessage.textContent =
-            "Unable to load Wiki document: " + error.message;
-
-        errorMessage.style.display = "block";
-
-        articleView.style.display = "none";
-
+    } catch (error) {
+        showError("Unable to load Wiki document: " + error.message);
         console.error(error);
-
     }
-
 }
 
-
-// --------------------------------------------------
-// LOAD HOME PAGE
-// --------------------------------------------------
-
-async function loadHome() {
-
-    loading.style.display = "block";
-    errorMessage.style.display = "none";
-
-    try {
-
-        const response = await fetch(
-            getWikiURL(HOME_FILE)
-        );
-
-        if (!response.ok) {
-            throw new Error(
-                "Unable to load Wiki Home. HTTP " +
-                response.status
-            );
-        }
-
-        const markdown = await response.text();
-
-        homeView.innerHTML = renderMarkdown(
-            markdown,
-            getWikiURL(HOME_FILE)
-        );
-
-        loading.style.display = "none";
-
-        homeView.style.display = "block";
-        articleView.style.display = "none";
-        siteFooter.style.display = "block";
-
-        document.title = "CEPA Logic Knowledge Base";
-
+function goHome(updateHistory = true) {
+    if (updateHistory) {
+        history.pushState({ page: "Home" }, "", location.pathname);
     }
 
-    catch (error) {
-
-        loading.style.display = "none";
-
-        errorMessage.textContent =
-            "Unable to load CEPA Logic Knowledge Base: " +
-            error.message;
-
-        errorMessage.style.display = "block";
-
-        console.error(error);
-
-    }
-
-}
-
-
-// --------------------------------------------------
-// BACK TO HOME
-// --------------------------------------------------
-
-function goHome() {
-
-    history.pushState(
-        { page: "Home" },
-        "",
-        window.location.pathname
-    );
-
-    currentPage = "Home";
-
-    articleView.style.display = "none";
-    homeView.style.display = "block";
-    siteFooter.style.display = "block";
-
-    document.title = "CEPA Logic Knowledge Base";
-
+    openHome(false);
     window.scrollTo(0, 0);
-
 }
 
-
-// --------------------------------------------------
-// HANDLE WIKI LINKS
-// --------------------------------------------------
-
-document.addEventListener("click", function(event) {
-
+document.addEventListener("click", event => {
     const link = event.target.closest("a");
-
     if (!link) return;
 
-    const page = link.dataset.wikiPage;
-
-    if (page) {
-
+    if (link.dataset.wikiPage) {
         event.preventDefault();
-
-        openWikiPage(page, true);
-
+        openArticle(link.dataset.wikiPage, true);
     }
-
 });
 
+document.getElementById("back-button").addEventListener("click", () => {
+    goHome(true);
+});
 
-// --------------------------------------------------
-// BROWSER BACK / FORWARD
-// --------------------------------------------------
-
-window.addEventListener("popstate", function() {
-
-    const hash = window.location.hash;
+window.addEventListener("popstate", () => {
+    const hash = location.hash;
 
     if (hash.startsWith("#wiki=")) {
-
-        const page = decodeURIComponent(
-            hash.substring(6)
-        );
-
-        openWikiPage(page, false);
-
+        const page = decodeURIComponent(hash.slice(6));
+        openArticle(page, false);
+    } else {
+        openHome(false);
     }
-
-    else {
-
-        currentPage = "Home";
-
-        articleView.style.display = "none";
-        homeView.style.display = "block";
-        siteFooter.style.display = "block";
-
-        document.title = "CEPA Logic Knowledge Base";
-
-        window.scrollTo(0, 0);
-
-    }
-
 });
-
-
-// --------------------------------------------------
-// INITIAL PAGE
-// --------------------------------------------------
 
 async function initialize() {
+    if (!window.marked) {
+        showError("Markdown renderer could not be loaded.");
+        return;
+    }
 
-    const hash = window.location.hash;
+    const hash = location.hash;
 
     if (hash.startsWith("#wiki=")) {
-
-        const page = decodeURIComponent(
-            hash.substring(6)
-        );
-
-        await openWikiPage(page, false);
-
+        const page = decodeURIComponent(hash.slice(6));
+        await openArticle(page, false);
+    } else {
+        await openHome(false);
     }
-
-    else {
-
-        await loadHome();
-
-    }
-
 }
 
 initialize();
-
 </script>
 
 </body>
