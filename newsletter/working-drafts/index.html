@@ -3,82 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
 
-<title>Newsletter — Working Drafts</title>
+<title>Newsletter — Working Drafts | AdBuster</title>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
 <style>
-:root {
-    --bg: #ffffff;
-    --panel: #f6f8fa;
-    --border: #d1d9e0;
-    --text: #1f2328;
-    --muted: #59636e;
-    --link: #0969da;
-    --hover: #f3f4f6;
-}
-
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    padding: 32px 20px;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-                 Helvetica, Arial, sans-serif;
-    font-size: 15px;
-    line-height: 1.65;
+    padding: 0;
+    background: #ffffff;
+    color: #24292f;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
 }
 
 .container {
-    max-width: 1050px;
+    max-width: 1000px;
     margin: 0 auto;
+    padding: 32px 40px;
 }
 
-img {
-    max-width: 100%;
-    height: auto;
-}
-
-.banner {
+img.banner {
     display: block;
     width: 100%;
-    margin-bottom: 28px;
-    border-radius: 6px;
+    height: auto;
+    margin: 0 auto 28px;
 }
 
 h1 {
-    font-size: 30px;
+    font-size: 2em;
     font-weight: 600;
-    line-height: 1.3;
-    margin: 0 0 18px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid #d8dee4;
+    margin-top: 0;
 }
 
 h2 {
-    font-size: 22px;
+    font-size: 1.5em;
     font-weight: 600;
-    margin: 30px 0 15px;
-    padding-bottom: 9px;
-    border-bottom: 1px solid var(--border);
-}
-
-h3 {
-    font-size: 17px;
-    font-weight: 600;
-    margin: 24px 0 8px;
+    margin-top: 32px;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid #d8dee4;
 }
 
 p {
-    margin: 12px 0;
+    margin: 0 0 16px;
 }
 
 a {
-    color: var(--link);
+    color: #0969da;
     text-decoration: none;
 }
 
@@ -86,64 +65,135 @@ a:hover {
     text-decoration: underline;
 }
 
-.draft-status {
-    color: var(--muted);
-    font-size: 13px;
-    font-style: italic;
+.document-list {
+    margin-top: 16px;
+    padding-left: 28px;
 }
 
-.document {
-    padding: 12px 15px;
-    border-bottom: 1px solid var(--border);
+.document-list li {
+    margin-bottom: 18px;
 }
 
-.document:first-of-type {
-    border-top: 1px solid var(--border);
+.document-list strong {
+    font-weight: 600;
 }
 
-.document:hover {
-    background: var(--hover);
+.status {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border: 1px solid #d8dee4;
+    border-radius: 12px;
+    color: #57606a;
+    font-size: 12px;
+    font-weight: 500;
+    vertical-align: 2px;
 }
 
-.description {
-    margin: 7px 0 2px;
-    color: var(--muted);
+.research-status {
+    margin-top: 28px;
 }
 
-.status-box {
-    margin-top: 25px;
-    padding: 18px 20px;
-    background: var(--panel);
-    border: 1px solid var(--border);
+.status-line {
+    font-weight: 600;
+    margin-top: 18px;
+}
+
+#article-view {
+    display: none;
+}
+
+#article-content {
+    overflow-wrap: break-word;
+}
+
+#article-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+#article-content h1,
+#article-content h2,
+#article-content h3 {
+    margin-top: 28px;
+}
+
+#article-content pre {
+    overflow-x: auto;
+    padding: 16px;
+    background: #f6f8fa;
+    border-radius: 6px;
+}
+
+#article-content code {
+    padding: 2px 5px;
+    background: #f6f8fa;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+}
+
+#article-content pre code {
+    padding: 0;
+    background: transparent;
+}
+
+#article-content blockquote {
+    margin: 16px 0;
+    padding: 0 16px;
+    color: #57606a;
+    border-left: 4px solid #d8dee4;
+}
+
+.back-button {
+    display: inline-block;
+    margin-bottom: 24px;
+    padding: 7px 14px;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+    background: #f6f8fa;
+    color: #24292f;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.back-button:hover {
+    background: #f3f4f6;
+    text-decoration: none;
+}
+
+#article-error {
+    display: none;
+    padding: 14px;
+    margin-top: 20px;
+    color: #cf222e;
+    background: #ffebe9;
+    border: 1px solid #ff8182;
     border-radius: 6px;
 }
 
 .footer {
-    margin-top: 30px;
+    margin-top: 55px;
     padding-top: 20px;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid #d8dee4;
     text-align: center;
-    color: var(--muted);
+    color: #57606a;
     font-size: 13px;
 }
 
 .footer img {
     display: block;
-    width: 100%;
-    margin-top: 22px;
+    max-width: 100%;
+    height: auto;
+    margin: 20px auto 0;
 }
 
-@media (max-width: 650px) {
-    body {
-        padding: 18px 12px;
+@media (max-width: 700px) {
+    .container {
+        padding: 20px;
     }
 
     h1 {
-        font-size: 25px;
-    }
-
-    h2 {
-        font-size: 19px;
+        font-size: 1.7em;
     }
 }
 </style>
@@ -153,141 +203,303 @@ a:hover {
 
 <div class="container">
 
-<!-- HEADER -->
+<div id="main-page">
 
-<img
-    class="banner"
-    src="working-drafts-banner.png"
-    alt="Newsletter — Working Drafts"
->
+<img class="banner" src="./working-drafts-banner.png" alt="Newsletter — Working Drafts">
 
 <h1>Newsletter — Working Drafts</h1>
 
 <p>
-This directory contains unpublished research notes, technical analyses
-and preliminary newsletter articles related to AdBuster and CEPA Logic.
+This directory contains unpublished research notes, technical analyses and preliminary newsletter articles related to AdBuster and CEPA Logic.
 </p>
 
 <p>
-The documents are part of an ongoing independent research and development
-process. They are working materials, not final publications or validated
-technical specifications.
+The documents are part of an ongoing independent research and development process. They are working materials, not final publications or validated technical specifications.
 </p>
-
-<!-- DOCUMENT INDEX -->
 
 <h2>Document Index</h2>
 
-<div class="document">
+<ol class="document-list">
 
-<h3>1. Audio Measurement Conditions</h3>
+<li>
+<strong><a href="./Audio%20Measurement%20Conditions.md">Audio Measurement Conditions</a></strong>
+<span class="status">Unpublished</span><br>
+Research notes concerning audio measurement conditions and the challenges of obtaining reliable measurements in real-world environments.
+</li>
 
-<a href="Audio%20Measurement%20Conditions.md">
-<strong>Audio Measurement Conditions.md</strong>
-</a>
-<span class="draft-status">(Unpubl.)</span>
+<li>
+<strong><a href="./CEPA%20Logic%20Documentation%20Analysis%20and%20Research%20Findings.md">CEPA Logic Documentation Analysis and Research Findings</a></strong>
+<span class="status">Unpublished</span><br>
+An analysis of the available CEPA Logic documentation, examining how contextual decision-making, behaviour and system logic are described across the project materials.
+</li>
 
-<p class="description">
-Research notes concerning audio measurement conditions and the challenges
-of obtaining reliable measurements in real-world environments.
-</p>
+<li>
+<strong><a href="./From%20Detection%20to%20Decisions%20CEPA.md">From Detection to Decisions CEPA</a></strong>
+<span class="status">Unpublished</span><br>
+A working article exploring the distinction between event detection and contextual decision-making in the CEPA Logic concept.
+</li>
 
-</div>
+<li>
+<strong><a href="./From%20Document%20Search%20to%20Research%20Intelligence.md">From Document Search to Research Intelligence</a></strong>
+<span class="status">Unpublished</span><br>
+Explores the development direction of AdBuster Agent AI — from document retrieval towards research synthesis, source verification and evidence-based analysis.
+</li>
 
-<div class="document">
+</ol>
 
-<h3>2. CEPA Logic Documentation Analysis and Research Findings</h3>
-
-<a href="CEPA%20Logic%20Documentation%20Analysis%20and%20Research%20Findings.md">
-<strong>CEPA Logic Documentation Analysis and Research Findings.md</strong>
-</a>
-<span class="draft-status">(Unpubl.)</span>
-
-<p class="description">
-An analysis of the available CEPA Logic documentation, examining how
-contextual decision-making, behaviour and system logic are described
-across the project materials.
-</p>
-
-</div>
-
-<div class="document">
-
-<h3>3. From Detection to Decisions — CEPA</h3>
-
-<a href="From%20Detection%20to%20Decisions%20CEPA.md">
-<strong>From Detection to Decisions CEPA.md</strong>
-</a>
-<span class="draft-status">(Unpubl.)</span>
-
-<p class="description">
-A working article exploring the distinction between event detection
-and contextual decision-making in the CEPA Logic concept.
-</p>
-
-</div>
-
-<div class="document">
-
-<h3>4. From Document Search to Research Intelligence</h3>
-
-<a href="From%20Document%20Search%20to%20Research%20Intelligence.md">
-<strong>From Document Search to Research Intelligence.md</strong>
-</a>
-<span class="draft-status">(Unpubl.)</span>
-
-<p class="description">
-Explores the development direction of AdBuster Agent AI — from document
-retrieval towards research synthesis, source verification and
-evidence-based analysis.
-</p>
-
-</div>
-
-<!-- RESEARCH STATUS -->
-
-<h2>Research Status</h2>
-
-<div class="status-box">
+<h2 class="research-status">Research Status</h2>
 
 <p>
-All documents in this directory remain working drafts. Their content may
-be revised, expanded, reorganised or withdrawn as research progresses.
+All documents in this directory remain working drafts. Their content may be revised, expanded, reorganised or withdrawn as research progresses.
 </p>
 
 <p>
-The presence of a document here does not mean that the described concepts,
-mechanisms or implementations are complete, verified or ready for
-practical deployment.
+The presence of a document here does not mean that the described concepts, mechanisms or implementations are complete, verified or ready for practical deployment.
 </p>
 
 <p>
-Only selected materials may eventually become public newsletter
-publications.
+Only selected materials may eventually become public newsletter publications.
 </p>
 
-<p>
-<strong>Document Status:</strong> Unpublished — Working Drafts
+<p class="status-line">
+Document Status: Unpublished — Working Drafts
 </p>
+
+<div class="footer" id="main-footer">
+<p>© 2026 D.P-G. | AdBuster Research Labs, Dublin</p>
+<img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png" alt="AdBuster Research Labs">
+</div>
 
 </div>
 
-<!-- FOOTER -->
 
-<footer class="footer">
+<div id="article-view">
 
-<p>
-© 2026 D.P-G. | AdBuster Research Labs, Dublin
-</p>
+<button class="back-button" id="back-button">← Back to Working Drafts</button>
 
-<img
-    src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png"
-    alt="Footer"
->
+<div id="article-content"></div>
 
-</footer>
+<div id="article-error"></div>
 
 </div>
+
+</div>
+
+
+<script>
+const pageBaseURL = new URL("./", window.location.href);
+
+const mainPage = document.getElementById("main-page");
+const articleView = document.getElementById("article-view");
+const articleContent = document.getElementById("article-content");
+const articleError = document.getElementById("article-error");
+const backButton = document.getElementById("back-button");
+
+let currentArticleURL = null;
+
+
+function getArticleURL(file) {
+    return new URL(file, pageBaseURL);
+}
+
+
+function showMainPage() {
+    mainPage.style.display = "block";
+    articleView.style.display = "none";
+
+    articleContent.innerHTML = "";
+    articleError.style.display = "none";
+
+    currentArticleURL = null;
+
+    document.title = "Newsletter — Working Drafts | AdBuster";
+}
+
+
+function showArticleView() {
+    mainPage.style.display = "none";
+    articleView.style.display = "block";
+}
+
+
+function updateArticleLinks(articleURL) {
+
+    const links = articleContent.querySelectorAll("a[href]");
+
+    links.forEach(link => {
+
+        const href = link.getAttribute("href");
+
+        if (!href || href.startsWith("#")) {
+            return;
+        }
+
+        let targetURL;
+
+        try {
+            targetURL = new URL(href, articleURL);
+        } catch {
+            return;
+        }
+
+        if (
+            targetURL.origin === window.location.origin &&
+            targetURL.pathname.toLowerCase().endsWith(".md")
+        ) {
+            link.addEventListener("click", function(event) {
+                event.preventDefault();
+                openArticle(targetURL.href, true);
+            });
+        }
+
+    });
+
+}
+
+
+async function openArticle(file, addHistory = true) {
+
+    const articleURL = file instanceof URL
+        ? file
+        : getArticleURL(file);
+
+    showArticleView();
+
+    articleContent.innerHTML = "<p>Loading article...</p>";
+    articleError.style.display = "none";
+
+    currentArticleURL = articleURL;
+
+    try {
+
+        const response = await fetch(articleURL.href);
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const markdown = await response.text();
+
+        articleContent.innerHTML = marked.parse(markdown);
+
+        const images = articleContent.querySelectorAll("img");
+
+        images.forEach(img => {
+
+            const src = img.getAttribute("src");
+
+            if (src && !/^(https?:|data:|\/)/i.test(src)) {
+                img.src = new URL(src, articleURL).href;
+            }
+
+        });
+
+        updateArticleLinks(articleURL);
+
+        const articleName = decodeURIComponent(
+            articleURL.pathname.split("/").pop()
+        ).replace(/\.md$/i, "");
+
+        document.title = articleName + " | AdBuster";
+
+        if (addHistory) {
+
+            const relativePath = articleURL.href.replace(pageBaseURL.href, "");
+
+            history.pushState(
+                { article: relativePath },
+                "",
+                "#article=" + encodeURIComponent(relativePath)
+            );
+
+        }
+
+    } catch (error) {
+
+        articleContent.innerHTML = "";
+
+        articleError.style.display = "block";
+        articleError.textContent =
+            "Unable to load this document. Please check that the Markdown file exists. (" +
+            error.message + ")";
+
+    }
+
+}
+
+
+function handleMainPageLinks() {
+
+    const links = mainPage.querySelectorAll('a[href$=".md"]');
+
+    links.forEach(link => {
+
+        link.addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            const targetURL = new URL(
+                link.getAttribute("href"),
+                pageBaseURL
+            );
+
+            openArticle(targetURL.href, true);
+
+        });
+
+    });
+
+}
+
+
+function goBack() {
+
+    if (history.state && history.state.article) {
+        history.back();
+    } else {
+        history.pushState({}, "", pageBaseURL.href);
+        showMainPage();
+    }
+
+}
+
+
+backButton.addEventListener("click", goBack);
+
+
+window.addEventListener("popstate", function(event) {
+
+    if (event.state && event.state.article) {
+        openArticle(
+            getArticleURL(event.state.article),
+            false
+        );
+    } else {
+        showMainPage();
+    }
+
+});
+
+
+function handleInitialHash() {
+
+    if (window.location.hash.startsWith("#article=")) {
+
+        const relativePath = decodeURIComponent(
+            window.location.hash.substring("#article=".length)
+        );
+
+        openArticle(relativePath, false);
+
+    }
+
+}
+
+
+handleMainPageLinks();
+handleInitialHash();
+
+</script>
 
 </body>
 </html>
