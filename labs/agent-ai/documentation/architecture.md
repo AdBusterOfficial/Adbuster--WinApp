@@ -435,6 +435,12 @@ The current system should be understood as an evolving research assistant rather
 
 ---
 
-**© 2026 D.P-G. | AdBuster Research Labs, Dublin**
+**Project:** AdBuster AI Agent  
+**Associated Research:** AdBuster PRO / CEPA Logic  
+**Author:** D.P-G.  
+**Location:** Dublin, Ireland  
+**Status:** Private Research & Development
 
-*Independent Research & Development*
+---
+
+© 2026 D.P-G. | AdBuster Research Labs
