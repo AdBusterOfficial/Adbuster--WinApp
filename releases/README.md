@@ -62,6 +62,8 @@ Use the official ZIP package. Automatically generated GitHub source archives are
 
 <br>
 
+<br>
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png" alt="Footer" width="700" style="max-width:100%;max-height:90px;height:auto;object-fit:contain;">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png" alt="Footer" width="100%">
 </p>
