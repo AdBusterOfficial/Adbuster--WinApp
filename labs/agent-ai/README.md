@@ -12,16 +12,6 @@
   Research Tool · Documentation Retrieval · Knowledge Analysis
 </p>
 
----
-
-# AdBuster AI Agent
-
-**Local AI-Powered Engineering Research Assistant**
-
-Research Tool · Documentation Retrieval · Knowledge Analysis
-
----
-
 ## Overview
 
 AdBuster AI Agent is a local research assistant developed alongside the AdBuster PRO project.
