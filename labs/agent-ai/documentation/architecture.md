@@ -433,8 +433,6 @@ Further development may improve:
 
 The current system should be understood as an evolving research assistant rather than a fully automated semantic verification platform.
 
----
-
 **Project:** AdBuster AI Agent  
 **Associated Research:** AdBuster PRO / CEPA Logic  
 **Author:** D.P-G.  
@@ -443,4 +441,6 @@ The current system should be understood as an evolving research assistant rather
 
 ---
 
-© 2026 D.P-G. | AdBuster Research Labs
+© 2026 D.P-G. | AdBuster Research Labs, Dublin
+
+*Independent Research & Development*
