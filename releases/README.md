@@ -47,7 +47,7 @@ Use the official ZIP package. Automatically generated GitHub source archives are
 
 ## Demonstration
 
-[Watch AdBuster demonstration](https://github.com/AdBusterOfficial/Adbuster--WinApp/releases/download/v2.0/AdBuster_demo.mp4)
+[Watch AdBuster Interactive Demo](https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/think-like-cepa/AdBuster%20Interactive%20Demo/)
 
 ## Original GitHub Release
 
