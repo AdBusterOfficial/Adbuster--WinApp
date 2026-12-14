@@ -35,7 +35,7 @@
     <img src="https://img.shields.io/badge/POSTS-Project_Publications-17263d?style=for-the-badge&labelColor=263953">
   </a>
   &nbsp;
-  <a href="PODCAST_LINK">
+  <a href="https://adbusterofficial.github.io/Adbuster--WinApp/newsletter/podcast/">
     <img src="https://img.shields.io/badge/PODCAST-Listen_Now-17263d?style=for-the-badge&labelColor=263953">
   </a>
 </p>
