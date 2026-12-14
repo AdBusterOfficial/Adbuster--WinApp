@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/AdBusterOfficial/Adbuster--WinApp/raw/main/banner.png" alt="AdBuster Banner" width="700">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/banner.png" alt="AdBuster Banner" width="700" style="max-width:100%;height:auto;">
 </p>
 
 # AdBuster 2.0 — Experimental Test Build
@@ -41,6 +41,7 @@ CEPA Logic is an independent concept currently undergoing research and analysis.
 **File size:** 496 MB
 
 **SHA256:**
+
 `cd1034c6f2458f6d480b307e63e087b44d6bb367bc09ad1ce29bfe64309b3725`
 
 The original ZIP filename is retained.
@@ -62,6 +63,5 @@ Use the official ZIP package. Automatically generated GitHub source archives are
 <br>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png" alt="Footer" width="100%">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png" alt="Footer" width="700" style="max-width:100%;max-height:90px;height:auto;object-fit:contain;">
 </p>
-
