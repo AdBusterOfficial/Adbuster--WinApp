@@ -131,8 +131,6 @@ All processing remains on your PC. No data is uploaded.
 
 The **CEPA Logic Wiki** documents the framework's concepts, methodology, design principles, processing models, case studies, publications, and ongoing research.
 
-📖 [Explore the CEPA Logic Wiki →](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki)
-
 <p align="center">
   <a href="wiki/">
     <img src="https://img.shields.io/badge/WIKI-CEPA_Logic_Knowledge_Base-17263d?style=for-the-badge&labelColor=263953">
