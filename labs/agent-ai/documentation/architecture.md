@@ -127,6 +127,8 @@ These classifications help organise research material but do not independently e
 
 ## 5. Knowledge Storage Layer
 
+![Two Databases — Separating Memory from Knowledge](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/agent-ai/documentation/Two_Databases_Separating_Memory.png)
+
 The original Agent AI 1.5 architecture uses two SQLite databases with separate responsibilities.
 
 This separation distinguishes established assistant memory from the knowledge storage used for research and document retrieval.
