@@ -49,11 +49,11 @@ Prefer listening to reading? Listen to AdBuster Research Notes on Spotify.
 
 --- 
 
-<p><a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki">← Go to CEPA Logic Wiki</a></p>
+[← Go to CEPA Logic Wiki](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki)
 
-<p><a href="https://github.com/AdBusterOfficial/Adbuster--WinApp">← Go to AdBuster PRO Repository</a></p>
+[← Go to AdBuster PRO Repository](https://github.com/AdBusterOfficial/Adbuster--WinApp)
 
-<p><a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter/working-drafts">← Go to Newsletter Working-Draft</a></p>
+[← Go to Newsletter Working-Draft](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter/working-drafts)
 
 ---
 
