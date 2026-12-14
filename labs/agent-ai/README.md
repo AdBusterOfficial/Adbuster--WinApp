@@ -1,16 +1,8 @@
-<p align="center">
-  <img src="AdBuster_AI_Agent.png" width="650" alt="AdBuster AI Agent">
-</p>
+# AdBuster AI Agent
 
-<h1 align="center">AdBuster AI Agent</h1>
+**Local AI-Powered Engineering Research Assistant**
 
-<p align="center">
-  <strong>Local AI-Powered Engineering Research Assistant</strong>
-</p>
-
-<p align="center">
-  Research Tool · Documentation Retrieval · Knowledge Analysis
-</p>
+Research Tool · Documentation Retrieval · Knowledge Analysis
 
 ---
 
@@ -18,50 +10,28 @@
 
 AdBuster AI Agent is a local research assistant developed alongside the AdBuster PRO project.
 
-Its purpose is to support the retrieval, organisation and analysis of engineering knowledge generated during long-term software development and experimentation.
+It explores how AI-assisted tools can support the retrieval, organisation and analysis of engineering knowledge accumulated during long-term software development and experimentation.
 
-Engineering projects accumulate information across multiple sources:
+The knowledge base may contain:
 
-- Technical documentation.
-- Source code and configuration files.
-- Research notes and development reports.
-- Experimental observations.
-- Architectural decisions.
-- Historical project records.
+- Technical documentation and source code.
+- Configuration files and research notes.
+- Experimental observations and development reports.
+- Architectural decisions and historical records.
 
-As projects grow, locating relevant information and understanding its original context becomes increasingly difficult.
-
-AdBuster AI Agent explores ways to make this knowledge easier to retrieve, examine and organise.
-
-## Purpose
-
-The project investigates how a local research assistant can support engineering work by connecting questions with relevant information stored in a structured knowledge base.
-
-The central objectives include:
-
-- Searching local engineering documentation.
-- Retrieving relevant information fragments.
-- Organising and classifying technical sources.
-- Analysing relationships between documents.
-- Supporting information synthesis.
-- Preserving references to original sources.
-- Maintaining access to historical project knowledge.
-
-The objective is not to replace engineering judgement.
-
-It is to make accumulated project knowledge easier to find, understand and verify.
+As projects grow, finding relevant information and understanding its original context becomes increasingly difficult.
 
 ## Research Areas
 
-Development and experimentation focus on several areas:
+Development and experimentation focus on five areas:
 
 **1. Documentation Retrieval**
 
-Searching technical documents and identifying information relevant to a specific engineering question.
+Searching technical documents and identifying information relevant to specific engineering questions.
 
 **2. Knowledge Organisation**
 
-Importing and organising different types of project documentation and research materials.
+Importing, indexing and organising different types of project documentation.
 
 **3. Information Analysis**
 
@@ -73,7 +43,7 @@ Maintaining connections between retrieved information and its original documenta
 
 **5. Research Assistance**
 
-Exploring how AI-assisted tools can support technical investigation, documentation analysis and long-term knowledge management.
+Supporting technical investigation, documentation analysis and information synthesis.
 
 These areas represent the project's research direction. Their implementation and maturity depend on the current development version.
 
@@ -91,33 +61,28 @@ The Agent is a separate supporting tool. It does not replace the AdBuster PRO ap
 
 ## Development Status
 
-AdBuster AI Agent is an ongoing private research and development project.
+AdBuster AI Agent remains an ongoing private research and development project.
 
-Development includes experimentation with:
+Current development explores:
 
-- Local knowledge storage.
+- Local knowledge storage and document indexing.
 - Multiple documentation formats.
-- Document retrieval and indexing.
+- Document retrieval and classification.
 - Technical source analysis.
-- Information classification.
-- Research-oriented synthesis.
-- Graphical user interface and workflow improvements.
+- AI-assisted information synthesis.
+- Graphical interface and workflow improvements.
 
-Capabilities are progressively developed, evaluated and refined.
-
-The project should be understood as an evolving research tool rather than a finished public software product.
+The project is an evolving research tool, not a finished public software product.
 
 ## Design Philosophy
 
-Long-term engineering work produces valuable knowledge.
-
-However, storing information does not automatically make it accessible or useful.
+Long-term engineering work produces valuable knowledge. However, storing information does not automatically make it accessible or useful.
 
 A research assistant should help establish a connection between:
 
 **QUESTION → RETRIEVAL → SOURCE → CONTEXT → ANALYSIS**
 
-An important principle is maintaining the distinction between retrieved information, its interpretation and evidence of actual system behaviour.
+An important principle is distinguishing retrieved information and its interpretation from evidence of actual system behaviour.
 
 A technical document may describe an intention.
 
@@ -129,13 +94,11 @@ Their contents must be interpreted within the appropriate context.
 
 ## Project Scope
 
-AdBuster AI Agent is currently developed for local research and engineering documentation workflows.
+The Agent focuses on local engineering research and documentation workflows.
 
-It is not presented as a general-purpose autonomous AI system.
+Its objective is to make accumulated project knowledge easier to find, understand and verify, while supporting rather than replacing engineering judgement.
 
-Its development focuses on practical assistance with accumulated technical knowledge, document retrieval and research activities.
-
-Further development will depend on experimentation, implementation results and evaluation.
+It is not designed or presented as a general-purpose autonomous AI system.
 
 ---
 
