@@ -30,9 +30,9 @@ As projects grow, finding relevant information and understanding its original co
 ## Documentation
 
 <p>
-    <a href="documentation/architecture.md">System Architecture</a><br>
-    <a href="documentation/capabilities.md">Capabilities</a><br>
-    <a href="documentation/research_direction.md">Research Direction</a>
+    <a href="https://adbusterofficial.github.io/Adbuster--WinApp/labs/agent-ai/documentation/architecture.html">System Architecture</a><br>
+    <a href="https://adbusterofficial.github.io/Adbuster--WinApp/labs/agent-ai/documentation/capabilities.html">Capabilities</a><br>
+    <a href="https://adbusterofficial.github.io/Adbuster--WinApp/labs/agent-ai/documentation/research_direction.html">Research Direction</a>
 </p>
 
 ## Research Areas
