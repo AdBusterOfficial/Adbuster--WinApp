@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/banner.png" alt="AdBuster Banner" width="800" style="max-width:100%;height:auto;">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/banner.png" alt="AdBuster Banner" width="700" style="max-width:100%;height:auto;">
 </p>
 
 # AdBuster 2.0 — Experimental Test Build
