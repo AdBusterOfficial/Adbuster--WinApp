@@ -29,9 +29,11 @@ As projects grow, finding relevant information and understanding its original co
 
 ## Documentation
 
-<a href="documentation/architecture.md">System Architecture</a>
-<a href="documentation/capabilities.md">Capabilities</a>
-<a href="documentation/research_direction.md">Research Direction</a>
+<p>
+    <a href="documentation/architecture.md">System Architecture</a><br>
+    <a href="documentation/capabilities.md">Capabilities</a><br>
+    <a href="documentation/research_direction.md">Research Direction</a>
+</p>
 
 ## Research Areas
 
