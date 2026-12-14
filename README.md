@@ -133,6 +133,12 @@ The **CEPA Logic Wiki** documents the framework's concepts, methodology, design 
 
 📖 [Explore the CEPA Logic Wiki →](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki)
 
+<p align="center">
+  <a href="wiki/">
+    <img src="https://img.shields.io/badge/WIKI-CEPA_Logic_Knowledge_Base-17263d?style=for-the-badge&labelColor=263953">
+  </a>
+</p>
+
 ---
 
 ### 🎮 Can You Think Like CEPA™?
