@@ -1,208 +1,90 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>AdBuster Research Notes — Podcast</title>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/newsletter/podcast/spotify_podcast_cover.png" alt="AdBuster Research Notes Podcast" width="100%">
+</p>
 
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+# AdBuster Research Notes — Podcast
 
-<style>
-* {
-    box-sizing: border-box;
-}
+Audio editions of AdBuster Research Notes, featuring reflections on CEPA Logic, automation, system stability and the development of the project.
 
-body {
-    margin: 0;
-    padding: 0;
-    background: #ffffff;
-    color: #1f2328;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-                 Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-}
+This page provides a central index of published audio editions, with direct links to Spotify.
 
-.container {
-    max-width: 1050px;
-    margin: 35px auto;
-    padding: 0 32px;
-}
+## Available Episodes
 
-.header {
-    border-bottom: 1px solid #d1d9e0;
-    padding-bottom: 18px;
-    margin-bottom: 30px;
-}
+### 13. CEPA Event Recorder — Observing, Recording and Understanding System Behaviour
 
-.header h1 {
-    font-size: 25px;
-    font-weight: 600;
-    margin: 0;
-}
+[▶ Listen on Spotify](https://open.spotify.com/episode/61bsQyKl5V2MCwVhcX1dtS?si=T2IUKBgARPqNG685fppPHw))
 
-.header p {
-    color: #59636e;
-    margin: 5px 0 0;
-    font-size: 14px;
-}
+### 12. Why AdBuster 3.0 (NEXT) Now Has Two Decision Engines
 
-#content {
-    min-height: 300px;
-}
+[▶ Listen on Spotify](https://open.spotify.com/episode/0xFTbUB91SztpjSCxk599V?si=e56290894f844273)
 
-#content img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin: 20px auto;
-}
+### 11. The Last Mile Problem in Real-Time Systems
 
-#content img[alt="AdBuster Research Notes Podcast"] {
-    width: 100%;
-    max-width: 700px;
-}
+[▶ Listen on Spotify](https://open.spotify.com/episode/4ArDlr1133oaH1onNG4jlC?si=cbd0fedb0c3b4b33)
 
-#content img[alt="Footer"] {
-    width: 100%;
-    max-width: 700px;
-    height: auto;
-}
+### 10. Why Successful Demos Don't Prove Reliability
 
-#content h1 {
-    font-size: 30px;
-    border-bottom: 1px solid #d1d9e0;
-    padding-bottom: 10px;
-}
+[▶ Listen on Spotify](https://open.spotify.com/episode/51YRESCJIlkvztBoYW8TdK?si=LAM1ptQMSMOE6htJUSZ2Zw)
 
-#content h2 {
-    font-size: 23px;
-    border-bottom: 1px solid #d8dee4;
-    padding-bottom: 7px;
-    margin-top: 32px;
-}
+### 9. A Month of AdBuster Research Notes: What I Learned
 
-#content h3 {
-    font-size: 18px;
-    margin-top: 25px;
-}
+[▶ Listen on Spotify](https://open.spotify.com/episode/0G9e8ymIDSTDVvim9Rr2QW?si=RZEgh7AhSh2AHUVyT8Dmow)
 
-#content a {
-    color: #0969da;
-    text-decoration: none;
-}
+### 8. AdBuster 3.0 — Inside the Hybrid Prototype
 
-#content a:hover {
-    text-decoration: underline;
-}
+[▶ Listen on Spotify](https://open.spotify.com/episode/0wbNGeOweEOH8nX4pWpxcE?si=bpu3mIAwRfaqHtC3YM3MgA)
 
-#content code {
-    background: #f6f8fa;
-    padding: 3px 6px;
-    border-radius: 4px;
-    font-size: 90%;
-    overflow-wrap: anywhere;
-}
+### 7. Why Context Matters in Intelligent Decision-Making
 
-#content hr {
-    border: 0;
-    border-top: 1px solid #d1d9e0;
-    margin: 30px 0;
-}
+[▶ Listen on Spotify](https://open.spotify.com/episode/26wPQ3aijYJnZ3Jk6Yg7PU?si=8e97e9a3aa454ad7o)
 
-#content ul {
-    padding-left: 28px;
-}
+### 6. Why Stability Matters More Than Accuracy
 
-#content li {
-    margin: 5px 0;
-}
+[▶ Listen on Spotify](https://open.spotify.com/episode/4FfBj5o4Bw89Ry3CBplkOo)
 
-.status {
-    color: #656d76;
-    padding: 20px 0;
-}
+### 5. Why CEPA Doesn’t Use AGC/DRC: Context Before Action
 
-@media (max-width: 650px) {
-    .container {
-        margin: 20px auto;
-        padding: 0 18px;
-    }
+[▶ Listen on Spotify](https://open.spotify.com/episode/2cHlOYiuUd9DMhiBNDqXjV)
 
-    #content h1 {
-        font-size: 25px;
-    }
+### 4. Introducing the CEPA Logic Wiki
 
-    #content h2 {
-        font-size: 21px;
-    }
-}
-</style>
-</head>
+[▶ Listen on Spotify](https://open.spotify.com/episode/0H8Y4FgUVUgK3IMKtsvAgB)
 
-<body>
+### 3. Why Most Automation Systems Overreact
 
-<div class="container">
+[▶ Listen on Spotify](https://open.spotify.com/episode/6H3Qyet6TJJxQCCqbTHIr7)
 
-    <header class="header">
-        <h1>AdBuster Research Notes — Podcast</h1>
-        <p>Audio editions and technical discussions</p>
-    </header>
+### 2. The Story Behind 987 Commits
 
-    <main id="content">
-        <p class="status">Loading podcast information...</p>
-    </main>
+[▶ Listen on Spotify](https://open.spotify.com/episode/71QP6fhapJ72FeVV8JRljP)
 
-</div>
+### 1. Why I Created CEPA Logic
 
-<script>
-async function loadPodcast() {
-    const content = document.getElementById("content");
+[▶ Listen on Spotify](https://open.spotify.com/episode/4D4DWuXBIdbVwlu89refdh)
 
-    try {
-        const response = await fetch("README.md");
+---
 
-        if (!response.ok) {
-            throw new Error("README.md could not be loaded.");
-        }
+## About This Collection
 
-        const markdown = await response.text();
+These audio editions complement the written AdBuster Research Notes newsletter and provide an alternative way to explore the ideas, experiences and development behind CEPA Logic.
 
-        if (typeof marked === "undefined") {
-            throw new Error("Markdown renderer could not be loaded.");
-        }
+New episodes will be listed here as they are published.
 
-        content.innerHTML = marked.parse(markdown);
+**Author:** D.P-G  
+**Project:** AdBuster Research Notes  
+**Location:** Dublin, Ireland
 
-        // Resolve images relative to the README file.
-        content.querySelectorAll("img[src]").forEach(img => {
-            img.src = new URL(
-                img.getAttribute("src"),
-                window.location.href
-            ).href;
-        });
+[← Go to Newsletter](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter)
 
-        // Open external links in a new tab.
-        content.querySelectorAll("a[href]").forEach(link => {
-            const href = link.getAttribute("href");
+[← Back to AdBuster PRO Repository](https://github.com/AdBusterOfficial/Adbuster--WinApp)
 
-            if (href && !href.startsWith("#")) {
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-            }
-        });
+---
 
-    } catch (error) {
-        content.innerHTML =
-            '<p class="status">Unable to load podcast information.</p>';
+© 2026 D.P-G. | AdBuster Research Labs, Dublin
 
-        console.error(error);
-    }
-}
+<br>
 
-loadPodcast();
-</script>
-
-</body>
-</html>
-
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png" alt="Footer" width="100%">
+</p>
