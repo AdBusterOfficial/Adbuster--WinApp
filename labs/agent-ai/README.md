@@ -1,3 +1,19 @@
+<p align="center">
+  <img src="AdBuster_AI_Agent.png" width="650" alt="AdBuster AI Agent">
+</p>
+
+<h1 align="center">AdBuster AI Agent</h1>
+
+<p align="center">
+  <strong>Local AI-Powered Engineering Research Assistant</strong>
+</p>
+
+<p align="center">
+  Research Tool · Documentation Retrieval · Knowledge Analysis
+</p>
+
+---
+
 # AdBuster AI Agent
 
 **Local AI-Powered Engineering Research Assistant**
