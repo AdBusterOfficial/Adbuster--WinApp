@@ -27,6 +27,12 @@ The knowledge base may contain:
 
 As projects grow, finding relevant information and understanding its original context becomes increasingly difficult.
 
+## Documentation
+
+- [System Architecture](documentation/architecture.md) — how Agent AI is structured.
+- [Capabilities](documentation/capabilities.md) — what the application currently supports.
+- [Research Direction](documentation/research_direction.md) — planned development and research objectives.
+
 ## Research Areas
 
 Development and experimentation focus on five areas:
