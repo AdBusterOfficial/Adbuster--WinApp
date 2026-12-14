@@ -29,9 +29,9 @@ As projects grow, finding relevant information and understanding its original co
 
 ## Documentation
 
-- [System Architecture](documentation/architecture.md) — how Agent AI is structured.
-- [Capabilities](documentation/capabilities.md) — what the application currently supports.
-- [Research Direction](documentation/research_direction.md) — planned development and research objectives.
+<a href="documentation/architecture.md">System Architecture</a>
+<a href="documentation/capabilities.md">Capabilities</a>
+<a href="documentation/research_direction.md">Research Direction</a>
 
 ## Research Areas
 
