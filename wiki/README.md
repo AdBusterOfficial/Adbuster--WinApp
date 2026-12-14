@@ -18,53 +18,53 @@ This knowledge base brings together the framework's concepts, methodology, desig
 
 ### 📝 Core Documents
 
-- [[CEPA Definition]]
-- [[CEPA Foundations]]
-- [[CEPA Design Principles]]
-- [[CEPA Logic Methodology]]
-- [[CEPA Pattern Analysis]]
-- [[CEPA Processing Flow]]
-- [[CEPA Decision Model]]
-- [[CEPA Context-Aware Engine]]
-- [[CEPA Logic Limitations]]
-- [[Why False Positives Matter]]
+- [CEPA Definition](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Definition)
+- [CEPA Foundations](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Foundations)
+- [CEPA Design Principles](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Design-Principles)
+- [CEPA Logic Methodology](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Logic-Methodology)
+- [CEPA Pattern Analysis](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Pattern-Analysis)
+- [CEPA Processing Flow](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Processing-Flow)
+- [CEPA Decision Model](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Decision-Model)
+- [CEPA Context-Aware Engine](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Context-Aware-Engine)
+- [CEPA Logic Limitations](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Logic-Limitations)
+- [Why False Positives Matter](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/Why-False-Positives-Matter)
 
 ### 🧠 Behavioural Components
 
-- [[Human Volume Logic]]
-- [[CEPA Anti-Oscillation System]]
-- [[CEPA Truth Validation]]
-- [[CEPA Event Recorder]]
-- [[CEPA vs DSP]]
-- [[CEPA Ads Behaviour]]
-- [[CEPA Dialog Behaviour]]
-- [[CEPA Music Behaviour]]
-- [[CEPA Normal Behaviour]]
+- [Human Volume Logic](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/Human-Volume-Logic)
+- [CEPA Anti-Oscillation System](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Anti-Oscillation-System)
+- [CEPA Truth Validation](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Truth-Validation)
+- [CEPA Event Recorder](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Event-Recorder)
+- [CEPA vs DSP](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-vs-DSP)
+- [CEPA Ads Behaviour](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Ads-Behaviour)
+- [CEPA Dialog Behaviour](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Dialog-Behaviour)
+- [CEPA Music Behaviour](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Music-Behaviour)
+- [CEPA Normal Behaviour](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Normal-Behaviour)
 
 ### 📝 Practical Applications
 
-- [[CEPA Case Studies]]
-- [[CEPA Use Cases]]
+- [CEPA Case Studies](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Case-Studies)
+- [CEPA Use Cases](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Use-Cases)
 
 ### 🧪 Research & Development
 
-- [[Audio-ML Training Pipeline — Experimental Research]]
-- [[CEPA Logic PRO v13 — Experimental Pattern Analysis]]
-- [[CEPA Evolution Timeline]]
-- [[CEPA Logic Threshold Evolution]]
-- [[CEPA ML Validation]]
-- [[Fallback Logic — Experimental CEPA PRO Model]]
-- [[AdBuster PRO — Laboratory System Configuration]]
-- [[Publications]]
-- [[Roadmap]]
+- [Audio-ML Training Pipeline — Experimental Research](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/Audio-ML-Training-Pipeline-—-Experimental-Research)
+- [CEPA Logic PRO v13 — Experimental Pattern Analysis](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Logic-PRO-v13-—-Experimental-Pattern-Analysis)
+- [CEPA Evolution Timeline](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Evolution-Timeline)
+- [CEPA Logic Threshold Evolution](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Logic-Threshold-Evolution)
+- [CEPA ML Validation](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-ML-Validation)
+- [Fallback Logic — Experimental CEPA PRO Model](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/Fallback-Logic-—-Experimental-CEPA-PRO-Model)
+- [AdBuster PRO — Laboratory System Configuration](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/AdBuster-PRO-—-Laboratory-System-Configuration)
+- [Publications](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/Publications)
+- [Roadmap](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/Roadmap)
 
 ### 📄 License
 
-- [[CEPA Logic License]]
+- [CEPA Logic License](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Logic-License)
 
 ### 📖 Reference
 
-- [[Glossary]]
+- [Glossary](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/Glossary)
 
 ---
 
@@ -104,7 +104,7 @@ Its research framework covers eleven behavioural patterns involving trends, drif
 
 These patterns describe the experimental framework and its intended behaviour. Their implementation may vary, and they must not be presented as verified features of the public AdBuster 2.0 prototype without confirmation against the relevant source code and software version.
 
-For the detailed description, see [[CEPA Logic PRO v13 — Experimental Pattern Analysis]].
+For the detailed description, see [CEPA Logic PRO v13 — Experimental Pattern Analysis](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Logic-PRO-v13-—-Experimental-Pattern-Analysis).
 
 ---
 
@@ -112,21 +112,21 @@ For the detailed description, see [[CEPA Logic PRO v13 — Experimental Pattern 
 
 **Start here:**
 
-➡ [[CEPA Definition]]
+➡ [CEPA Definition](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Definition)
 
 **Then continue with:**
 
-➡ [[CEPA Design Principles]]
+➡ [CEPA Design Principles](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Design-Principles)
 
-➡ [[CEPA Logic Methodology]]
+➡ [CEPA Logic Methodology](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Logic-Methodology)
 
-➡ [[CEPA Pattern Analysis]]
+➡ [CEPA Pattern Analysis](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Pattern-Analysis)
 
-➡ [[CEPA Case Studies]]
+➡ [CEPA Case Studies](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Case-Studies)
 
 **For experimental research:**
 
-➡ [[CEPA Logic PRO v13 — Experimental Pattern Analysis]]
+➡ [CEPA Logic PRO v13 — Experimental Pattern Analysis](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Logic-PRO-v13-—-Experimental-Pattern-Analysis)
 
 ---
 
