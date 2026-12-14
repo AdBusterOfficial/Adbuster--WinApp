@@ -82,13 +82,15 @@ The project is an evolving research tool, not a finished public software product
 
 ## Design Philosophy
 
-Long-term engineering work produces valuable knowledge. However, storing information does not automatically make it accessible or useful.
+Long-term engineering work produces valuable knowledge. However, storing information does not automatically make it accessible or easy to retrieve.
 
-A research assistant should help establish a connection between:
+AdBuster AI Agent explores how AI-assisted document retrieval and analysis can support access to accumulated engineering knowledge.
 
-**QUESTION → RETRIEVAL → SOURCE → CONTEXT → ANALYSIS**
+The intended workflow can be described as:
 
-An important principle is distinguishing retrieved information and its interpretation from evidence of actual system behaviour.
+**QUESTION → SEARCH → DOCUMENT RETRIEVAL → SOURCE IDENTIFICATION → ANALYSIS**
+
+An important principle is maintaining a clear distinction between retrieved information, its interpretation and verified evidence.
 
 A technical document may describe an intention.
 
@@ -96,7 +98,7 @@ A configuration file may describe a setting.
 
 A log may describe an event.
 
-Their contents must be interpreted within the appropriate context.
+Their contents must be interpreted carefully and in relation to their original sources.
 
 ## Project Scope
 
