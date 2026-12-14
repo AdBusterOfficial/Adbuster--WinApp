@@ -1,14 +1,20 @@
-# Agent AI 1.6 — System Architecture
+# Agent AI — System Architecture
 
 ## 1. Overview
 
-Agent AI 1.6 is a local Python desktop research assistant developed to support technical documentation retrieval, source analysis and evidence-based investigation.
+Agent AI is a local Python desktop research assistant developed to support technical documentation retrieval, knowledge management and research-oriented analysis.
 
-The application builds on the existing Agent AI 1.5 foundation while extending its research and document-analysis capabilities.
+The project evolved through several development stages.
 
-Its architecture combines several functional layers within a single Python application using a Tkinter graphical interface.
+Agent AI 1.3 established the initial concept of a local documentation and knowledge assistant focused on searching project materials and retrieving relevant information.
 
-The main architectural objective is to support research across different types of project material while maintaining a distinction between:
+Agent AI 1.5 expanded this concept through document importing, search, relevance ranking, conversation history and a two-database architecture separating existing assistant memory from research knowledge.
+
+Agent AI 1.6 builds on this foundation by extending document analysis, evidence retrieval and research capabilities.
+
+The application combines several functional layers within a single Python application using a Tkinter graphical interface.
+
+Its architectural objective is to support research across different types of project material while maintaining a distinction between:
 
 - Existing assistant memory.
 - Imported research documentation.
@@ -18,7 +24,7 @@ The main architectural objective is to support research across different types o
 - Analytical interpretation.
 - Verification results.
 
-Agent AI 1.6 is a developing research tool. Its analytical results depend on the quality, completeness and relevance of the available sources and retrieval mechanisms.
+Agent AI is an evolving research tool. Its analytical results depend on the quality, completeness and relevance of the available sources and retrieval mechanisms.
 
 ---
 
@@ -37,6 +43,10 @@ The main functional areas are:
 5. Static Code Analysis Layer
 6. Evidence Assessment and Claim Checking Layer
 7. Research Reporting Layer
+
+The original Agent AI 1.5 architecture established the local assistant and its knowledge-storage foundation.
+
+Agent AI 1.6 extends this structure with additional research and analysis functions.
 
 Each layer contributes to the overall research process while using shared application resources and database connections where required.
 
@@ -67,6 +77,10 @@ Longer-running operations can be handled through background threads to reduce un
 ## 4. Document Ingestion Layer
 
 The Document Ingestion Layer manages the introduction of external project material into the research environment.
+
+The original Agent AI 1.5 environment established document importing and access to project documentation.
+
+Agent AI 1.6 extends the range of supported formats and introduces additional processing mechanisms.
 
 Supported document and data formats include:
 
@@ -113,7 +127,11 @@ These classifications help organise research material but do not independently e
 
 ## 5. Knowledge Storage Layer
 
-The application uses two SQLite databases with separate responsibilities.
+The original Agent AI 1.5 architecture uses two SQLite databases with separate responsibilities.
+
+This separation distinguishes established assistant memory from the knowledge storage used for research and document retrieval.
+
+Agent AI 1.6 builds on this existing arrangement by extending the shared research knowledge database.
 
 ### `agent_memory.db` — Existing Memory
 
@@ -156,6 +174,8 @@ The two databases have different responsibilities.
 `agent_knowledge_15.db` provides the shared research knowledge storage and supports the extended research functions of Agent AI 1.6.
 
 This arrangement allows research capabilities to be extended while preserving the existing memory database and maintaining compatibility with the Agent AI 1.5 knowledge base.
+
+The two-database architecture is therefore an established design decision from Agent AI 1.5, not a new database arrangement introduced in Agent AI 1.6.
 
 ---
 
@@ -202,6 +222,8 @@ The retrieved content must still be examined in the context of its source type, 
 
 The Static Code Analysis Layer provides structural inspection of imported Python source files.
 
+This capability is part of the extended research functionality introduced in Agent AI 1.6.
+
 The analysis uses Python's Abstract Syntax Tree (AST) capabilities.
 
 It can identify and organise information about structures such as:
@@ -230,6 +252,8 @@ The presence of a function, class or command in source code must therefore be di
 ## 8. Evidence Assessment and Claim Checking Layer
 
 The Evidence Assessment and Claim Checking Layer supports the examination of statements against retrieved project material.
+
+This capability extends the research functions of Agent AI 1.6.
 
 It considers different categories of evidence, including:
 
@@ -383,7 +407,13 @@ The shared `agent_knowledge_15.db` database supports the additional research str
 
 ## 12. Development Status
 
-Agent AI 1.6 extends the existing Agent AI 1.5 foundation with additional document ingestion, source analysis, evidence retrieval and claim-assessment capabilities.
+Agent AI has evolved from an initial local documentation assistant into a broader research-oriented application.
+
+Agent AI 1.3 established the original concept.
+
+Agent AI 1.5 introduced the expanded local knowledge environment and the separation between existing memory and research knowledge.
+
+Agent AI 1.6 extends this foundation with additional document ingestion, source analysis, evidence retrieval and claim-assessment capabilities.
 
 The architecture is implemented within a single local Python desktop application.
 
@@ -400,3 +430,9 @@ Further development may improve:
 - Traceability between sources and analytical results.
 
 The current system should be understood as an evolving research assistant rather than a fully automated semantic verification platform.
+
+---
+
+**© 2026 D.P-G. | AdBuster Research Labs, Dublin**
+
+*Independent Research & Development*
