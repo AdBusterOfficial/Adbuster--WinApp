@@ -34,7 +34,9 @@
   <a href="posts/">
     <img src="https://img.shields.io/badge/POSTS-Project_Publications-17263d?style=for-the-badge&labelColor=263953">
   </a>
-  &nbsp;&nbsp;
+</p>
+
+<p align="center">
   <a href="releases/">
     <img src="https://img.shields.io/badge/RELEASES-AdBuster_2.0-17263d?style=for-the-badge&labelColor=263953">
   </a>
