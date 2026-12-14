@@ -53,6 +53,8 @@ Prefer listening to reading? Listen to AdBuster Research Notes on Spotify.
 
 [← Go to AdBuster PRO Repository](https://github.com/AdBusterOfficial/Adbuster--WinApp)
 
+[← Go to Newsletter Working-Draft`](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter/working-drafts)
+
 ---
 
 © 2026 D.P-G. | AdBuster Research Labs, Dublin
