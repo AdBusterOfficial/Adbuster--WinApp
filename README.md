@@ -72,15 +72,8 @@ Repository: <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/m
 </p>
 
 <p align="center">
-  <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/releases/tag/v2.0">
-    <img src="https://img.shields.io/badge/Download-Windows%20ZIP-blue?style=for-the-badge">
-  </a>
-</p>
-
-<p align="center">
-  <b>Latest Windows build:</b><br>
-  <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/releases/tag/v2.0">
-    AdBuster_2.0_PRO_Test.zip
+  <a href="releases/">
+    <img src="https://img.shields.io/badge/DOWNLOAD-AdBuster_2.0-17263d?style=for-the-badge&labelColor=263953">
   </a>
 </p>
 
