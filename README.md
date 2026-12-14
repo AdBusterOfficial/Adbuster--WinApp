@@ -1111,10 +1111,10 @@ If one server is slow or unavailable, try another mirror.
 
 | Server | QR Code |
 |--------|---------|
-| OneDrive (Main) | ![](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/ONEDRIVE_SERVER.png) |
-| MEGA | ![](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/MEGA_SERVER.png) |
-| Dropbox | ![](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/DROPBOX_SERVER.png) |
-| Google Drive | ![](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/GOOGLE_DRIVE_SERVER.png) |
+| OneDrive (Main) | ![](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/ONEDRIVE_SERVER.png) |
+| MEGA | ![](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/MEGA_SERVER.png) |
+| Dropbox | ![](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/DROPBOX_SERVER.png) |
+| Google Drive | ![](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/GOOGLE_DRIVE_SERVER.png) |
 
 ---
 
