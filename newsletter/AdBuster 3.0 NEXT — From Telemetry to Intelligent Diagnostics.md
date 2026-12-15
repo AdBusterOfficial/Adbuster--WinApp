@@ -84,6 +84,8 @@ The schema has also been extended with additional diagnostic fields:
 - `rms_dbfs`
 - `target_period`
 
+The cooldown field records whether the system is currently operating within a temporary post-action waiting period. In practical terms, cooldown helps prevent repeated reactions to closely spaced events by introducing a short interval during which additional actions may be limited or suppressed. Recording this state provides useful context when investigating why a particular event resulted in action, delay or no response.
+
 These fields make it possible to investigate relationships between measurements, ML outputs, contextual states and system decisions.
 
 For example, an advertisement detection flag can be examined alongside the ML probability, CEPA state and decision reason. This provides a more informative picture than examining the detection result in isolation.
