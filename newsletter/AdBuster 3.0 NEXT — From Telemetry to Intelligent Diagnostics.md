@@ -43,12 +43,10 @@ The implementation uses two principal tables.
 
 The `events` table records individual system events:
 
-| Field | Purpose |
-|---|---|
-| `id` | Unique event identifier |
-| `ts_utc` | UTC timestamp |
-| `kind` | Event category |
-| `detail` | Additional event information |
+- `id` — unique event identifier.
+- `ts_utc` — UTC timestamp.
+- `kind` — event category.
+- `detail` — additional event information.
 
 This structure provides a chronological record of selected operational activities.
 
