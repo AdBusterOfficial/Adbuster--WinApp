@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -216,25 +215,49 @@ body {
 
 <script>
 async function loadReadme() {
+
     const content = document.getElementById("content");
     const status = document.getElementById("status");
 
-    const repositoryBase =
-        "https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/";
-
-    const readmeUrl =
-        repositoryBase + "labs/hybrid/README.md";
-
-    const rawBase =
+    const repository =
         "https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/";
 
+    const readmeUrl = repository + "labs/hybrid/README.md";
+
+    const readerUrl =
+        "https://adbusterofficial.github.io/Adbuster--WinApp/labs/reader.html?file=";
+
+    function getMarkdownPath(url) {
+
+        const resolved = new URL(url);
+
+        if (
+            resolved.hostname === "github.com" &&
+            resolved.pathname.includes("/blob/main/")
+        ) {
+            return resolved.pathname.split("/blob/main/")[1];
+        }
+
+        if (
+            resolved.hostname === "raw.githubusercontent.com" &&
+            resolved.pathname.includes("/main/")
+        ) {
+            return resolved.pathname.split("/main/")[1];
+        }
+
+        return null;
+    }
+
     try {
-        const response = await fetch("./README.md", {
+
+        const response = await fetch(readmeUrl, {
             cache: "no-cache"
         });
 
         if (!response.ok) {
-            throw new Error("README.md could not be loaded. HTTP " + response.status);
+            throw new Error(
+                "README.md could not be loaded. HTTP " + response.status
+            );
         }
 
         const markdown = await response.text();
@@ -249,68 +272,100 @@ async function loadReadme() {
         content.innerHTML = DOMPurify.sanitize(html);
 
         /*
-         * FIX 1:
-         * Markdown document links (.md) open in GitHub's
-         * formatted document view, not as raw text.
+         * Markdown document links:
+         * Open through the shared reader instead of GitHub.
          */
+
         content.querySelectorAll("a[href]").forEach(link => {
+
             const href = link.getAttribute("href");
 
-            if (!href) return;
+            if (!href || href.startsWith("#")) {
+                return;
+            }
 
             try {
-                const resolvedUrl = new URL(href, readmeUrl);
 
-                if (
-                    resolvedUrl.pathname.toLowerCase().endsWith(".md") &&
-                    resolvedUrl.hostname === "github.com"
-                ) {
-                    link.href = resolvedUrl.href;
+                const resolved = new URL(href, readmeUrl);
+                const path = getMarkdownPath(resolved.href);
+
+                if (path && path.toLowerCase().endsWith(".md")) {
+
+                    let readerPath;
+
+                    if (path.startsWith("labs/")) {
+                        readerPath = path.substring(5);
+                    } else if (path.startsWith("docs/")) {
+                        readerPath = path;
+                    } else {
+                        return;
+                    }
+
+                    link.href =
+                        readerUrl + encodeURIComponent(readerPath);
+
+                    link.removeAttribute("target");
+                    link.removeAttribute("rel");
+
+                } else {
+
                     link.target = "_blank";
                     link.rel = "noopener noreferrer";
+
                 }
+
             } catch (error) {
-                console.warn("Could not resolve Markdown link:", href);
+                console.error("Hybrid link error:", href, error);
             }
         });
 
         /*
-         * FIX 2:
-         * Convert GitHub blob image URLs to raw image URLs.
-         * This conversion applies ONLY to images, never to links.
+         * Images:
+         * Resolve relative image paths against the original README.
          */
-        content.querySelectorAll("img[src]").forEach(img => {
-            const src = img.getAttribute("src");
 
-            if (!src) return;
+        content.querySelectorAll("img[src]").forEach(img => {
 
             try {
-                let imageUrl = new URL(src, rawBase + "labs/hybrid/README.md");
+
+                const resolved = new URL(
+                    img.getAttribute("src"),
+                    readmeUrl
+                );
 
                 if (
-                    imageUrl.hostname === "github.com" &&
-                    imageUrl.pathname.includes("/blob/main/")
+                    resolved.hostname === "github.com" &&
+                    resolved.pathname.includes("/blob/main/")
                 ) {
-                    imageUrl.hostname = "raw.githubusercontent.com";
-                    imageUrl.pathname = imageUrl.pathname.replace(
-                        "/blob/main/",
-                        "/"
-                    );
-
-                    img.src = imageUrl.href;
+                    img.src = resolved.href
+                        .replace(
+                            "https://github.com/",
+                            "https://raw.githubusercontent.com/"
+                        )
+                        .replace("/blob/main/", "/main/");
+                } else if (
+                    resolved.hostname === "raw.githubusercontent.com"
+                ) {
+                    img.src = resolved.href;
+                } else if (
+                    resolved.origin === new URL(readmeUrl).origin
+                ) {
+                    img.src = resolved.href;
                 }
+
             } catch (error) {
-                console.warn("Could not resolve image:", src);
+                console.error("Hybrid image error:", error);
             }
         });
 
         status.style.display = "none";
 
     } catch (error) {
+
         status.textContent =
             "Unable to load README.md. Please check the file location.";
 
-        console.error("Hybrid documentation loading error:", error);
+        console.error("Hybrid README error:", error);
     }
 }
 
@@ -319,4 +374,3 @@ loadReadme();
 
 </body>
 </html>
-```
