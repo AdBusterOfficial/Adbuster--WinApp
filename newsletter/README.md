@@ -16,6 +16,7 @@ AdBuster Research Notes documents the ongoing development of AdBuster and CEPA L
 
 ## ✅ Editions
 
+- **2026-12-15** (14) –  [AdBuster 3.0 NEXT — From Telemetry to Intelligent Diagnostics](./AdBuster%203.0%20NEXT%20—%20From%20Telemetry%20to%20Intelligent%20Diagnostics.md)
 - **2026-12-09** (13) –  [CEPA Event Recorder — Observing, Recording and Understanding System Behaviour](./CEPA%20Event%20Recorder%20—%20Observing%2C%20Recording%20and%20Understanding%20System%20Behaviour.md)
 - **2026-11-30** (12) –  [Why AdBuster 3.0 (NEXT) Now Has Two Decision Engines](./Two%20Decision%20Engines.md)
 - **2026-11-22** (11) –  [The Last Mile Problem in Real-Time Systems](./The%20Verification%20Gap.md)
@@ -42,10 +43,9 @@ Prefer listening to reading? Listen to AdBuster Research Notes on Spotify.
 
 ## 🔼 Upcoming Editions
 
-- **Coming Next** - AdBuster 3.0 NEXT - From Telemetry to Intelligent Diagnostics
-- Beyond Event Recording
+- **Coming Next** - Beyond Event Recording
 - Inside a Local Knowledge Agent
-
+- ?
 
 --- 
 
