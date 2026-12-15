@@ -1,1 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>AdBuster 3.0 NEXT | Technical Documentation</title>
+
+<meta name="description" content="AdBuster 3.0 NEXT – experimental research prototype, technical documentation and AI Shadow behavioural evaluation.">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #1f2328;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+}
+
+.header {
+    width: 100%;
+    max-width: 1100px;
+    margin: 25px auto 0;
+    padding: 0 25px;
+}
+
+.header img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 35px 45px;
+}
+
+#content {
+    overflow-wrap: break-word;
+}
+
+#content h1 {
+    font-size: 2em;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #d1d9e0;
+}
+
+#content h2 {
+    margin-top: 38px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #d1d9e0;
+    font-size: 1.5em;
+}
+
+#content h3 {
+    margin-top: 28px;
+}
+
+#content p {
+    margin: 16px 0;
+}
+
+#content a {
+    color: #0969da;
+    text-decoration: none;
+}
+
+#content a:hover {
+    text-decoration: underline;
+}
+
+#content img {
+    max-width: 100%;
+    height: auto;
+}
+
+#content pre {
+    padding: 16px;
+    overflow-x: auto;
+    background: #f6f8fa;
+    border-radius: 6px;
+}
+
+#content code {
+    padding: 2px 5px;
+    background: #f6f8fa;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+#content pre code {
+    padding: 0;
+    background: transparent;
+}
+
+#content blockquote {
+    margin: 20px 0;
+    padding: 2px 18px;
+    border-left: 4px solid #d1d9e0;
+    color: #59636e;
+}
+
+#content ul,
+#content ol {
+    padding-left: 28px;
+}
+
+#content li {
+    margin: 5px 0;
+}
+
+#content hr {
+    border: 0;
+    border-top: 1px solid #d1d9e0;
+    margin: 30px 0;
+}
+
+#content table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+}
+
+#content th,
+#content td {
+    padding: 9px 13px;
+    border: 1px solid #d1d9e0;
+    text-align: left;
+}
+
+#content th {
+    background: #f6f8fa;
+}
+
+.status {
+    text-align: center;
+    padding: 60px 20px;
+    color: #656d76;
+}
+
+.footer {
+    max-width: 1100px;
+    margin: 30px auto 0;
+    padding: 20px 25px 35px;
+    text-align: center;
+}
+
+.footer img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.copyright {
+    margin: 25px 0;
+    color: #656d76;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .container {
+        padding: 20px;
+        margin: 15px auto;
+    }
+
+    .header {
+        padding: 0 15px;
+    }
+
+    .footer {
+        padding: 15px;
+    }
+
+    #content h1 {
+        font-size: 1.65em;
+    }
+
+    #content h2 {
+        font-size: 1.3em;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <img
+        src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/header.png"
+        alt="AdBuster Header">
+</header>
+
+<main class="container">
+
+    <article id="content">
+        <div class="status">
+            Loading AdBuster documentation...
+        </div>
+    </article>
+
+</main>
+
+<footer class="footer">
+
+    <div class="copyright">
+        © 2026 <strong>D.P-G. | AdBuster Research Labs, Dublin</strong>
+    </div>
+
+    <img
+        src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png"
+        alt="AdBuster Footer">
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<script>
+
+async function loadDocumentation() {
+
+    const content = document.getElementById("content");
+
+    try {
+
+        const response = await fetch("./README.md");
+
+        if (!response.ok) {
+            throw new Error("README.md could not be loaded.");
+        }
+
+        let markdown = await response.text();
+
+        // Convert GitHub image URLs into direct image URLs
+        markdown = markdown.replace(
+            /https:\/\/github\.com\/([^/]+\/[^/]+)\/blob\/([^/]+)\//g,
+            "https://raw.githubusercontent.com/$1/$2/"
+        );
+
+        // Configure Markdown renderer
+        marked.setOptions({
+            gfm: true,
+            breaks: true
+        });
+
+        // Render Markdown and sanitize HTML
+        const html = marked.parse(markdown);
+
+        content.innerHTML = DOMPurify.sanitize(html);
+
+        // Open external links in a new tab
+        content.querySelectorAll("a").forEach(link => {
+
+            if (link.hostname && link.hostname !== location.hostname) {
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+            }
+
+        });
+
+        // Make documentation images responsive
+        content.querySelectorAll("img").forEach(img => {
+            img.loading = "lazy";
+            img.style.maxWidth = "100%";
+            img.style.height = "auto";
+        });
+
+    } catch (error) {
+
+        content.innerHTML = `
+            <div class="status">
+                <h2>Documentation unavailable</h2>
+                <p>${error.message}</p>
+                <p>Please check that README.md is available
+                in the same directory as index.html.</p>
+            </div>
+        `;
+
+    }
+
+}
+
+loadDocumentation();
+
+</script>
+
+</body>
+</html>
