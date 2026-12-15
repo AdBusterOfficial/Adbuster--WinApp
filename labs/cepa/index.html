@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -139,7 +139,6 @@ body {
 }
 
 @media (max-width: 700px) {
-
     .container {
         padding: 15px;
     }
@@ -182,25 +181,12 @@ const content = document.getElementById("content");
 const REPO_RAW =
 "https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/";
 
-const REPO_BLOB =
-"https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/";
-
 const PAGES_BASE =
-"https://adbusterofficial.github.io/Adbuster--WinApp/";
+"https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/";
 
-const REPO_PATH = new URL(PAGES_BASE).pathname;
+const DEFAULT_DOCUMENT = "labs/cepa/README.md";
 
-const currentPath = window.location.pathname;
-
-const initialFile = currentPath.startsWith(REPO_PATH)
-    ? currentPath.substring(REPO_PATH.length)
-    : "labs/cepa/README.md";
-
-const initialDocument = initialFile.endsWith(".md")
-    ? initialFile
-    : initialFile.replace(/index\.html$|\/?$/, "README.md");
-
-let currentDocument = initialDocument;
+let currentDocument = DEFAULT_DOCUMENT;
 let loadingId = 0;
 
 marked.setOptions({
@@ -209,23 +195,28 @@ marked.setOptions({
 });
 
 
-// Convert GitHub blob URLs into repository paths
-function getRepositoryPath(url) {
+// Encode repository path
 
-    const parsed = new URL(url);
-
-    if (
-        parsed.hostname === "github.com" &&
-        parsed.pathname.includes("/blob/main/")
-    ) {
-        return parsed.pathname.split("/blob/main/")[1];
-    }
-
-    return null;
+function encodePath(path) {
+    return path.split("/")
+        .map(segment => encodeURIComponent(segment))
+        .join("/");
 }
 
 
-// Resolve relative repository paths
+// Normalize repository path
+
+function normalizePath(path) {
+
+    return decodeURIComponent(path)
+        .replace(/^\/+/, "")
+        .replace(/\/+/g, "/");
+
+}
+
+
+// Resolve relative paths
+
 function resolveRepositoryPath(path, baseDocument) {
 
     const base = new URL(
@@ -233,13 +224,57 @@ function resolveRepositoryPath(path, baseDocument) {
         "https://repository.local/"
     );
 
-    return decodeURIComponent(
-        new URL(path, base).pathname.substring(1)
+    const resolved = new URL(path, base);
+
+    return normalizePath(
+        resolved.pathname.substring(1)
     );
+
 }
 
 
-// Load Markdown document from GitHub
+// Get GitHub repository path
+
+function getRepositoryPath(url) {
+
+    try {
+
+        const parsed = new URL(url);
+
+        if (
+            parsed.hostname === "github.com" &&
+            parsed.pathname.includes("/blob/main/")
+        ) {
+
+            return normalizePath(
+                parsed.pathname.split("/blob/main/")[1]
+            );
+
+        }
+
+    } catch (error) {
+
+        return null;
+
+    }
+
+    return null;
+
+}
+
+
+// Create reader URL
+
+function getReaderURL(documentPath) {
+
+    return PAGES_BASE +
+        "?doc=" + encodeURIComponent(documentPath);
+
+}
+
+
+// Load Markdown document
+
 async function renderDocument(documentPath, updateHistory = false) {
 
     const requestId = ++loadingId;
@@ -252,18 +287,30 @@ async function renderDocument(documentPath, updateHistory = false) {
             </div>
         `;
 
-        const cleanPath = decodeURIComponent(documentPath)
-            .replace(/^\/+/, "");
+        const cleanPath = normalizePath(documentPath);
 
-        const rawURL = REPO_RAW +
-            cleanPath.split("/").map(encodeURIComponent).join("/");
+        if (
+            !cleanPath.startsWith("labs/cepa/") ||
+            !cleanPath.toLowerCase().endsWith(".md")
+        ) {
+
+            throw new Error("Invalid CEPA document path.");
+
+        }
+
+        const rawURL = REPO_RAW + encodePath(cleanPath);
 
         const response = await fetch(rawURL, {
             cache: "no-cache"
         });
 
         if (!response.ok) {
-            throw new Error("HTTP " + response.status);
+
+            throw new Error(
+                "HTTP " + response.status +
+                " – " + cleanPath
+            );
+
         }
 
         const markdown = await response.text();
@@ -274,9 +321,9 @@ async function renderDocument(documentPath, updateHistory = false) {
 
         content.innerHTML = DOMPurify.sanitize(html);
 
-        currentDocument = cleanPath;
 
         // Process images
+
         content.querySelectorAll("img[src]").forEach(img => {
 
             const src = img.getAttribute("src");
@@ -289,8 +336,7 @@ async function renderDocument(documentPath, updateHistory = false) {
 
                 if (githubPath) {
 
-                    img.src = REPO_RAW +
-                        githubPath.split("/").map(encodeURIComponent).join("/");
+                    img.src = REPO_RAW + encodePath(githubPath);
 
                 } else if (
                     !/^(https?:|data:|blob:)/i.test(src)
@@ -301,8 +347,7 @@ async function renderDocument(documentPath, updateHistory = false) {
                         cleanPath
                     );
 
-                    img.src = REPO_RAW +
-                        imagePath.split("/").map(encodeURIComponent).join("/");
+                    img.src = REPO_RAW + encodePath(imagePath);
 
                 }
 
@@ -313,10 +358,12 @@ async function renderDocument(documentPath, updateHistory = false) {
             }
 
             img.loading = "lazy";
+
         });
 
 
-        // Process links
+        // Process document links
+
         content.querySelectorAll("a[href]").forEach(link => {
 
             const href = link.getAttribute("href");
@@ -326,14 +373,16 @@ async function renderDocument(documentPath, updateHistory = false) {
                 href.startsWith("#") ||
                 /^(mailto:|tel:|javascript:)/i.test(href)
             ) {
+
                 return;
+
             }
 
             try {
 
                 const githubPath = getRepositoryPath(href);
 
-                let targetPath;
+                let targetPath = null;
 
                 if (githubPath) {
 
@@ -350,17 +399,19 @@ async function renderDocument(documentPath, updateHistory = false) {
 
                 }
 
-                if (targetPath && targetPath.toLowerCase().endsWith(".md")) {
+                if (
+                    targetPath &&
+                    targetPath.toLowerCase().endsWith(".md") &&
+                    targetPath.startsWith("labs/cepa/")
+                ) {
 
                     link.dataset.markdownPath = targetPath;
 
-                    link.href = PAGES_BASE +
-                        targetPath.split("/").map(encodeURIComponent).join("/");
+                    link.href = getReaderURL(targetPath);
 
                 } else if (targetPath) {
 
-                    link.href = REPO_RAW +
-                        targetPath.split("/").map(encodeURIComponent).join("/");
+                    link.href = REPO_RAW + encodePath(targetPath);
 
                     link.target = "_blank";
                     link.rel = "noopener noreferrer";
@@ -381,7 +432,8 @@ async function renderDocument(documentPath, updateHistory = false) {
         });
 
 
-        // Update browser title
+        // Update title
+
         const heading = content.querySelector("h1");
 
         document.title =
@@ -389,16 +441,17 @@ async function renderDocument(documentPath, updateHistory = false) {
             + " | Research Library";
 
 
-        // Browser history
-        if (updateHistory) {
+        currentDocument = cleanPath;
 
-            const pageURL = PAGES_BASE +
-                cleanPath.split("/").map(encodeURIComponent).join("/");
+
+        // Update browser history
+
+        if (updateHistory) {
 
             history.pushState(
                 { markdownPath: cleanPath },
                 "",
-                pageURL
+                getReaderURL(cleanPath)
             );
 
         }
@@ -418,11 +471,15 @@ async function renderDocument(documentPath, updateHistory = false) {
         content.querySelector(".error-message").textContent =
             error.message;
 
+        console.error("CEPA Reader:", error);
+
     }
+
 }
 
 
-// Handle Markdown navigation
+// Handle internal navigation
+
 content.addEventListener("click", function(event) {
 
     const link = event.target.closest("a[href]");
@@ -436,7 +493,9 @@ content.addEventListener("click", function(event) {
         event.altKey ||
         event.button !== 0
     ) {
+
         return;
+
     }
 
     const markdownPath = link.dataset.markdownPath;
@@ -451,11 +510,13 @@ content.addEventListener("click", function(event) {
 
 
 // Back and Forward navigation
+
 window.addEventListener("popstate", function(event) {
 
     const path = event.state && event.state.markdownPath
         ? event.state.markdownPath
-        : initialDocument;
+        : new URLSearchParams(window.location.search).get("doc")
+            || DEFAULT_DOCUMENT;
 
     renderDocument(path, false);
 
@@ -463,16 +524,20 @@ window.addEventListener("popstate", function(event) {
 
 
 // Initial page load
+
+const requestedDocument =
+    new URLSearchParams(window.location.search).get("doc")
+    || DEFAULT_DOCUMENT;
+
 history.replaceState(
-    { markdownPath: initialDocument },
+    { markdownPath: requestedDocument },
     "",
-    window.location.href
+    getReaderURL(requestedDocument)
 );
 
-renderDocument(initialDocument);
+renderDocument(requestedDocument);
 
 </script>
 
 </body>
 </html>
-```
