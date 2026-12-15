@@ -20,10 +20,7 @@ body {
     line-height: 1.7;
 }
 
-header {
-    width: 100%;
-    text-align: center;
-}
+header, footer { width: 100%; }
 
 header img, footer img {
     display: block;
@@ -44,25 +41,16 @@ main {
     border-bottom: 1px solid #dce3eb;
 }
 
-.navigation a {
+.navigation a, #content a {
     color: #1559a5;
     text-decoration: none;
-    font-weight: 600;
 }
 
-#status {
-    text-align: center;
-    padding: 35px 10px;
-    color: #64748b;
-}
+.navigation a { font-weight: 600; }
 
-#content {
-    overflow-wrap: anywhere;
-}
+#content { overflow-wrap: anywhere; }
 
-#content h1,
-#content h2,
-#content h3 {
+#content h1, #content h2, #content h3 {
     color: #173b70;
     line-height: 1.3;
     margin-top: 28px;
@@ -80,15 +68,6 @@ main {
     padding-bottom: 8px;
 }
 
-#content a {
-    color: #1559a5;
-    text-decoration: none;
-}
-
-#content a:hover {
-    text-decoration: underline;
-}
-
 #content img {
     max-width: 100%;
     height: auto;
@@ -104,20 +83,14 @@ main {
     margin: 20px 0;
 }
 
-#content th,
-#content td {
+#content th, #content td {
     border: 1px solid #dce3eb;
     padding: 9px 12px;
     text-align: left;
 }
 
-#content th {
-    background: #edf2f8;
-}
-
-#content tr:nth-child(even) {
-    background: #f8fafc;
-}
+#content th { background: #edf2f8; }
+#content tr:nth-child(even) { background: #f8fafc; }
 
 #content pre {
     background: #f4f7fb;
@@ -150,16 +123,19 @@ main {
     margin: 28px 0;
 }
 
-footer {
-    margin-top: 30px;
+#status {
+    text-align: center;
+    padding: 35px 10px;
+    color: #64748b;
 }
+
+footer { margin-top: 30px; }
 
 @media(max-width:700px) {
     main {
         width: calc(100% - 24px);
         padding-top: 15px;
     }
-
     #content h1 { font-size: 1.65em; }
     #content h2 { font-size: 1.35em; }
 }
@@ -169,28 +145,24 @@ footer {
 <body>
 
 <header>
-    <img
-        src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/header.png"
-        alt="AdBuster Header">
+<img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/header.png" alt="AdBuster Header">
 </header>
 
 <main>
-    <div class="navigation">
-        <a href="../">← Back to AdBuster Website</a>
-        &nbsp; | &nbsp;
-        <a href="./cepa/">CEPA</a>
-        &nbsp; | &nbsp;
-        <a href="./hybrid/">Hybrid</a>
-    </div>
+<div class="navigation">
+<a href="../../">← Back to AdBuster Website</a>
+&nbsp; | &nbsp;
+<a href="./cepa/">CEPA</a>
+&nbsp; | &nbsp;
+<a href="./hybrid/">Hybrid</a>
+</div>
 
-    <div id="status">Loading document...</div>
-    <article id="content"></article>
+<div id="status">Loading document...</div>
+<article id="content"></article>
 </main>
 
 <footer>
-    <img
-        src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png"
-        alt="AdBuster Footer">
+<img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png" alt="AdBuster Footer">
 </footer>
 
 <script>
@@ -198,42 +170,58 @@ footer {
     const status = document.getElementById("status");
     const content = document.getElementById("content");
 
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(location.search);
     const file = params.get("file");
 
-    const allowedPrefixes = [
-        "cepa/",
-        "hybrid/",
-        "docs/",
-        ""
-    ];
-
-    if (!file || file.includes("..") || file.startsWith("/")) {
-        status.textContent = "No valid document was specified.";
-        return;
-    }
-
-    if (!file.toLowerCase().endsWith(".md")) {
-        status.textContent = "Only Markdown documents are supported.";
-        return;
-    }
-
-    const allowed = allowedPrefixes.some(prefix => file.startsWith(prefix));
-
-    if (!allowed) {
-        status.textContent = "This document location is not allowed.";
-        return;
-    }
-
-    const repository =
+    const repoRaw =
         "https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/";
 
-    const documentUrl = repository + "labs/" + file;
+    const repoPage =
+        "https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/";
+
+    const readerUrl =
+        "/Adbuster--WinApp/labs/reader.html?file=";
+
+    function getDocumentPath(url) {
+        const u = new URL(url);
+
+        if (u.hostname === "github.com") {
+            const marker = "/blob/main/";
+            if (!u.pathname.includes(marker)) return null;
+            return u.pathname.split(marker)[1];
+        }
+
+        if (u.hostname === "raw.githubusercontent.com") {
+            const marker = "/main/";
+            if (!u.pathname.includes(marker)) return null;
+            return u.pathname.split(marker)[1];
+        }
+
+        return null;
+    }
+
+    function readerLink(path) {
+        return readerUrl + encodeURIComponent(path);
+    }
+
+    if (!file || file.includes("..") || file.startsWith("/") ||
+        !file.toLowerCase().endsWith(".md")) {
+        status.textContent = "No valid Markdown document was specified.";
+        return;
+    }
+
+    let documentPath;
+
+    if (file.startsWith("docs/")) {
+        documentPath = file;
+    } else {
+        documentPath = "labs/" + file;
+    }
+
+    const documentUrl = repoRaw + documentPath;
 
     try {
-        const response = await fetch(documentUrl, {
-            cache: "no-cache"
-        });
+        const response = await fetch(documentUrl, { cache: "no-cache" });
 
         if (!response.ok) {
             throw new Error("HTTP " + response.status);
@@ -246,70 +234,49 @@ footer {
             gfm: true
         });
 
-        const html = marked.parse(markdown);
+        content.innerHTML = DOMPurify.sanitize(marked.parse(markdown));
 
-        content.innerHTML = DOMPurify.sanitize(html);
-
-        const basePath = new URL(documentUrl);
+        const baseUrl = new URL(documentUrl);
 
         content.querySelectorAll("a[href]").forEach(link => {
             const href = link.getAttribute("href");
-
             if (!href || href.startsWith("#")) return;
 
-            const resolved = new URL(href, basePath);
+            const resolved = new URL(href, baseUrl);
+            const path = getDocumentPath(resolved.href);
 
-            if (
-                resolved.hostname === "github.com" &&
-                resolved.pathname.includes("/blob/main/")
-            ) {
-                const relativePath =
-                    resolved.pathname.split("/blob/main/")[1];
+            if (path && path.toLowerCase().endsWith(".md")) {
+                let readerPath;
 
-                if (relativePath && relativePath.endsWith(".md")) {
-                    const pathParts = relativePath.split("/");
-                    const labsIndex = pathParts.indexOf("labs");
-
-                    if (labsIndex !== -1) {
-                        const localFile = pathParts.slice(labsIndex + 1).join("/");
-                        link.href = "../reader.html?file=" +
-                            encodeURIComponent(localFile).replace(/%2F/g, "/");
-                    }
+                if (path.startsWith("labs/")) {
+                    readerPath = path.substring(5);
+                } else if (path.startsWith("docs/")) {
+                    readerPath = path;
                 }
-            } else if (
-                resolved.hostname === "raw.githubusercontent.com" &&
-                resolved.pathname.endsWith(".md")
-            ) {
-                const marker = "/main/labs/";
 
-                if (resolved.pathname.includes(marker)) {
-                    const localFile =
-                        resolved.pathname.split(marker)[1];
-
-                    link.href = "../reader.html?file=" +
-                        encodeURIComponent(localFile).replace(/%2F/g, "/");
+                if (readerPath) {
+                    link.href = readerLink(readerPath);
+                    link.removeAttribute("target");
                 }
+            } else {
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
             }
-
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
         });
 
         content.querySelectorAll("img[src]").forEach(img => {
-            const resolved = new URL(img.getAttribute("src"), basePath);
+            const resolved = new URL(img.getAttribute("src"), baseUrl);
 
-            if (
-                resolved.hostname === "github.com" &&
-                resolved.pathname.includes("/blob/main/")
-            ) {
+            if (resolved.hostname === "github.com" &&
+                resolved.pathname.includes("/blob/main/")) {
                 img.src = resolved.href
-                    .replace("https://github.com/", "https://raw.githubusercontent.com/")
+                    .replace("https://github.com/",
+                             "https://raw.githubusercontent.com/")
                     .replace("/blob/main/", "/main/");
             }
         });
 
         const title = content.querySelector("h1");
-
         if (title) {
             document.title = title.textContent + " | AdBuster Research";
         }
@@ -317,9 +284,9 @@ footer {
         status.style.display = "none";
 
     } catch (error) {
-        console.error("Document reader error:", error);
+        console.error("Document Reader:", error);
         status.textContent =
-            "Unable to load this document. Please check the file path.";
+            "Unable to load document. Check the document path: " + file;
     }
 })();
 </script>
