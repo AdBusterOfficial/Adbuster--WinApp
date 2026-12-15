@@ -13,7 +13,7 @@ This page provides a central index of published audio editions, with direct link
 
 ### 14. AdBuster 3.0 NEXT — From Telemetry to Intelligent Diagnostics
 
-[▶ Listen on Spotify](https:)
+[▶ Listen on Spotify](https://open.spotify.com/episode/3UBMnsSrS06iHt24NmTFzj?si=d30c1eb0b91341dd))
 
 ### 13. CEPA Event Recorder — Observing, Recording and Understanding System Behaviour
 
