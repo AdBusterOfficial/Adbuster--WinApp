@@ -1,8 +1,3 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/header.png">
-</p>
-
-<br>
 
 # AdBuster 3.0 — Screenshots Overview
 
