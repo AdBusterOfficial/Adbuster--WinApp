@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,103 +7,169 @@
 
 <title>CEPA Logic – Research Library</title>
 
+<meta name="description" content="CEPA Logic Research Library – research documentation, contextual analysis, decision frameworks and development history.">
+
 <style>
-body{
-    margin:0;
-    background:#050b1a;
-    color:#ffffff;
-    font-family:'Segoe UI',sans-serif;
-    line-height:1.6;
+* {
+    box-sizing: border-box;
 }
 
-.container{
-    max-width:1200px;
-    margin:auto;
-    padding:30px;
+body {
+    margin: 0;
+    background: #ffffff;
+    color: #1f2328;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Helvetica, Arial, sans-serif;
+    line-height: 1.65;
 }
 
-.banner{
-    width:100%;
-    border-radius:10px;
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px;
 }
 
-h1{
-    color:#D4AF37;
+.banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
 }
 
-h2{
-    color:#D4AF37;
-    margin-top:50px;
+h1, h2, h3 {
+    color: #1f2328;
 }
 
-table{
-    width:100%;
-    border-collapse:collapse;
-    margin-top:15px;
+h1 {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #d1d9e0;
 }
 
-th{
-    background:#0f1d42;
-    color:#D4AF37;
-    padding:12px;
-    text-align:left;
+h2 {
+    margin-top: 50px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #d1d9e0;
 }
 
-td{
-    padding:12px;
-    border-bottom:1px solid #1f2f55;
+h3 {
+    margin-top: 28px;
 }
 
-.panel{
-    background:#0A122A;
-    border:1px solid #1f2f55;
-    border-radius:10px;
-    padding:25px;
-    margin-top:30px;
+p {
+    margin: 16px 0;
 }
 
-.diagram{
-    background:#0A122A;
-    padding:25px;
-    border-radius:10px;
-    overflow-x:auto;
-    font-family:Consolas, monospace;
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
 }
 
-.timeline-item{
-    margin-bottom:25px;
-    padding-bottom:15px;
-    border-bottom:1px solid #1f2f55;
+th {
+    background: #f6f8fa;
+    color: #1f2328;
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #d1d9e0;
 }
 
-.links{
-    display:flex;
-    flex-wrap:wrap;
-    gap:15px;
-    margin-top:40px;
+td {
+    padding: 12px;
+    border: 1px solid #d1d9e0;
 }
 
-.links a{
-    background:#0f1d42;
-    color:#fff;
-    text-decoration:none;
-    padding:12px 18px;
-    border-radius:8px;
+tr:nth-child(even) {
+    background: #f6f8fa;
 }
 
-.links a:hover{
-    background:#D4AF37;
-    color:#000;
+.panel {
+    background: #ffffff;
+    border: 1px solid #d1d9e0;
+    border-radius: 6px;
+    padding: 25px;
+    margin-top: 30px;
 }
 
-footer{
-    text-align:center;
-    margin-top:50px;
+.diagram {
+    background: #f6f8fa;
+    border: 1px solid #d1d9e0;
+    padding: 25px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-family: Consolas, monospace;
 }
 
-.footer-image{
-    width:100%;
-    margin-top:20px;
+.diagram pre {
+    margin: 0;
+    white-space: pre;
+    color: #1f2328;
+}
+
+.timeline-item {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #d1d9e0;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.links a {
+    background: #f6f8fa;
+    color: #0969da;
+    text-decoration: none;
+    padding: 12px 18px;
+    border: 1px solid #d1d9e0;
+    border-radius: 6px;
+}
+
+.links a:hover {
+    background: #0969da;
+    color: #ffffff;
+}
+
+footer {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.footer-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #d1d9e0;
+}
+
+@media (max-width: 700px) {
+    .container {
+        padding: 15px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 1.65em;
+    }
+
+    h2 {
+        font-size: 1.3em;
+    }
 }
 </style>
 </head>
@@ -139,16 +206,19 @@ CEPA Logic is the formal decision-making framework of CEPA. It analyzes event re
 <h3>Core Research — labs/cepa</h3>
 
 <table>
+<thead>
 <tr>
 <th>Document</th>
 <th>Description</th>
 </tr>
+</thead>
 
+<tbody>
 <tr><td>CEPA Foundations</td><td>Foundational principles and core concepts of CEPA</td></tr>
 <tr><td>CEPA Design Principles</td><td>Core design principles guiding CEPA architecture and contextual decision-making</td></tr>
 <tr><td>CEPA Evolution Timeline</td><td>Historical development and evolution of CEPA concepts and logic</td></tr>
 <tr><td>CEPA Logic Methodology</td><td>Operational methodology and decision process</td></tr>
-<tr><td>CEPA Logic Case Studies</td><td>Real-world examples of CEPA decision-making</td></tr>
+<tr><td>CEPA Logic Case Studies</td><td>Examples illustrating CEPA decision-making</td></tr>
 <tr><td>CEPA Behaviour Flow</td><td>Contextual processing flow and behavioural logic</td></tr>
 <tr><td>CEPA Behaviour Scenarios</td><td>Scenarios illustrating contextual behaviour and decision-making</td></tr>
 <tr><td>CEPA Event Recorder</td><td>Event recording concepts and event data analysis</td></tr>
@@ -159,9 +229,10 @@ CEPA Logic is the formal decision-making framework of CEPA. It analyzes event re
 <tr><td>CEPA vs DSP</td><td>Comparison of contextual event analysis and traditional digital signal processing</td></tr>
 <tr><td>CEPA Anti-Oscillation System</td><td>Behavioural safeguards that prevent unstable reaction loops and maintain contextual stability</td></tr>
 <tr><td>Human Volume Logic</td><td>Human-inspired logic for adaptive television volume control</td></tr>
+</tbody>
 </table>
 
-<!-- tutaj kolejne tabele dokładnie jak w README -->
+<!-- Additional research tables from the original README can be placed here. -->
 
 <div class="panel">
 
@@ -171,7 +242,7 @@ CEPA Logic is the formal decision-making framework of CEPA. It analyzes event re
 CEPA (Contextual Event Pattern Analysis) is a custom analytical framework designed to detect meaningful events in streams of events by interpreting them in context, rather than as isolated signals...
 </p>
 
-<!-- tutaj wklejasz cały tekst overview bez zmian -->
+<!-- Insert the complete original CEPA Overview text here. -->
 
 </div>
 
@@ -181,7 +252,7 @@ CEPA (Contextual Event Pattern Analysis) is a custom analytical framework design
 
 <div class="diagram">
 <pre>
-TU WSTAWIASZ CAŁY DIAGRAM ASCII 1:1
+INSERT THE ORIGINAL ASCII DIAGRAM HERE
 </pre>
 </div>
 
@@ -201,7 +272,7 @@ CEPA detects a natural, stable scene. No anomalies → no action.
 A single micro-fluctuation. CEPA ignores it.
 </div>
 
-<!-- reszta timeline -->
+<!-- Insert the remaining original timeline entries here. -->
 
 </div>
 
@@ -249,3 +320,4 @@ alt="Footer">
 
 </body>
 </html>
+```
