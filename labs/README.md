@@ -320,16 +320,6 @@ This podcast covers the full AdBuster 2.0 PRO process, including ML audio unders
 
 ---
 
-[← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
-
-[← Go to Newsletter](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter)
-
-[← Go to CEPA Logic Wiki](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki)
-
-[← Go to AdBuster PRO Repository](https://github.com/AdBusterOfficial/Adbuster--WinApp)
-
----
-
 # Research Labs
 
 This section brings together the experimental research areas and technical documentation developed within the AdBuster project.
@@ -349,6 +339,17 @@ This section brings together the experimental research areas and technical docum
 **Location:** Dublin, Ireland  
 
 **© 2026 D.P-G. | AdBuster Research Labs**
+
+---
+
+[← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
+
+[← Go to Newsletter](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter)
+
+[← Go to CEPA Logic Wiki](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki)
+
+[← Go to AdBuster PRO Repository](https://github.com/AdBusterOfficial/Adbuster--WinApp)
+
 
 <br>
 
