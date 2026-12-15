@@ -47,7 +47,6 @@ Prefer listening to reading? Listen to AdBuster Research Notes on Spotify.
 - Inside a Local Knowledge Agent
 - ?
 
---- 
 
 [← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
 
