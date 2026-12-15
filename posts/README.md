@@ -54,6 +54,8 @@ Posts and articles may describe different development stages, including concepts
 
 ---
 
+[← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
+
 © 2026 D.P-G. | AdBuster Research Labs, Dublin
 
 <br>
