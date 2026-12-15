@@ -7,7 +7,7 @@
 
 <title>CEPA Logic – Research Library</title>
 
-<meta name="description" content="CEPA Logic Research Library – research documentation, contextual analysis, decision frameworks and development history.">
+<meta name="description" content="CEPA Logic – First Official Publication and Research Library by D.P-G.">
 
 <style>
 * {
@@ -25,150 +25,136 @@ body {
 
 .container {
     max-width: 1200px;
-    margin: auto;
+    margin: 0 auto;
     padding: 30px;
 }
 
-.banner {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 6px;
+#content {
+    overflow-wrap: break-word;
 }
 
-h1, h2, h3 {
-    color: #1f2328;
-}
-
-h1 {
+#content h1 {
+    font-size: 2em;
     padding-bottom: 12px;
     border-bottom: 1px solid #d1d9e0;
 }
 
-h2 {
-    margin-top: 50px;
+#content h2 {
+    margin-top: 38px;
     padding-bottom: 8px;
     border-bottom: 1px solid #d1d9e0;
+    font-size: 1.5em;
 }
 
-h3 {
+#content h3 {
     margin-top: 28px;
 }
 
-p {
+#content p {
     margin: 16px 0;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-}
-
-th {
-    background: #f6f8fa;
-    color: #1f2328;
-    padding: 12px;
-    text-align: left;
-    border: 1px solid #d1d9e0;
-}
-
-td {
-    padding: 12px;
-    border: 1px solid #d1d9e0;
-}
-
-tr:nth-child(even) {
-    background: #f6f8fa;
-}
-
-.panel {
-    background: #ffffff;
-    border: 1px solid #d1d9e0;
-    border-radius: 6px;
-    padding: 25px;
-    margin-top: 30px;
-}
-
-.diagram {
-    background: #f6f8fa;
-    border: 1px solid #d1d9e0;
-    padding: 25px;
-    border-radius: 6px;
-    overflow-x: auto;
-    font-family: Consolas, monospace;
-}
-
-.diagram pre {
-    margin: 0;
-    white-space: pre;
-    color: #1f2328;
-}
-
-.timeline-item {
-    margin-bottom: 25px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid #d1d9e0;
-}
-
-.links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 40px;
-}
-
-.links a {
-    background: #f6f8fa;
+#content a {
     color: #0969da;
     text-decoration: none;
-    padding: 12px 18px;
+}
+
+#content a:hover {
+    text-decoration: underline;
+}
+
+#content img {
+    max-width: 100%;
+    height: auto;
+}
+
+#content pre {
+    padding: 16px;
+    overflow-x: auto;
+    background: #f6f8fa;
     border: 1px solid #d1d9e0;
     border-radius: 6px;
 }
 
-.links a:hover {
-    background: #0969da;
-    color: #ffffff;
+#content code {
+    padding: 2px 5px;
+    background: #f6f8fa;
+    border-radius: 4px;
+    font-size: 0.9em;
 }
 
-footer {
-    text-align: center;
-    margin-top: 50px;
+#content pre code {
+    padding: 0;
+    background: transparent;
 }
 
-.footer-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-top: 20px;
+#content blockquote {
+    margin: 20px 0;
+    padding: 2px 18px;
+    border-left: 4px solid #d1d9e0;
+    color: #59636e;
 }
 
-hr {
+#content ul,
+#content ol {
+    padding-left: 28px;
+}
+
+#content li {
+    margin: 5px 0;
+}
+
+#content hr {
     border: 0;
     border-top: 1px solid #d1d9e0;
+    margin: 30px 0;
+}
+
+#content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+#content th,
+#content td {
+    padding: 10px 13px;
+    border: 1px solid #d1d9e0;
+    text-align: left;
+}
+
+#content th {
+    background: #f6f8fa;
+    font-weight: 600;
+}
+
+#content tr:nth-child(even) {
+    background: #f6f8fa;
+}
+
+.status {
+    text-align: center;
+    padding: 60px 20px;
+    color: #656d76;
 }
 
 @media (max-width: 700px) {
+
     .container {
         padding: 15px;
     }
 
-    table {
-        display: block;
-        overflow-x: auto;
-    }
-
-    .panel {
-        padding: 16px;
-    }
-
-    h1 {
+    #content h1 {
         font-size: 1.65em;
     }
 
-    h2 {
+    #content h2 {
         font-size: 1.3em;
+    }
+
+    #content table {
+        display: block;
+        overflow-x: auto;
     }
 }
 </style>
@@ -176,147 +162,316 @@ hr {
 
 <body>
 
-<div class="container">
+<main class="container">
 
-<img
-class="banner"
-src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/labs/cepa/cepa-banner.png"
-alt="CEPA Logic Banner">
+    <article id="content">
+        <div class="status">
+            Loading CEPA Research Library...
+        </div>
+    </article>
 
-<h1>CEPA Logic – First Official Publication</h1>
+</main>
 
-<p><strong>D.P-G • 03/03/2026</strong></p>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
-<hr>
+<script>
 
-<h2>⭐ CEPA – Contextual Event Pattern Analysis</h2>
+const content = document.getElementById("content");
 
-<p>
-CEPA is a proprietary analytical framework designed and developed by D.P-G as part of the AdBuster Project (Dublin, Ireland, 2026). It interprets events in context, identifies meaningful events, and recognizes behaviors based on relationships between signals rather than isolated events or impulses.
-</p>
+const REPO_RAW =
+"https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/";
 
-<h2>⭐ CEPA Logic – Decision Framework</h2>
+const REPO_BLOB =
+"https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/";
 
-<p>
-CEPA Logic is the formal decision-making framework of CEPA. It analyzes event relationships, contextual conditions, repetition, timing, and dynamic behavior to detect patterns and trigger actions only when a complete, meaningful structure is confirmed.
-</p>
+const PAGES_BASE =
+"https://adbusterofficial.github.io/Adbuster--WinApp/";
 
-<h2>CEPA Research Library</h2>
+const REPO_PATH = new URL(PAGES_BASE).pathname;
 
-<h3>Core Research — labs/cepa</h3>
+const currentPath = window.location.pathname;
 
-<table>
-<thead>
-<tr>
-<th>Document</th>
-<th>Description</th>
-</tr>
-</thead>
+const initialFile = currentPath.startsWith(REPO_PATH)
+    ? currentPath.substring(REPO_PATH.length)
+    : "labs/cepa/README.md";
 
-<tbody>
-<tr><td>CEPA Foundations</td><td>Foundational principles and core concepts of CEPA</td></tr>
-<tr><td>CEPA Design Principles</td><td>Core design principles guiding CEPA architecture and contextual decision-making</td></tr>
-<tr><td>CEPA Evolution Timeline</td><td>Historical development and evolution of CEPA concepts and logic</td></tr>
-<tr><td>CEPA Logic Methodology</td><td>Operational methodology and decision process</td></tr>
-<tr><td>CEPA Logic Case Studies</td><td>Examples illustrating CEPA decision-making</td></tr>
-<tr><td>CEPA Behaviour Flow</td><td>Contextual processing flow and behavioural logic</td></tr>
-<tr><td>CEPA Behaviour Scenarios</td><td>Scenarios illustrating contextual behaviour and decision-making</td></tr>
-<tr><td>CEPA Event Recorder</td><td>Event recording concepts and event data analysis</td></tr>
-<tr><td>CEPA Logic Threshold Evolution</td><td>Evolution of logic thresholds in contextual analysis</td></tr>
-<tr><td>CEPA ML Dynamic Threshold</td><td>Dynamic threshold concepts and machine-learning integration</td></tr>
-<tr><td>CEPA Reaction Margin Evolution</td><td>Development of reaction margins and response timing</td></tr>
-<tr><td>CEPA Truth Validation</td><td>Validation of contextual decisions and analytical results</td></tr>
-<tr><td>CEPA vs DSP</td><td>Comparison of contextual event analysis and traditional digital signal processing</td></tr>
-<tr><td>CEPA Anti-Oscillation System</td><td>Behavioural safeguards that prevent unstable reaction loops and maintain contextual stability</td></tr>
-<tr><td>Human Volume Logic</td><td>Human-inspired logic for adaptive television volume control</td></tr>
-</tbody>
-</table>
+const initialDocument = initialFile.endsWith(".md")
+    ? initialFile
+    : initialFile.replace(/index\.html$|\/?$/, "README.md");
 
-<!-- Additional research tables from the original README can be placed here. -->
+let currentDocument = initialDocument;
+let loadingId = 0;
 
-<div class="panel">
+marked.setOptions({
+    gfm: true,
+    breaks: true
+});
 
-<h2>🧠 CEPA – Contextual Event Pattern Analysis (Overview)</h2>
 
-<p>
-CEPA (Contextual Event Pattern Analysis) is a custom analytical framework designed to detect meaningful events in streams of events by interpreting them in context, rather than as isolated signals...
-</p>
+// Convert GitHub blob URLs into repository paths
+function getRepositoryPath(url) {
 
-<!-- Insert the complete original CEPA Overview text here. -->
+    const parsed = new URL(url);
 
-</div>
+    if (
+        parsed.hostname === "github.com" &&
+        parsed.pathname.includes("/blob/main/")
+    ) {
+        return parsed.pathname.split("/blob/main/")[1];
+    }
 
-<div class="panel">
+    return null;
+}
 
-<h2>🏗 CEPA Logic Diagram</h2>
 
-<div class="diagram">
-<pre>
-INSERT THE ORIGINAL ASCII DIAGRAM HERE
-</pre>
-</div>
+// Resolve relative repository paths
+function resolveRepositoryPath(path, baseDocument) {
 
-</div>
+    const base = new URL(
+        baseDocument,
+        "https://repository.local/"
+    );
 
-<div class="panel">
+    return decodeURIComponent(
+        new URL(path, base).pathname.substring(1)
+    );
+}
 
-<h2>⏱️ CEPA Logic in Action</h2>
 
-<div class="timeline-item">
-<strong>00:00 — Stable dialogue</strong><br>
-CEPA detects a natural, stable scene. No anomalies → no action.
-</div>
+// Load Markdown document from GitHub
+async function renderDocument(documentPath, updateHistory = false) {
 
-<div class="timeline-item">
-<strong>00:03 — Small spike</strong><br>
-A single micro-fluctuation. CEPA ignores it.
-</div>
+    const requestId = ++loadingId;
 
-<!-- Insert the remaining original timeline entries here. -->
+    try {
 
-</div>
+        content.innerHTML = `
+            <div class="status">
+                Loading CEPA documentation...
+            </div>
+        `;
 
-<div class="panel">
+        const cleanPath = decodeURIComponent(documentPath)
+            .replace(/^\/+/, "");
 
-<h2>⚙️ Contextual Event Pattern Analysis — Algorithm</h2>
+        const rawURL = REPO_RAW +
+            cleanPath.split("/").map(encodeURIComponent).join("/");
 
-<ol>
-<li>Collect RMS trends — short-term and long-term loudness behaviour.</li>
-<li>Detect anomalies — sudden spikes, drift up, drift down.</li>
-<li>Read ML state — AD / NORMAL mode from the ML controller.</li>
-<li>Evaluate recent actions — cooldown timers, safety limits, last volume changes.</li>
-<li>Build perceptual context.</li>
-<li>Apply human-like filters.</li>
-<li>Enforce safety rules.</li>
-<li>Decision Engine.</li>
-<li>Output final action.</li>
-</ol>
+        const response = await fetch(rawURL, {
+            cache: "no-cache"
+        });
 
-</div>
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
 
-<div class="links">
+        const markdown = await response.text();
 
-<a href="#">🌐 Website</a>
-<a href="#">📰 Newsletter</a>
-<a href="#">📚 CEPA Logic Wiki</a>
-<a href="#">💻 AdBuster Repository</a>
+        if (requestId !== loadingId) return;
 
-</div>
+        const html = marked.parse(markdown);
 
-<footer>
+        content.innerHTML = DOMPurify.sanitize(html);
 
-<p>
-© 2026 D.P-G | AdBuster Research Labs, Dublin
-</p>
+        currentDocument = cleanPath;
 
-<img
-class="footer-image"
-src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png"
-alt="Footer">
+        // Process images
+        content.querySelectorAll("img[src]").forEach(img => {
 
-</footer>
+            const src = img.getAttribute("src");
 
-</div>
+            if (!src) return;
+
+            try {
+
+                const githubPath = getRepositoryPath(src);
+
+                if (githubPath) {
+
+                    img.src = REPO_RAW +
+                        githubPath.split("/").map(encodeURIComponent).join("/");
+
+                } else if (
+                    !/^(https?:|data:|blob:)/i.test(src)
+                ) {
+
+                    const imagePath = resolveRepositoryPath(
+                        src,
+                        cleanPath
+                    );
+
+                    img.src = REPO_RAW +
+                        imagePath.split("/").map(encodeURIComponent).join("/");
+
+                }
+
+            } catch (error) {
+
+                console.warn("Image error:", src, error);
+
+            }
+
+            img.loading = "lazy";
+        });
+
+
+        // Process links
+        content.querySelectorAll("a[href]").forEach(link => {
+
+            const href = link.getAttribute("href");
+
+            if (
+                !href ||
+                href.startsWith("#") ||
+                /^(mailto:|tel:|javascript:)/i.test(href)
+            ) {
+                return;
+            }
+
+            try {
+
+                const githubPath = getRepositoryPath(href);
+
+                let targetPath;
+
+                if (githubPath) {
+
+                    targetPath = githubPath;
+
+                } else if (
+                    !/^https?:/i.test(href)
+                ) {
+
+                    targetPath = resolveRepositoryPath(
+                        href,
+                        cleanPath
+                    );
+
+                }
+
+                if (targetPath && targetPath.toLowerCase().endsWith(".md")) {
+
+                    link.dataset.markdownPath = targetPath;
+
+                    link.href = PAGES_BASE +
+                        targetPath.split("/").map(encodeURIComponent).join("/");
+
+                } else if (targetPath) {
+
+                    link.href = REPO_RAW +
+                        targetPath.split("/").map(encodeURIComponent).join("/");
+
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+
+                } else {
+
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+
+                }
+
+            } catch (error) {
+
+                console.warn("Link error:", href, error);
+
+            }
+
+        });
+
+
+        // Update browser title
+        const heading = content.querySelector("h1");
+
+        document.title =
+            (heading ? heading.textContent : "CEPA Logic")
+            + " | Research Library";
+
+
+        // Browser history
+        if (updateHistory) {
+
+            const pageURL = PAGES_BASE +
+                cleanPath.split("/").map(encodeURIComponent).join("/");
+
+            history.pushState(
+                { markdownPath: cleanPath },
+                "",
+                pageURL
+            );
+
+        }
+
+    } catch (error) {
+
+        if (requestId !== loadingId) return;
+
+        content.innerHTML = `
+            <div class="status">
+                <h2>Documentation unavailable</h2>
+                <p class="error-message"></p>
+                <p>Please check the document path and repository.</p>
+            </div>
+        `;
+
+        content.querySelector(".error-message").textContent =
+            error.message;
+
+    }
+}
+
+
+// Handle Markdown navigation
+content.addEventListener("click", function(event) {
+
+    const link = event.target.closest("a[href]");
+
+    if (!link) return;
+
+    if (
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey ||
+        event.button !== 0
+    ) {
+        return;
+    }
+
+    const markdownPath = link.dataset.markdownPath;
+
+    if (!markdownPath) return;
+
+    event.preventDefault();
+
+    renderDocument(markdownPath, true);
+
+});
+
+
+// Back and Forward navigation
+window.addEventListener("popstate", function(event) {
+
+    const path = event.state && event.state.markdownPath
+        ? event.state.markdownPath
+        : initialDocument;
+
+    renderDocument(path, false);
+
+});
+
+
+// Initial page load
+history.replaceState(
+    { markdownPath: initialDocument },
+    "",
+    window.location.href
+);
+
+renderDocument(initialDocument);
+
+</script>
 
 </body>
 </html>
