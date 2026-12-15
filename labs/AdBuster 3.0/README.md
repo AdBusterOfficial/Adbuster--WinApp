@@ -28,10 +28,6 @@ A complete visual walkthrough of the AdBuster 3.0 interface and operational stat
 
 📷 [Screenshots Overview](./Screenshots%20Overview.md)
 
-## Screenshots
-
-[📷 Screenshots Overview](https://adbusterofficial.github.io/Adbuster--WinApp/labs/AdBuster%203.0/Screenshots%20Overview.md)
-
 The document presents the full behavioural workflow of the prototype, including:
 
 - System startup and initialization
