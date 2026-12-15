@@ -17,6 +17,20 @@ The image above is a **fictional hardware concept** — a futuristic vision of h
 
 ---
 
+# Research Labs
+
+This section brings together the experimental research areas and technical documentation developed within the AdBuster project.
+
+## Research Areas
+
+- [AdBuster 3.0](./AdBuster%203.0/) — Experimental development and technical analysis.
+- [Agent AI](./agent-ai/) — Local research assistant for engineering knowledge retrieval and analysis.
+- [CEPA Logic](./cepa/) — Research into context-aware event analysis and decision-making.
+- [Hybrid Prototype](./hybrid/) — Experimental hybrid analysis and system development.
+- [PDF Documentation](./pdf/) — Supporting technical documents and research materials.
+
+---
+
 ## 🎧 CEPA Behaviour Examples
 The AdBuster lab also contains behaviour previews showing how CEPA PRO reacts in real time:
 
@@ -317,20 +331,6 @@ CEPA v3.0 becomes the central behaviour engine of AdBuster PRO, orchestrating st
 [AdBuster PRO — Spotify](https://open.spotify.com/show/51ElzhLJe01hzCwZXciK8w)
 
 This podcast covers the full AdBuster 2.0 PRO process, including ML audio understanding, CEPA decision logic, real-time loudness stabilization, and more.
-
----
-
-# Research Labs
-
-This section brings together the experimental research areas and technical documentation developed within the AdBuster project.
-
-## Research Areas
-
-- [AdBuster 3.0](./AdBuster%203.0/) — Experimental development and technical analysis.
-- [Agent AI](./agent-ai/) — Local research assistant for engineering knowledge retrieval and analysis.
-- [CEPA Logic](./cepa/) — Research into context-aware event analysis and decision-making.
-- [Hybrid Prototype](./hybrid/) — Experimental hybrid analysis and system development.
-- [PDF Documentation](./pdf/) — Supporting technical documents and research materials.
 
 ---
 
