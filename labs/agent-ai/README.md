@@ -126,4 +126,8 @@ It is not designed or presented as a general-purpose autonomous AI system.
 
 ---
 
+[← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
+
+<br>
+
 © 2026 D.P-G. | AdBuster Research Labs
