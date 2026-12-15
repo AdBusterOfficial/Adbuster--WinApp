@@ -56,6 +56,8 @@ Use the official ZIP package. Automatically generated GitHub source archives are
 
 [View original AdBuster 2.0 Release](https://github.com/AdBusterOfficial/Adbuster--WinApp/releases/tag/v2.0)
 
+[← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
+
 <br>
 
 <p align="center">
