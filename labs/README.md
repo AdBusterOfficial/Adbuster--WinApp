@@ -275,10 +275,6 @@ This version includes the prototype application and non‑proprietary documentat
 
 ---
 
-© 2026 — D.P‑G & AdBuster Team Dublin. All rights reserved.
-
----
-
 ## 🚀 CEPA v3.0 Product Roadmap
 
 *The following roadmap outlines long‑term, future‑facing directions for CEPA development beyond the current AdBuster PRO architecture.*
@@ -334,7 +330,25 @@ This podcast covers the full AdBuster 2.0 PRO process, including ML audio unders
 
 ---
 
-© 2026 — D.P‑G & AdBuster Team Dublin. All rights reserved.
+# Research Labs
+
+This section brings together the experimental research areas and technical documentation developed within the AdBuster project.
+
+## Research Areas
+
+- [AdBuster 3.0](./AdBuster%203.0/) — Experimental development and technical analysis.
+- [Agent AI](./agent-ai/) — Local research assistant for engineering knowledge retrieval and analysis.
+- [CEPA Logic](./cepa/) — Research into context-aware event analysis and decision-making.
+- [Hybrid Prototype](./hybrid/) — Experimental hybrid analysis and system development.
+- [PDF Documentation](./pdf/) — Supporting technical documents and research materials.
+
+---
+
+**Project:** AdBuster Research  
+**Author:** D.P-G.  
+**Location:** Dublin, Ireland  
+
+**© 2026 D.P-G. | AdBuster Research Labs**
 
 <br>
 
