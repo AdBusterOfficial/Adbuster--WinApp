@@ -58,3 +58,5 @@ No installation, server or external dependencies are required.
 
 D.P-G.  
 AdBuster Research Labs, Dublin
+
+[← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
