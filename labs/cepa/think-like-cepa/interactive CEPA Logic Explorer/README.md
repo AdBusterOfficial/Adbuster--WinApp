@@ -81,4 +81,6 @@ The underlying research explores how contextual information and behavioural patt
 
 ---
 
+[← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
+
 © 2026 D.P-G. | AdBuster Research Labs, Dublin
