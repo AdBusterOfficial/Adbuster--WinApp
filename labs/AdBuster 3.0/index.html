@@ -146,6 +146,26 @@ body {
     color: #656d76;
 }
 
+.document-navigation {
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #d1d9e0;
+}
+
+.document-navigation button {
+    border: none;
+    background: none;
+    padding: 0;
+    color: #0969da;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.document-navigation button:hover {
+    text-decoration: underline;
+}
+
 .footer {
     max-width: 1100px;
     margin: 30px auto 0;
@@ -225,16 +245,56 @@ body {
 
 <script>
 
-async function loadDocumentation() {
+const content = document.getElementById("content");
 
-    const content = document.getElementById("content");
+const originalReadmeURL = new URL("./README.md", window.location.href);
+
+let currentDocumentURL = originalReadmeURL;
+let currentDocumentTitle = "AdBuster 3.0";
+
+marked.setOptions({
+    gfm: true,
+    breaks: true
+});
+
+
+// Convert GitHub blob links into GitHub Pages links
+function convertGitHubURL(url) {
+
+    const match = url.match(
+        /^https:\/\/github\.com\/AdBusterOfficial\/Adbuster--WinApp\/blob\/main\/(.+)$/i
+    );
+
+    if (match) {
+
+        return new URL(
+            "/Adbuster--WinApp/" + match[1],
+            "https://adbusterofficial.github.io"
+        );
+
+    }
+
+    return url;
+}
+
+
+// Render a Markdown document
+async function renderDocument(documentURL, updateHistory = false) {
 
     try {
 
-        const response = await fetch("./README.md");
+        content.innerHTML = `
+            <div class="status">
+                Loading documentation...
+            </div>
+        `;
+
+        const response = await fetch(documentURL);
 
         if (!response.ok) {
-            throw new Error("README.md could not be loaded.");
+            throw new Error(
+                "Document could not be loaded. HTTP " + response.status
+            );
         }
 
         let markdown = await response.text();
@@ -245,48 +305,166 @@ async function loadDocumentation() {
             "https://raw.githubusercontent.com/$1/$2/"
         );
 
-        marked.setOptions({
-            gfm: true,
-            breaks: true
-        });
-
         const html = marked.parse(markdown);
 
         content.innerHTML = DOMPurify.sanitize(html);
 
-        // External links
-        content.querySelectorAll("a").forEach(link => {
+        currentDocumentURL = documentURL;
 
-            if (link.hostname && link.hostname !== location.hostname) {
+        // Update browser history
+        if (updateHistory) {
+
+            history.pushState(
+                { documentURL: documentURL.href },
+                "",
+                documentURL.pathname + documentURL.search + documentURL.hash
+            );
+
+        }
+
+        // Resolve links and images relative to the current Markdown file
+        content.querySelectorAll("a[href]").forEach(link => {
+
+            const originalHref = link.getAttribute("href");
+
+            if (
+                !originalHref ||
+                originalHref.startsWith("mailto:") ||
+                originalHref.startsWith("tel:")
+            ) {
+                return;
+            }
+
+            let targetURL;
+
+            try {
+
+                targetURL = new URL(originalHref, documentURL);
+
+                targetURL = convertGitHubURL(targetURL.href);
+
+            } catch (error) {
+
+                return;
+
+            }
+
+            link.href = targetURL.href;
+
+            if (targetURL.origin !== window.location.origin) {
+
                 link.target = "_blank";
                 link.rel = "noopener noreferrer";
+
             }
 
         });
 
-        // Responsive images
-        content.querySelectorAll("img").forEach(img => {
+
+        // Resolve relative image paths
+        content.querySelectorAll("img[src]").forEach(img => {
+
+            const src = img.getAttribute("src");
+
+            try {
+
+                img.src = new URL(src, documentURL).href;
+
+            } catch (error) {
+
+                console.warn("Image URL could not be resolved:", src);
+
+            }
+
             img.loading = "lazy";
             img.style.maxWidth = "100%";
             img.style.height = "auto";
+
         });
+
+
+        // Update page title
+        const heading = content.querySelector("h1");
+
+        if (heading) {
+
+            currentDocumentTitle = heading.textContent.trim();
+
+            document.title = currentDocumentTitle + " | AdBuster 3.0";
+
+        }
 
     } catch (error) {
 
         content.innerHTML = `
             <div class="status">
                 <h2>Documentation unavailable</h2>
-                <p>${error.message}</p>
-                <p>Please check that README.md is available
-                in the same directory as index.html.</p>
+                <p></p>
+                <p>Please check that the Markdown file exists.</p>
             </div>
         `;
+
+        content.querySelector(".status p").textContent = error.message;
 
     }
 
 }
 
-loadDocumentation();
+
+// Intercept internal Markdown links
+content.addEventListener("click", function(event) {
+
+    const link = event.target.closest("a[href]");
+
+    if (!link) return;
+
+    if (
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+    ) {
+        return;
+    }
+
+    const targetURL = new URL(link.href);
+
+    if (targetURL.origin !== window.location.origin) {
+        return;
+    }
+
+    if (!targetURL.pathname.toLowerCase().endsWith(".md")) {
+        return;
+    }
+
+    event.preventDefault();
+
+    renderDocument(targetURL, true);
+
+});
+
+
+// Browser back / forward navigation
+window.addEventListener("popstate", function(event) {
+
+    if (event.state && event.state.documentURL) {
+
+        renderDocument(
+            new URL(event.state.documentURL),
+            false
+        );
+
+    } else {
+
+        renderDocument(originalReadmeURL, false);
+
+    }
+
+});
+
+
+// Load original README
+renderDocument(originalReadmeURL, false);
 
 </script>
 
