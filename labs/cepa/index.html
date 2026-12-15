@@ -1,45 +1,68 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>CEPA Logic – Research Library</title>
 
-<meta name="description" content="CEPA Logic – First Official Publication and Research Library by D.P-G.">
+<meta name="description"
+content="CEPA Logic – Research Library by D.P-G.">
+
+<meta name="color-scheme" content="light">
 
 <style>
+
+:root {
+    color-scheme: light;
+    background: #ffffff;
+    color: #242424;
+}
+
 * {
     box-sizing: border-box;
 }
 
+html {
+    background: #ffffff !important;
+    color-scheme: light;
+}
+
 body {
     margin: 0;
-    background: #ffffff;
-    color: #1f2328;
+    background: #ffffff !important;
+    color: #242424 !important;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
                  Helvetica, Arial, sans-serif;
-    line-height: 1.65;
+    line-height: 1.7;
 }
 
 .container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 30px;
+    padding: 35px;
+    background: #ffffff;
 }
 
 #content {
+    background: #ffffff !important;
+    color: #242424 !important;
     overflow-wrap: break-word;
 }
 
+/* HEADINGS */
+
 #content h1 {
+    color: #17365d !important;
     font-size: 2em;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #d1d9e0;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #d1d9e0;
 }
 
 #content h2 {
+    color: #174ea6 !important;
     margin-top: 38px;
     padding-bottom: 8px;
     border-bottom: 1px solid #d1d9e0;
@@ -47,53 +70,40 @@ body {
 }
 
 #content h3 {
+    color: #663399 !important;
     margin-top: 28px;
+    font-size: 1.2em;
 }
 
+/* TEXT */
+
 #content p {
+    color: #242424 !important;
     margin: 16px 0;
 }
 
+#content strong {
+    color: #111111 !important;
+    font-weight: 700;
+}
+
+#content em {
+    color: #404040;
+}
+
+/* LINKS */
+
 #content a {
-    color: #0969da;
+    color: #0969da !important;
     text-decoration: none;
 }
 
 #content a:hover {
+    color: #0550ae !important;
     text-decoration: underline;
 }
 
-#content img {
-    max-width: 100%;
-    height: auto;
-}
-
-#content pre {
-    padding: 16px;
-    overflow-x: auto;
-    background: #f6f8fa;
-    border: 1px solid #d1d9e0;
-    border-radius: 6px;
-}
-
-#content code {
-    padding: 2px 5px;
-    background: #f6f8fa;
-    border-radius: 4px;
-    font-size: 0.9em;
-}
-
-#content pre code {
-    padding: 0;
-    background: transparent;
-}
-
-#content blockquote {
-    margin: 20px 0;
-    padding: 2px 18px;
-    border-left: 4px solid #d1d9e0;
-    color: #59636e;
-}
+/* LISTS */
 
 #content ul,
 #content ol {
@@ -101,19 +111,69 @@ body {
 }
 
 #content li {
-    margin: 5px 0;
+    color: #242424 !important;
+    margin: 7px 0;
 }
 
-#content hr {
-    border: 0;
-    border-top: 1px solid #d1d9e0;
-    margin: 30px 0;
+#content li::marker {
+    color: #0969da;
 }
+
+/* IMAGES */
+
+#content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+}
+
+/* CODE */
+
+#content pre {
+    padding: 16px;
+    overflow-x: auto;
+    background: #f6f8fa !important;
+    color: #242424 !important;
+    border: 1px solid #d1d9e0;
+    border-radius: 6px;
+}
+
+#content code {
+    padding: 2px 5px;
+    background: #f0f2f5 !important;
+    color: #c7254e !important;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+#content pre code {
+    padding: 0;
+    background: transparent !important;
+    color: #242424 !important;
+}
+
+/* BLOCKQUOTES */
+
+#content blockquote {
+    margin: 20px 0;
+    padding: 8px 18px;
+    border-left: 4px solid #0969da;
+    background: #f6f8fa;
+    color: #444444 !important;
+}
+
+#content blockquote p {
+    color: #444444 !important;
+}
+
+/* TABLES */
 
 #content table {
     width: 100%;
     border-collapse: collapse;
-    margin: 15px 0;
+    margin: 20px 0;
+    background: #ffffff;
 }
 
 #content th,
@@ -121,26 +181,42 @@ body {
     padding: 10px 13px;
     border: 1px solid #d1d9e0;
     text-align: left;
+    color: #242424 !important;
 }
 
 #content th {
-    background: #f6f8fa;
+    background: #f0f4f8 !important;
     font-weight: 600;
+    color: #17365d !important;
 }
 
 #content tr:nth-child(even) {
-    background: #f6f8fa;
+    background: #f8fafc;
 }
+
+/* HORIZONTAL LINE */
+
+#content hr {
+    border: 0;
+    border-top: 1px solid #d1d9e0;
+    margin: 30px 0;
+}
+
+/* LOADING */
 
 .status {
     text-align: center;
     padding: 60px 20px;
-    color: #656d76;
+    color: #555555 !important;
+    background: #ffffff;
 }
 
+/* MOBILE */
+
 @media (max-width: 700px) {
+
     .container {
-        padding: 15px;
+        padding: 16px;
     }
 
     #content h1 {
@@ -155,7 +231,9 @@ body {
         display: block;
         overflow-x: auto;
     }
+
 }
+
 </style>
 </head>
 
@@ -164,9 +242,11 @@ body {
 <main class="container">
 
     <article id="content">
+
         <div class="status">
             Loading CEPA Research Library...
         </div>
+
     </article>
 
 </main>
@@ -184,10 +264,14 @@ const REPO_RAW =
 const PAGES_BASE =
 "https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/";
 
-const DEFAULT_DOCUMENT = "labs/cepa/README.md";
+const DEFAULT_DOCUMENT =
+"labs/cepa/README.md";
 
 let currentDocument = DEFAULT_DOCUMENT;
 let loadingId = 0;
+
+
+// MARKDOWN CONFIGURATION
 
 marked.setOptions({
     gfm: true,
@@ -195,27 +279,29 @@ marked.setOptions({
 });
 
 
-// Encode repository path
+// PATH ENCODING
 
 function encodePath(path) {
+
     return path.split("/")
         .map(segment => encodeURIComponent(segment))
         .join("/");
+
 }
 
 
-// Normalize repository path
+// PATH NORMALIZATION
 
 function normalizePath(path) {
 
     return decodeURIComponent(path)
         .replace(/^\/+/, "")
-        .replace(/\/+/g, "/");
+        .replace(/\\/g, "/");
 
 }
 
 
-// Resolve relative paths
+// RESOLVE RELATIVE PATHS
 
 function resolveRepositoryPath(path, baseDocument) {
 
@@ -233,7 +319,7 @@ function resolveRepositoryPath(path, baseDocument) {
 }
 
 
-// Get GitHub repository path
+// GITHUB BLOB URL
 
 function getRepositoryPath(url) {
 
@@ -263,7 +349,7 @@ function getRepositoryPath(url) {
 }
 
 
-// Create reader URL
+// READER URL
 
 function getReaderURL(documentPath) {
 
@@ -273,7 +359,7 @@ function getReaderURL(documentPath) {
 }
 
 
-// Load Markdown document
+// LOAD MARKDOWN DOCUMENT
 
 async function renderDocument(documentPath, updateHistory = false) {
 
@@ -281,11 +367,9 @@ async function renderDocument(documentPath, updateHistory = false) {
 
     try {
 
-        content.innerHTML = `
-            <div class="status">
-                Loading CEPA documentation...
-            </div>
-        `;
+        if (!window.marked || !window.DOMPurify) {
+            throw new Error("Markdown reader libraries could not be loaded.");
+        }
 
         const cleanPath = normalizePath(documentPath);
 
@@ -298,7 +382,14 @@ async function renderDocument(documentPath, updateHistory = false) {
 
         }
 
-        const rawURL = REPO_RAW + encodePath(cleanPath);
+        content.innerHTML = `
+            <div class="status">
+                Loading CEPA documentation...
+            </div>
+        `;
+
+        const rawURL =
+            REPO_RAW + encodePath(cleanPath);
 
         const response = await fetch(rawURL, {
             cache: "no-cache"
@@ -322,7 +413,7 @@ async function renderDocument(documentPath, updateHistory = false) {
         content.innerHTML = DOMPurify.sanitize(html);
 
 
-        // Process images
+        // PROCESS IMAGES
 
         content.querySelectorAll("img[src]").forEach(img => {
 
@@ -362,7 +453,7 @@ async function renderDocument(documentPath, updateHistory = false) {
         });
 
 
-        // Process document links
+        // PROCESS LINKS
 
         content.querySelectorAll("a[href]").forEach(link => {
 
@@ -388,9 +479,7 @@ async function renderDocument(documentPath, updateHistory = false) {
 
                     targetPath = githubPath;
 
-                } else if (
-                    !/^https?:/i.test(href)
-                ) {
+                } else if (!/^https?:/i.test(href)) {
 
                     targetPath = resolveRepositoryPath(
                         href,
@@ -432,7 +521,7 @@ async function renderDocument(documentPath, updateHistory = false) {
         });
 
 
-        // Update title
+        // UPDATE TITLE
 
         const heading = content.querySelector("h1");
 
@@ -444,7 +533,7 @@ async function renderDocument(documentPath, updateHistory = false) {
         currentDocument = cleanPath;
 
 
-        // Update browser history
+        // UPDATE HISTORY
 
         if (updateHistory) {
 
@@ -478,7 +567,7 @@ async function renderDocument(documentPath, updateHistory = false) {
 }
 
 
-// Handle internal navigation
+// INTERNAL NAVIGATION
 
 content.addEventListener("click", function(event) {
 
@@ -509,11 +598,12 @@ content.addEventListener("click", function(event) {
 });
 
 
-// Back and Forward navigation
+// BACK AND FORWARD
 
 window.addEventListener("popstate", function(event) {
 
-    const path = event.state && event.state.markdownPath
+    const path =
+        event.state && event.state.markdownPath
         ? event.state.markdownPath
         : new URLSearchParams(window.location.search).get("doc")
             || DEFAULT_DOCUMENT;
@@ -523,7 +613,7 @@ window.addEventListener("popstate", function(event) {
 });
 
 
-// Initial page load
+// INITIAL LOAD
 
 const requestedDocument =
     new URLSearchParams(window.location.search).get("doc")
