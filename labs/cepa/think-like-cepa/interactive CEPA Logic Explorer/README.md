@@ -79,8 +79,8 @@ The underlying research explores how contextual information and behavioural patt
 
 **Detection is easy. Understanding whether a system should react is much harder.**
 
----
-
 [← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
+
+---
 
 © 2026 D.P-G. | AdBuster Research Labs, Dublin
