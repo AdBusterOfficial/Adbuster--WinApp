@@ -293,10 +293,35 @@ async function renderDocument(documentURL, updateHistory = false) {
 
         if (requestId !== loadingId) return;
 
-        const html = marked.parse(markdown);
+const html = marked.parse(markdown);
 
-        content.innerHTML = DOMPurify.sanitize(html);
+content.innerHTML = DOMPurify.sanitize(html);
 
+// Remove duplicate AdBuster header from Markdown documents
+content.querySelectorAll("img").forEach(img => {
+
+    const src = img.getAttribute("src") || "";
+
+    if (
+        src.includes("header.png") &&
+        src.includes("AdBusterOfficial/Adbuster--WinApp")
+    ) {
+        img.remove();
+
+        // Remove empty paragraph left after the image
+        const parent = img.parentElement;
+
+        if (
+            parent &&
+            parent.tagName === "P" &&
+            parent.children.length === 0 &&
+            !parent.textContent.trim()
+        ) {
+            parent.remove();
+        }
+    }
+
+});
         currentDocument = documentURL;
 
         // Correct image paths
