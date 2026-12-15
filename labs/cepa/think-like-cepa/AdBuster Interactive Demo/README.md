@@ -73,6 +73,8 @@ The demonstration uses simulated values and events. It does not access a microph
 
 ---
 
+[← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
+
 **AdBuster Research Labs**  
 Dublin, Ireland  
 © 2026 D.P-G.
