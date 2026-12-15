@@ -53,12 +53,12 @@ Open `index.html` in a modern web browser.
 
 No installation, server or external dependencies are required.
 
-[← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
-
 ## Author
 
 D.P-G.  
 AdBuster Research Labs, Dublin
+
+[← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
 
 <br>
 
