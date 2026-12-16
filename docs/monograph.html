@@ -399,165 +399,145 @@ footer {
 
 
 <script>
+"use strict";
 
 /* =========================================
    MONOGRAPH SOURCE
 ========================================= */
 
-const FILE =
-    "./AdBuster_2.0_PRO_Technical_Project_Monograph.md";
+const FILE = "./AdBuster_2.0_PRO_Technical_Project_Monograph.md";
+
+const CHAPTERS = [
+    ["Introduction", "introduction"],
+    ["Aim, Questions and Method", "aim-questions-and-method"],
+    ["Project Summary", "project-summary"],
+    ["Problem and Prototype Objective", "problem-and-prototype-objective"],
+    ["Project Versions and Scope", "project-versions-and-scope"],
+    ["System Architecture", "system-architecture"],
+    ["Audio Analysis and Loudness Patterns", "audio-analysis-and-loudness-patterns"],
+    ["CEPA: Context and Decisions", "cepa-context-and-decisions"],
+    ["Machine Learning and Data", "machine-learning-and-data"],
+    ["Broadlink, VolMaster and IR Control", "broadlink-volmaster-and-ir-control"],
+    ["Privacy and Local Operation", "privacy-and-local-operation"],
+    ["Testing, Results and Evidence Limits", "testing-results-and-evidence-limits"],
+    ["Prototype Limitations", "prototype-limitations"],
+    ["Startup and Requirements", "startup-and-requirements"],
+    ["Development Status", "development-status"],
+    ["Licensing, Feedback and Documentation", "licensing-feedback-and-documentation"],
+    ["Project Graphics and Screenshots", "project-graphics-and-screenshots"],
+    ["Glossary", "glossary"],
+    ["Project Source Materials", "project-source-materials"]
+];
 
 
 /* =========================================
-   GITHUB STYLE HEADING SLUGS
+   TEXT NORMALIZATION
 ========================================= */
 
-function slugify(text) {
-
+function normalizeText(text) {
     return text
-        .toLowerCase()
-        .trim()
         .replace(/<[^>]*>/g, "")
-        .replace(/[^\p{L}\p{N}\s_-]/gu, "")
-        .replace(/\s+/g, "-")
-        .replace(/-+/g, "-");
-
+        .replace(/^\s*\d+\s*[\.\):\-–—]?\s*/, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/[“”]/g, '"')
+        .replace(/[^\p{L}\p{N}]+/gu, " ")
+        .trim();
 }
 
 
 /* =========================================
-   LOAD MARKDOWN
+   HANDLE OLD READER URL
 ========================================= */
 
-async function loadMonograph() {
+function getRequestedChapter() {
 
-    const status = document.getElementById("status");
-    const error = document.getElementById("error");
-    const article = document.getElementById("document");
+    const hash = window.location.hash;
+
+    if (!hash) return "";
 
     try {
-
-        const response = await fetch(
-            FILE + "?v=" + Date.now(),
-            { cache: "no-store" }
-        );
-
-        if (!response.ok) {
-            throw new Error(
-                "Cannot load monograph. HTTP " + response.status
-            );
-        }
-
-        const markdown = await response.text();
-
-        if (!markdown.trim()) {
-            throw new Error("The Markdown document is empty.");
-        }
-
-        if (typeof marked === "undefined") {
-            throw new Error("Markdown rendering library is unavailable.");
-        }
-
-        marked.setOptions({
-            gfm: true,
-            breaks: false
-        });
-
-        article.innerHTML = marked.parse(markdown);
-
-        status.style.display = "none";
-
-        prepareHeadings();
-
-        fixOldContentsLinks();
-
-        buildNavigation();
-
-        fixDocumentLinks();
-
-        activateNavigation();
-
-        openRequestedChapter();
-
+        return decodeURIComponent(hash.substring(1));
+    } catch {
+        return hash.substring(1);
     }
-
-    catch (e) {
-
-        status.style.display = "none";
-
-        error.style.display = "block";
-
-        error.textContent =
-            "MONOGRAPH LOADING ERROR: " + e.message;
-
-        console.error(e);
-
-    }
-
 }
 
 
 /* =========================================
-   GENERATE UNIQUE HEADING IDS
+   PREPARE CHAPTER TARGETS
 ========================================= */
 
 function prepareHeadings() {
 
-    const headings = document.querySelectorAll(
-        "#document h1, #document h2, #document h3"
+    const headings = Array.from(
+        document.querySelectorAll(
+            "#document h1, #document h2, #document h3, #document h4"
+        )
     );
 
-    const used = new Set();
+    const headingMap = new Map();
 
     headings.forEach(heading => {
 
-        const original = heading.textContent.trim();
+        const key = normalizeText(heading.textContent);
 
-        let id = slugify(original);
-
-        const base = id;
-
-        let counter = 1;
-
-        while (used.has(id)) {
-
-            id = base + "-" + counter;
-
-            counter++;
-
+        if (key && !headingMap.has(key)) {
+            headingMap.set(key, heading);
         }
 
-        used.add(id);
+    });
+
+    const missing = [];
+
+    CHAPTERS.forEach(([title, id]) => {
+
+        const heading = headingMap.get(normalizeText(title));
+
+        if (!heading) {
+            missing.push(title);
+            return;
+        }
 
         heading.id = id;
 
     });
 
+    if (missing.length) {
+        throw new Error(
+            "Missing chapter headings:\n" + missing.join("\n")
+        );
+    }
+
+    return CHAPTERS.map(([title, id]) => ({
+        title,
+        id,
+        heading: document.getElementById(id)
+    }));
+
 }
 
 
 /* =========================================
-   FIX OLD TABLE OF CONTENTS LINKS
+   REPAIR OLD READER LINKS
 ========================================= */
 
-function fixOldContentsLinks() {
+function repairOldLinks() {
 
-    const links = document.querySelectorAll(
-        "#document a"
-    );
-
-    links.forEach(link => {
+    document.querySelectorAll("#document a[href]").forEach(link => {
 
         const href = link.getAttribute("href");
 
         if (!href) return;
 
         if (
-            href.includes("reader.html") &&
+            href.includes("labs/reader.html") &&
             href.includes("#")
         ) {
 
-            const hash = href.split("#").pop();
+            const hash = href.substring(href.lastIndexOf("#") + 1);
 
             link.setAttribute(
                 "href",
@@ -572,46 +552,39 @@ function fixOldContentsLinks() {
 
 
 /* =========================================
-   BUILD AUTOMATIC NAVIGATION
+   BUILD SIDEBAR
 ========================================= */
 
-function buildNavigation() {
+function buildNavigation(chapters) {
 
     const navigation = document.getElementById("navigation");
 
     navigation.innerHTML = "";
 
-    const headings = document.querySelectorAll(
-        "#document h1, #document h2"
-    );
-
-    headings.forEach(heading => {
-
-        const id = heading.id;
-
-        // Pomijamy tytuł dokumentu i spis treści
-        if (
-            id === "adbuster-2-0-pro" ||
-            id === "contents"
-        ) {
-            return;
-        }
+    chapters.forEach(chapter => {
 
         const link = document.createElement("a");
 
-        link.href = "#" + id;
-        link.textContent = heading.textContent.trim();
+        link.href = "#" + chapter.id;
 
-        link.addEventListener("click", function(e) {
+        link.textContent = chapter.title;
 
-            e.preventDefault();
+        link.addEventListener("click", event => {
 
-            history.pushState(null, "", "#" + id);
+            event.preventDefault();
 
-            heading.scrollIntoView({
+            history.pushState(
+                null,
+                "",
+                "#" + chapter.id
+            );
+
+            chapter.heading.scrollIntoView({
                 behavior: "smooth",
                 block: "start"
             });
+
+            setActive(chapter.id);
 
         });
 
@@ -623,16 +596,12 @@ function buildNavigation() {
 
 
 /* =========================================
-   FIX RELATIVE DOCUMENT LINKS
+   FIX DOCUMENT LINKS
 ========================================= */
 
 function fixDocumentLinks() {
 
-    const links = document.querySelectorAll(
-        "#document a"
-    );
-
-    links.forEach(link => {
+    document.querySelectorAll("#document a[href]").forEach(link => {
 
         const href = link.getAttribute("href");
 
@@ -640,17 +609,16 @@ function fixDocumentLinks() {
 
         if (
             href.startsWith("#") ||
-            href.startsWith("http") ||
+            href.startsWith("http://") ||
+            href.startsWith("https://") ||
             href.startsWith("mailto:") ||
             href.startsWith("data:")
-        ) {
-            return;
-        }
+        ) return;
 
-        link.setAttribute(
-            "href",
-            new URL(href, window.location.href).href
-        );
+        link.href = new URL(
+            href,
+            new URL(FILE, window.location.href)
+        ).href;
 
     });
 
@@ -658,52 +626,50 @@ function fixDocumentLinks() {
 
 
 /* =========================================
-   NAVIGATION ACTIVE STATE
+   ACTIVE NAVIGATION
 ========================================= */
 
-function activateNavigation() {
+function setActive(id) {
 
-    const headings = document.querySelectorAll(
-        "#document h2"
-    );
+    document.querySelectorAll("#navigation a").forEach(link => {
 
-    const links = document.querySelectorAll(
-        "#navigation a"
-    );
+        const active = link.hash === "#" + id;
 
-    const observer = new IntersectionObserver(
+        link.classList.toggle("active", active);
 
-        entries => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    links.forEach(link => {
-
-                        link.classList.toggle(
-                            "active",
-                            link.hash === "#" + entry.target.id
-                        );
-
-                    });
-
-                }
-
-            });
-
-        },
-
-        {
-            rootMargin: "-15% 0px -75% 0px"
+        if (active) {
+            link.scrollIntoView({block: "nearest"});
         }
 
-    );
+    });
 
-    headings.forEach(heading => {
+}
 
-        observer.observe(heading);
 
+function activateNavigation(chapters) {
+
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(entries => {
+
+        const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort(
+                (a, b) =>
+                    a.boundingClientRect.top -
+                    b.boundingClientRect.top
+            );
+
+        if (visible.length) {
+            setActive(visible[0].target.id);
+        }
+
+    }, {
+        rootMargin: "-15% 0px -70% 0px"
+    });
+
+    chapters.forEach(chapter => {
+        observer.observe(chapter.heading);
     });
 
 }
@@ -715,24 +681,92 @@ function activateNavigation() {
 
 function openRequestedChapter() {
 
-    if (!window.location.hash) return;
+    const id = getRequestedChapter();
 
-    const id = decodeURIComponent(
-        window.location.hash.substring(1)
-    );
+    if (!id) return;
 
     const target = document.getElementById(id);
 
-    if (target) {
+    if (!target) return;
 
-        setTimeout(() => {
+    requestAnimationFrame(() => {
 
-            target.scrollIntoView({
-                behavior: "instant",
-                block: "start"
-            });
+        target.scrollIntoView({
+            behavior: "auto",
+            block: "start"
+        });
 
-        }, 150);
+        setActive(id);
+
+    });
+
+}
+
+
+/* =========================================
+   LOAD MARKDOWN
+========================================= */
+
+async function loadMonograph() {
+
+    const status = document.getElementById("status");
+    const error = document.getElementById("error");
+
+    try {
+
+        if (typeof marked === "undefined") {
+            throw new Error("Markdown library unavailable.");
+        }
+
+        const response = await fetch(
+            FILE + "?v=" + Date.now(),
+            {cache: "no-store"}
+        );
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const markdown = await response.text();
+
+        if (!markdown.trim()) {
+            throw new Error("Markdown document is empty.");
+        }
+
+        marked.setOptions({
+            gfm: true,
+            breaks: false
+        });
+
+        document.getElementById("document").innerHTML =
+            marked.parse(markdown);
+
+        const chapters = prepareHeadings();
+
+        repairOldLinks();
+
+        buildNavigation(chapters);
+
+        fixDocumentLinks();
+
+        activateNavigation(chapters);
+
+        status.style.display = "none";
+
+        openRequestedChapter();
+
+    }
+
+    catch (e) {
+
+        status.style.display = "none";
+
+        error.style.display = "block";
+
+        error.textContent =
+            "MONOGRAPH LOADING ERROR:\n" + e.message;
+
+        console.error(e);
 
     }
 
@@ -740,14 +774,12 @@ function openRequestedChapter() {
 
 
 /* =========================================
-   HANDLE BROWSER BACK / FORWARD
+   BROWSER NAVIGATION
 ========================================= */
 
-window.addEventListener("hashchange", () => {
+window.addEventListener("hashchange", openRequestedChapter);
 
-    openRequestedChapter();
-
-});
+window.addEventListener("popstate", openRequestedChapter);
 
 
 /* =========================================
