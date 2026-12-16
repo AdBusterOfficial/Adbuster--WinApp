@@ -1,1 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
 
+<title>AI Shadow — Architecture and Research</title>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 20px;
+    background: #ffffff;
+    color: #1f2328;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1010px;
+    margin: 0 auto;
+}
+
+h1 {
+    padding-bottom: 10px;
+    border-bottom: 1px solid #d1d9e0;
+    font-size: 2em;
+    font-weight: 600;
+}
+
+h2 {
+    margin-top: 32px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #d1d9e0;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+p {
+    margin: 12px 0;
+}
+
+a {
+    color: #0969da;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+ul, ol {
+    padding-left: 28px;
+}
+
+li {
+    margin: 6px 0;
+}
+
+code {
+    padding: 2px 5px;
+    background: #f6f8fa;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.status {
+    color: #656d76;
+    font-size: 0.9em;
+}
+
+hr {
+    height: 1px;
+    margin: 32px 0;
+    border: 0;
+    background: #d1d9e0;
+}
+
+#document-view {
+    display: none;
+    margin-top: 25px;
+}
+
+#document-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+#document-content pre {
+    overflow-x: auto;
+    padding: 16px;
+    background: #f6f8fa;
+    border-radius: 6px;
+}
+
+#document-content table {
+    border-collapse: collapse;
+    width: 100%;
+    display: block;
+    overflow-x: auto;
+}
+
+#document-content th,
+#document-content td {
+    border: 1px solid #d1d9e0;
+    padding: 8px 12px;
+}
+
+#document-content blockquote {
+    margin: 20px 0;
+    padding: 10px 18px;
+    border-left: 4px solid #d1d9e0;
+    color: #656d76;
+}
+
+.back-button {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 8px 14px;
+    border: 1px solid #d1d9e0;
+    border-radius: 6px;
+    color: #0969da;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+    padding: 18px 0;
+    border-top: 1px solid #d1d9e0;
+}
+
+.navigation a {
+    font-size: 14px;
+}
+
+.footer {
+    margin-top: 28px;
+    color: #656d76;
+    font-size: 14px;
+    text-align: center;
+}
+
+.footer img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 18px;
+}
+
+.error {
+    padding: 15px;
+    background: #fff1f0;
+    border: 1px solid #ffccc7;
+    border-radius: 6px;
+    color: #cf222e;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 14px;
+    }
+
+    h1 {
+        font-size: 1.65em;
+    }
+
+    h2 {
+        font-size: 1.3em;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="main-page">
+
+<h1>AI Shadow — Architecture and Research</h1>
+
+<p class="status">
+Experimental Concept · Ongoing Development
+</p>
+
+<p>
+AI Shadow is an experimental research concept being investigated
+within the AdBuster 3.0 NEXT project.
+</p>
+
+<p>
+This documentation describes the current research direction,
+architectural considerations and proposed approaches to
+behaviour observation and analysis.
+</p>
+
+<h2>Research Environment</h2>
+
+<p>
+<strong>AI Behavior Lab</strong> is the current research and
+development environment associated with this work.
+</p>
+
+<h2>Documentation</h2>
+
+<ul>
+<li>
+<a href="./AI_Shadow_Architecture.md" class="document-link">
+AI Shadow — Architecture and Research
+</a>
+</li>
+</ul>
+
+<h2>Research Status</h2>
+
+<p>
+AI Shadow remains an experimental concept under development.
+Its final architecture, implementation boundaries and
+integration with other AdBuster components have not yet
+been established.
+</p>
+
+<p>
+The documentation distinguishes research hypotheses,
+proposed architecture, experimental implementations and
+verified behaviour.
+</p>
+
+<hr>
+
+<h2>Project Information</h2>
+
+<ul>
+<li><strong>Project:</strong> AdBuster 3.0 NEXT</li>
+<li><strong>Research Environment:</strong> AI Behavior Lab</li>
+<li><strong>Author:</strong> D.P-G</li>
+<li><strong>Document Status:</strong> Internal Research Working Draft</li>
+<li><strong>Date:</strong> December 2026</li>
+</ul>
+
+</div>
+
+<div id="document-view">
+
+<a href="#" class="back-button" id="back-button">
+← Back to AI Shadow
+</a>
+
+<div id="document-content"></div>
+
+</div>
+
+<nav class="navigation">
+
+<a href="https://adbusterofficial.github.io/Adbuster--WinApp/">
+← Go to Website
+</a>
+
+<a href="../">
+← Go to Documentation
+</a>
+
+<a href="https://github.com/AdBusterOfficial/Adbuster--WinApp">
+← Go to AdBuster Repository
+</a>
+
+</nav>
+
+<hr>
+
+<div class="footer">
+
+<p>© 2026 D.P-G. | AdBuster Research Labs, Dublin</p>
+
+<img
+src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png"
+alt="AdBuster Footer">
+
+</div>
+
+</div>
+
+<script>
+
+marked.setOptions({
+    gfm: true,
+    breaks: false
+});
+
+const mainPage = document.getElementById("main-page");
+const documentView = document.getElementById("document-view");
+const documentContent = document.getElementById("document-content");
+
+async function openDocument(file, updateHistory = true) {
+
+    try {
+
+        documentContent.innerHTML = "<p>Loading document...</p>";
+
+        const response = await fetch(
+            new URL(file, window.location.href)
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                "Document could not be loaded: " + response.status
+            );
+        }
+
+        const markdown = await response.text();
+
+        documentContent.innerHTML = marked.parse(markdown);
+
+        mainPage.style.display = "none";
+        documentView.style.display = "block";
+
+        if (updateHistory) {
+            history.pushState(
+                { document: file },
+                "",
+                "#" + encodeURIComponent(file)
+            );
+        }
+
+        window.scrollTo(0, 0);
+
+    } catch (error) {
+
+        documentContent.innerHTML =
+            "<div class='error'>" +
+            "<h2>Unable to load document</h2>" +
+            "<p>" + error.message + "</p>" +
+            "</div>";
+
+        mainPage.style.display = "none";
+        documentView.style.display = "block";
+    }
+}
+
+document.querySelectorAll(".document-link").forEach(link => {
+
+    link.addEventListener("click", event => {
+
+        event.preventDefault();
+
+        openDocument(link.getAttribute("href"));
+
+    });
+
+});
+
+document.getElementById("back-button").addEventListener("click", event => {
+
+    event.preventDefault();
+
+    history.pushState({}, "", window.location.pathname);
+
+    documentView.style.display = "none";
+    mainPage.style.display = "block";
+
+    window.scrollTo(0, 0);
+
+});
+
+window.addEventListener("popstate", event => {
+
+    if (event.state && event.state.document) {
+
+        openDocument(event.state.document, false);
+
+    } else {
+
+        documentView.style.display = "none";
+        mainPage.style.display = "block";
+
+    }
+
+});
+
+const initialHash = window.location.hash;
+
+if (initialHash) {
+
+    const file = decodeURIComponent(initialHash.substring(1));
+
+    if (file.endsWith(".md")) {
+        openDocument(file, false);
+    }
+
+}
+
+</script>
+
+</body>
+</html>
