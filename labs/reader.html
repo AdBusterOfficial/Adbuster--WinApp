@@ -226,15 +226,8 @@ footer { margin-top: 30px; }
             gfm: true
         });
 
-        content.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach(heading => {
-    const slug = heading.textContent
-        .toLowerCase()
-        .trim()
-        .replace(/[^\w\s-]/g, "")
-        .replace(/\s+/g, "-");
+        content.innerHTML = DOMPurify.sanitize(marked.parse(markdown));
 
-    heading.id = slug;
-});
         const baseUrl = new URL(documentUrl);
 
         content.querySelectorAll("a[href]").forEach(link => {
