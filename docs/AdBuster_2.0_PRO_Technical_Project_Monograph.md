@@ -212,7 +212,7 @@ It does not mean that CEPA is conscious or understands advertisements as a human
 
 ## CEPA decision flow
 
-![CEPA Diagram](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/docs/CEPA_diagram.png)
+<img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/docs/CEPA_diagram.png" alt="CEPA Diagram" width="650">
 
 The diagram separates a No Event branch, which ends in PASS, from an event considered meaningful enough for further analysis.
 
