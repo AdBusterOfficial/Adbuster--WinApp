@@ -43,10 +43,14 @@ Prefer listening to reading? Listen to AdBuster Research Notes on Spotify.
 
 ## 🔼 Upcoming Editions
 
-- **Coming Next** - Beyond Event Recording
+- **Coming Next** – Beyond Event Recording
 - Inside a Local Knowledge Agent
-- ?
 
+## 📝 Working Drafts
+
+Research notes, technical analyses and preliminary articles currently under development. These materials are unpublished and may evolve as research progresses.
+
+[Open Working Drafts →](https://adbusterofficial.github.io/Adbuster--WinApp/newsletter/working-drafts/)
 
 [← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
 
