@@ -1,1 +1,372 @@
+\<!DOCTYPE html>
+
+\<html lang="en">
+\<head>
+\<meta charset="UTF-8">
+\<meta name="viewport" content="width=device-width, initial-scale=1.0">
+\<meta name="theme-color" content="#111318">
+
+\<title>AI Shadow — Architecture and Research\</title>
+
+\<script src="[https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js](https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js)">\</script>
+
+\<style>
+\:root {
+&#x20;   \--bg: #111318;
+&#x20;   \--sidebar: #181c23;
+&#x20;   \--panel: #1d222b;
+&#x20;   \--border: #303743;
+&#x20;   \--text: #e4e9f0;
+&#x20;   \--muted: #9aa6b5;
+&#x20;   \--accent: #00d995;
+&#x20;   \--link: #55bbff;
+&#x20;   \--code: #151a21;
+}
+
+\* {
+&#x20;   box-sizing: border-box;
+}
+
+body {
+&#x20;   margin: 0;
+&#x20;   background: var(--bg);
+&#x20;   color: var(--text);
+&#x20;   font-family: "Segoe UI", Arial, sans-serif;
+&#x20;   line-height: 1.65;
+}
+
+header {
+&#x20;   min-height: 90px;
+&#x20;   padding: 20px 34px;
+&#x20;   background: #171b22;
+&#x20;   border-bottom: 1px solid var(--border);
+&#x20;   display: flex;
+&#x20;   align-items: center;
+&#x20;   justify-content: space-between;
+&#x20;   gap: 20px;
+}
+
+.brand h1 {
+&#x20;   margin: 0;
+&#x20;   font-size: 25px;
+&#x20;   letter-spacing: .3px;
+}
+
+.brand p {
+&#x20;   margin: 3px 0 0;
+&#x20;   color: var(--muted);
+&#x20;   font-size: 13px;
+}
+
+.status {
+&#x20;   color: var(--accent);
+&#x20;   border: 1px solid #087c5a;
+&#x20;   padding: 7px 13px;
+&#x20;   border-radius: 5px;
+&#x20;   font-size: 12px;
+&#x20;   white-space: nowrap;
+}
+
+.layout {
+&#x20;   display: grid;
+&#x20;   grid-template-columns: 260px minmax(0, 1fr);
+&#x20;   min-height: calc(100vh - 90px);
+}
+
+aside {
+&#x20;   background: var(--sidebar);
+&#x20;   border-right: 1px solid var(--border);
+&#x20;   padding: 28px 18px;
+}
+
+.nav-title {
+&#x20;   color: var(--muted);
+&#x20;   font-size: 11px;
+&#x20;   font-weight: 700;
+&#x20;   letter-spacing: 1.5px;
+&#x20;   margin: 0 10px 15px;
+}
+
+.nav-button {
+&#x20;   display: block;
+&#x20;   width: 100%;
+&#x20;   padding: 12px 13px;
+&#x20;   margin-bottom: 6px;
+&#x20;   background: transparent;
+&#x20;   border: 1px solid transparent;
+&#x20;   border-radius: 5px;
+&#x20;   color: var(--text);
+&#x20;   text-align: left;
+&#x20;   font-size: 14px;
+&#x20;   cursor: pointer;
+}
+
+.nav-button\:hover {
+&#x20;   background: #242b35;
+}
+
+.nav-button.active {
+&#x20;   background: #202c32;
+&#x20;   border-color: #087c5a;
+&#x20;   color: var(--accent);
+}
+
+.sidebar-info {
+&#x20;   margin-top: 35px;
+&#x20;   padding: 15px 12px;
+&#x20;   border-top: 1px solid var(--border);
+&#x20;   color: var(--muted);
+&#x20;   font-size: 12px;
+}
+
+main {
+&#x20;   padding: 38px 6%;
+&#x20;   min-width: 0;
+}
+
+.document {
+&#x20;   max-width: 1050px;
+&#x20;   margin: 0 auto;
+&#x20;   background: var(--panel);
+&#x20;   border: 1px solid var(--border);
+&#x20;   border-radius: 8px;
+&#x20;   padding: 42px 48px;
+&#x20;   min-height: 650px;
+}
+
+\#content {
+&#x20;   overflow-wrap: anywhere;
+}
+
+\#content h1 {
+&#x20;   font-size: 31px;
+&#x20;   line-height: 1.3;
+&#x20;   padding-bottom: 15px;
+&#x20;   border-bottom: 1px solid var(--border);
+}
+
+\#content h2 {
+&#x20;   margin-top: 38px;
+&#x20;   padding-bottom: 9px;
+&#x20;   border-bottom: 1px solid var(--border);
+&#x20;   font-size: 23px;
+}
+
+\#content h3 {
+&#x20;   margin-top: 27px;
+&#x20;   font-size: 18px;
+&#x20;   color: var(--accent);
+}
+
+\#content p,
+\#content li {
+&#x20;   color: #d2d9e2;
+&#x20;   font-size: 15px;
+}
+
+\#content a {
+&#x20;   color: var(--link);
+&#x20;   text-decoration: none;
+}
+
+\#content a\:hover {
+&#x20;   text-decoration: underline;
+}
+
+\#content table {
+&#x20;   width: 100%;
+&#x20;   border-collapse: collapse;
+&#x20;   margin: 22px 0;
+&#x20;   font-size: 14px;
+}
+
+\#content th,
+\#content td {
+&#x20;   border: 1px solid var(--border);
+&#x20;   padding: 11px 13px;
+&#x20;   text-align: left;
+}
+
+\#content th {
+&#x20;   background: #252d37;
+&#x20;   color: var(--accent);
+}
+
+\#content tr\:nth-child(even) {
+&#x20;   background: #202630;
+}
+
+\#content blockquote {
+&#x20;   margin: 22px 0;
+&#x20;   padding: 12px 20px;
+&#x20;   border-left: 3px solid var(--accent);
+&#x20;   background: #202630;
+&#x20;   color: var(--muted);
+}
+
+\#content pre {
+&#x20;   background: var(--code);
+&#x20;   border: 1px solid var(--border);
+&#x20;   padding: 17px;
+&#x20;   border-radius: 6px;
+&#x20;   overflow-x: auto;
+}
+
+\#content code {
+&#x20;   font-family: Consolas, monospace;
+&#x20;   font-size: 13px;
+}
+
+\#content \:not(pre) > code {
+&#x20;   background: #111820;
+&#x20;   color: #70dcb6;
+&#x20;   padding: 2px 5px;
+&#x20;   border-radius: 3px;
+}
+
+\#content img {
+&#x20;   max-width: 100%;
+&#x20;   height: auto;
+}
+
+.loading {
+&#x20;   color: var(--muted);
+&#x20;   padding: 30px 0;
+}
+
+.error {
+&#x20;   color: #ff8585;
+&#x20;   padding: 20px;
+&#x20;   background: #302126;
+&#x20;   border: 1px solid #75404a;
+&#x20;   border-radius: 5px;
+}
+
+footer {
+&#x20;   max-width: 1050px;
+&#x20;   margin: 20px auto 0;
+&#x20;   color: var(--muted);
+&#x20;   font-size: 12px;
+&#x20;   text-align: center;
+}
+
+@media(max-width: 800px) {
+&#x20;   .layout {
+&#x20;       grid-template-columns: 1fr;
+&#x20;   }
+
+&#x20;   aside {
+&#x20;       border-right: 0;
+&#x20;       border-bottom: 1px solid var(--border);
+&#x20;       padding: 16px;
+&#x20;   }
+
+&#x20;   aside nav {
+&#x20;       display: flex;
+&#x20;       flex-wrap: wrap;
+&#x20;       gap: 6px;
+&#x20;   }
+
+&#x20;   .nav-title {
+&#x20;       width: 100%;
+&#x20;   }
+
+&#x20;   .nav-button {
+&#x20;       width: auto;
+&#x20;       margin: 0;
+&#x20;   }
+
+&#x20;   .sidebar-info {
+&#x20;       display: none;
+&#x20;   }
+
+&#x20;   main {
+&#x20;       padding: 18px 12px;
+&#x20;   }
+
+&#x20;   .document {
+&#x20;       padding: 24px 20px;
+&#x20;   }
+
+&#x20;   header {
+&#x20;       padding: 17px 20px;
+&#x20;       align-items: flex-start;
+&#x20;       flex-direction: column;
+&#x20;   }
+
+&#x20;   .status {
+&#x20;       white-space: normal;
+&#x20;   }
+}
+\</style>
+
+\</head>
+
+\<body>
+
+\<header>
+&#x20;   \<div class="brand">
+&#x20;       \<h1>AI Shadow\</h1>
+&#x20;       \<p>Architecture and Research | AdBuster 3.0 NEXT\</p>
+&#x20;   \</div>
+
+```
+<div class="status">
+    EXPERIMENTAL RESEARCH · ONGOING DEVELOPMENT
+</div>
+```
+
+\</header>
+
+\<div class="layout">
+
+\<aside>
+&#x20;   \<div class="nav-title">DOCUMENTATION\</div>
+
+```
+<nav>
+    <button class="nav-button active"
+            onclick="loadDocument('README.md', this)">
+        Overview
+    </button>
+
+    <button class="nav-button"
+            onclick="loadDocument('AI_Shadow_Architecture.md', this)">
+        Architecture and Research
+    </button>
+</nav>
+
+<div class="sidebar-info">
+    <strong>AI Behavior Lab</strong>
+    <p>Research environment</p>
+    <p>AdBuster 3.0 NEXT</p>
+    <p>Internal Research Documentation</p>
+    <p>December 2026</p>
+</div>
+```
+
+\</aside>
+
+\<main>
+&#x20;   \<div class="document">
+&#x20;       \<div id="content" class="loading">
+&#x20;           Loading documentation...
+&#x20;       \</div>
+&#x20;   \</div>
+
+```
+<footer>
+    © 2026 D.P-G. | AdBuster Research Labs
+    <br>
+    AI Shadow — Experimental Research Documentation
+</footer>
+```
+
+\</main>
+
+\</div>
+
+\<script> marked.setOptions({     gfm: true,     breaks: false });  async function loadDocument(filename, button) {     const content = document.getElementById("content");      document.querySelectorAll(".nav-button").forEach(btn => {         btn.classList.remove("active");     });      if (button) {         button.classList.add("active");     }      content.className = "loading";     content.innerHTML = "Loading documentation...";      try {         const response = await fetch(             new URL(filename, window\.location.href).href,             { cache: "no-cache" }         );          if (!response.ok) {             throw new Error(                 "HTTP " + response.status +                 " — " + filename + " could not be loaded."             );         }          const markdown = await response.text();          content.className = "";         content.innerHTML = marked.parse(markdown);          window\.scrollTo({             top: 0,             behavior: "smooth"         });      } catch (error) {         content.className = "error";         content.textContent =             "Documentation loading error: " + error.message;     } }  window\.addEventListener("DOMContentLoaded", () => {     loadDocument("README.md",         document.querySelector(".nav-button.active")); }); \</script>
+
+\</body> \</html>
 
