@@ -620,27 +620,22 @@ If the TV does not execute a command, or changes the level differently, the audi
 
 # Project Source Materials
 
-## Product documentation
+The complete collection of AdBuster project documentation, technical reports, research materials, architecture descriptions, development notes, and licensing information is available in the main project repository.
 
-- Project README
-- Public architecture preview
-- ZIP package contents
-- Project booklet
-- Roadmap
-- Model and dataset
-- Training pipeline
-- ML validation layer
-- CEPA technical overview
-- Acoustic feature analysis report
-- Experimental AD detection upgrade
-- Hybrid Engine v13
-- Hybrid v13 system report
-- AdBuster PRO license
-- CEPA Logic license
+**Main Project Documentation:**
 
-## ML, CEPA and signal analysis
+[AdBuster — Project README](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/README.md)
 
-Laboratory materials and licenses.
+The README provides access to the project's documentation and supporting materials, including:
+
+- Project documentation and architecture
+- AdBuster prototype and development information
+- CEPA Logic technical documentation
+- Machine Learning and training materials
+- Audio analysis and signal processing reports
+- Hybrid Engine v13 documentation
+- Research materials, roadmaps and experimental development
+- AdBuster PRO and CEPA Logic licensing information
 
 ---
 
