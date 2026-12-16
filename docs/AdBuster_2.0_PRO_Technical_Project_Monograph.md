@@ -738,7 +738,7 @@ The graphic does not define exact transition conditions or numerical parameters.
 
 ## Real-Time Decision Process
 
-![CEPA Real-Time Decision](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/docs/CEPA_real_time_decision.jpg)
+<img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/docs/CEPA_real_time_decision.jpg" alt="CEPA Real-Time Decision" width="650">
 
 This diagram expands the decision process through input features, AD/NORMAL classification, reaction history and trigger/hold/ignore choices, followed by infrared control and further observation.
 
