@@ -68,7 +68,7 @@ room size, content type).
   [AdBuster_Hybrid_v13](./AdBuster_Hybrid_v13.png)
 
 - Hardware Concept Banner  
-  [Banner_NEW_GOLD_labs](../Banner_NEW_GOLD_labs.png)
+  [Banner_NEW_BLUE_labs](../Banner_NEW_Blue_labs.png)
 
 - CEPA Context Pattern → Decision → IR  
   [CEPA_Context_Pattern_Decision_IR](./CEPA_Context_Pattern_Decision_IR.png)
