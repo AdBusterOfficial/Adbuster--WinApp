@@ -12,6 +12,10 @@
   </thead>
   <tbody>
     <tr>
+  <td><a href="./AdBuster_2.0_PRO_Technical_Project_Monograph.md">AdBuster 2.0 PRO — Technical Project Monograph</a></td>
+  <td>Technical monograph covering project architecture, audio analysis, CEPA Logic, machine learning and prototype development.</td>
+</tr>
+    <tr>
       <td><a href="./AdBuster_project_booklet.md">AdBuster Project Booklet</a></td>
       <td>Project booklet introducing AdBuster PRO and its concept</td>
     </tr>
