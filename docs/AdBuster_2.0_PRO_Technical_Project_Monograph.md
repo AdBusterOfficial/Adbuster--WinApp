@@ -538,6 +538,9 @@ The screenshot contains no measurement of the TV’s resulting loudness or confi
 
 ## Applications running together
 
+### 4. Full Application View – All Modules Working Together
+![Full App View](https://github.com/user-attachments/assets/5de05bd7-acf5-4345-872b-0c55b403f451)
+
 AdBuster PRO, ML controller, CEPA Setup and VolMaster.
 
 The composition brings together several separate windows: the AdBuster monitor, ML panel, CEPA Setup preference wizard and VolMaster server.
