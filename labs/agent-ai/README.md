@@ -126,13 +126,17 @@ It is not designed or presented as a general-purpose autonomous AI system.
 
 ---
 
-[← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
+<hr>
 
-[← Go to Newsletter](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter)
+<p><a href="https://adbusterofficial.github.io/Adbuster--WinApp/">← Go to Website</a></p>
 
-[← Go to CEPA Logic Wiki](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki)
+<p><a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter">← Go to Newsletter</a></p>
 
-[← Go to AdBuster PRO Repository](https://github.com/AdBusterOfficial/Adbuster--WinApp)
+<p><a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki">← Go to CEPA Logic Wiki</a></p>
+
+<p><a href="https://github.com/AdBusterOfficial/Adbuster--WinApp">← Go to AdBuster PRO Repository</a></p>
+
+<hr>
 
 ---
 
