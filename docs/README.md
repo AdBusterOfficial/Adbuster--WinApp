@@ -11,6 +11,10 @@
     </tr>
   </thead>
   <tbody>
+<tr>
+  <td><a href="./ai-shadow/">AI Shadow — Architecture and Research</a></td>
+  <td>Research documentation covering the AI Shadow concept, architectural considerations, methodology, evidence classification and its relationship with AI Behavior Lab and CEPA Logic.</td>
+</tr>
     <tr>
   <td><a href="./AdBuster_2.0_PRO_Technical_Project_Monograph.md">AdBuster 2.0 PRO — Technical Project Monograph</a></td>
   <td>Technical monograph covering project architecture, audio analysis, CEPA Logic, machine learning and prototype development.</td>
