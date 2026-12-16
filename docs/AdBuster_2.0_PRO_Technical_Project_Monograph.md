@@ -1,3 +1,5 @@
+![AdBuster CEPA Logo](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/AdBuster_CEPA_logo.png)
+
 # AdBuster 2.0 PRO
 ## Technical Project Monograph
 
