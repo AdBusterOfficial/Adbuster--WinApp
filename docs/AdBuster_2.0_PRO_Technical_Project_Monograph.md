@@ -393,7 +393,7 @@ These are different processes and should not be confused.
 
 ## ML training pipeline
 
-![AdBuster CEPA ML Training Pipeline](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/docs/AdBuster_CEPA_ML_Training-pipeline.jpg)
+<img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/docs/AdBuster_CEPA_ML_Training-pipeline.jpg" alt="ML Training Pipeline" width="650">
 
 The pipeline illustrates the preparation of labelled audio examples, feature extraction, dataset construction, model training and validation.
 
