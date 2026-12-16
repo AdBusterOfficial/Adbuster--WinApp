@@ -324,6 +324,8 @@ This is an account of experiments, not a basis for claiming that every packaged 
 
 ## ML training pipeline
 
+![AdBuster CEPA ML Training Pipeline](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/docs/AdBuster_CEPA_ML_Training-pipeline.jpg)
+
 The pipeline separates labelled audio examples, feature extraction, a labelled dataset, training and validation from later deployment.
 
 It is a model-preparation cycle outside the volume-control loop.
