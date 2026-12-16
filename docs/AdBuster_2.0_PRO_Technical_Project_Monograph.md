@@ -54,7 +54,7 @@ It addresses three questions:
 2. What role does CEPA perform beyond AD/NORMAL classification, and which elements can be supported as an architectural differentiator?
 3. What do the documentation and screenshots establish about readiness, and what do they leave unverified?
 
-The method is a critical analysis of project documents: the README, package inventory, architecture descriptions, licenses, laboratory materials, reports, logs and screenshots.
+The method is a critical analysis of project documents: the [README](https://github.com/AdBusterOfficial/Adbuster--WinApp), package inventory, architecture descriptions, licenses, laboratory materials, reports, logs and screenshots.
 
 Statements are separated by evidence status: a file listed in the package, a feature claimed in documentation, an observation in an individual log or screenshot, and a concept shown only in a diagram.
 
