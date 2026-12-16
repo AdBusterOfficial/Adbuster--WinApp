@@ -519,6 +519,9 @@ The VOL_UP limit message illustrates a safety constraint; it does not prove that
 
 ## VolMaster — Broadlink server
 
+## 5. VolMaster – Broadlink Server
+![VolMaster Server](https://github.com/user-attachments/assets/91e95bbd-05d1-4c6a-84a6-dcb276ccf96e)
+
 VolMaster server and IR control window.
 
 The panel separates Broadlink configuration, server control, connection status, IR-code learning, manual buttons and command logs.
