@@ -1,4 +1,4 @@
-![AdBuster CEPA Logo](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/AdBuster_CEPA_logo.png)
+<img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/AdBuster_CEPA_logo.png" alt="AdBuster CEPA Logo" width="650">
 
 # AdBuster 2.0
 ## Technical Project Monograph
