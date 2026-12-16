@@ -52,6 +52,8 @@ Research notes, technical analyses and preliminary articles currently under deve
 
 [Open Working Drafts →](https://adbusterofficial.github.io/Adbuster--WinApp/newsletter/working-drafts/)
 
+---
+
 [← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
 
 [← Go to CEPA Logic Wiki](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki)
