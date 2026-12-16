@@ -1,14 +1,12 @@
-![AdBuster CEPA Logo](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/AdBuster_CEPA_logo.png)
-
-# AdBuster 2.0 PRO
+# AdBuster 2.0
 ## Technical Project Monograph
 
 **Architecture, Audio Analysis, CEPA, Machine Learning and Prototype Development**
 
-Windows prototype | Public PRO test build  
-English edition | September 2026
+Windows experimental prototype | Separate private PRO research version  
+English edition | December 2026
 
-Compiled package; source code is not included.
+Technical documentation and research overview.
 
 **D.P-G / AdBuster Development Team**
 
@@ -18,603 +16,776 @@ Compiled package; source code is not included.
 
 ## Scope of this publication
 
-This monograph consolidates the project documents supplied by the author. It describes the public AdBuster 2.0 PRO test package separately from the research materials for Hybrid Engine v13 and the experimental AD Detector.
+This monograph consolidates the project documentation supplied by the author. It describes the AdBuster 2.0 public experimental prototype and distinguishes it from the separate private AdBuster PRO research and development environment.
 
-It is an explanatory project publication, not a user manual, independent benchmark, warranty, or replacement for the licenses.
+It also examines related research materials concerning CEPA Logic, Hybrid Engine v13 and the experimental AD Detector.
+
+These development tracks are related but should not be treated as interchangeable versions of one released application.
+
+This is an explanatory technical publication, not a user manual, independent benchmark, warranty, source-code audit or replacement for the applicable licenses.
 
 # Aim, Questions and Method
 
-This monograph examines how AdBuster connects acoustic observation of television audio to a decision about a possible volume correction, and explains CEPA’s place between signal analysis, ML and IR actuation.
+This monograph examines how AdBuster connects acoustic observation of television audio to a decision about a possible volume correction. It also explains the intended role of CEPA between signal analysis, machine learning and infrared actuation.
 
 It addresses three questions:
 
-1. Which layers turn an audio measurement into a constrained command to a television?
-2. What role does CEPA perform beyond AD/NORMAL classification, and which elements can be supported as an architectural differentiator?
-3. What do the documentation and screenshots establish about readiness, and what do they leave unverified?
+1. Which functional layers can turn an audio measurement into a constrained command to a television?
+2. What role does CEPA perform beyond AD/NORMAL classification, and which architectural characteristics can reasonably be identified as potential differentiators?
+3. What do the available documents, package information, logs and screenshots establish about development status, and what remains unverified?
 
-The method is a critical analysis of project documents: the [README](https://github.com/AdBusterOfficial/Adbuster--WinApp), package inventory, architecture descriptions, licenses, laboratory materials, reports, logs and screenshots.
+The method is a critical analysis of project documents supplied by the author, including the README, package inventory, architecture descriptions, licenses, laboratory materials, reports, logs and screenshots.
 
-Statements are separated by evidence status: a file listed in the package, a feature claimed in documentation, an observation in an individual log or screenshot, and a concept shown only in a diagram.
+Statements are distinguished by evidence status:
+
+- Files and components listed in a package.
+- Features described in project documentation.
+- Observations visible in individual logs or screenshots.
+- Experimental results reported in research materials.
+- Concepts illustrated in diagrams but not independently verified in implementation.
 
 This is documentary analysis, not a source-code audit, systematic literature review or independent experiment.
 
 # Project Summary
 
-AdBuster 2.0 PRO is a Windows prototype exploring whether TV volume can be stabilized by analysing sound picked up by a computer microphone.
+AdBuster is an experimental Windows project investigating whether television volume fluctuations can be monitored acoustically and addressed through limited external infrared volume adjustments.
 
-The application observes audio measurements, interprets how they change over time and, when a compatible Broadlink device is configured, can send infrared commands to adjust the TV volume.
+The public AdBuster 2.0 prototype explores this approach using a computer microphone to observe sound levels in the room.
 
-The project brings together real-time audio analysis, CEPA decision logic, machine-learning components and an IR control layer.
+When configured with a compatible Broadlink device, the system can use infrared commands to adjust television volume.
 
-These describe prototype and development work. Terms such as “AI” and “human-like” express the design approach; they are not proof of effectiveness or human understanding of audio content.
+The wider project combines research into:
 
-The public PRO package is compiled and does not include source code. It is made available for testing and evaluation. The project is not published as open source.
+- Real-time audio analysis.
+- Acoustic pattern detection.
+- Contextual decision-making.
+- CEPA Logic.
+- Machine-learning components.
+- Infrared device integration.
+- Behavioural stability and reaction constraints.
+
+These areas represent different stages of implementation and research.
+
+AdBuster 2.0 is an experimental prototype, not a finished consumer product. AdBuster PRO is a separate private research and development version.
+
+The project does not claim that its algorithms understand television content in the human sense. Terms such as AI and human-like behaviour describe design objectives rather than demonstrated consciousness or semantic understanding.
 
 # Problem and Prototype Objective
 
-Viewers may experience abrupt changes in perceived loudness between television programmes and commercials.
+Viewers may experience noticeable changes in perceived loudness between television programmes, dialogue, music and commercials.
 
-AdBuster explores whether a nearby Windows computer can monitor sound through a microphone and make limited volume corrections through an external IR transmitter.
+AdBuster investigates whether a nearby Windows computer can monitor television sound through a microphone and make limited volume corrections through an external infrared transmitter.
 
-The prototype does not analyse video, subtitles or a broadcaster’s digital stream. It does not need to know the source of the sound: it analyses the acoustic signal reaching the microphone.
+The prototype does not analyse video, subtitles or a broadcaster's digital stream.
 
-It therefore does not identify advertisements by meaning. It looks for sound patterns that a model or rules may treat as advertisement-like or as unusual loudness changes.
+It observes the acoustic signal reaching the microphone.
 
-The project objective is practical and exploratory: combine these measurements with cautious volume control, then observe whether the resulting behaviour is predictable in different conditions.
+Consequently, it does not identify advertisements through their meaning or visual content. Instead, it examines numerical audio measurements and patterns that may be associated with advertisement-like behaviour or unusual changes in loudness.
 
-This remains a prototype; results may depend on the microphone, room, TV, settings and Broadlink device.
+The objective is practical and exploratory:
+
+To combine acoustic observation, pattern analysis and constrained decision-making in an experimental volume-control system.
+
+Actual behaviour depends on microphone characteristics, room acoustics, television settings, software configuration and the compatible Broadlink device.
 
 # Project Versions and Scope
 
-The project files describe several stages that can be easy to conflate. This monograph separates them as follows:
+The project documentation describes several development tracks. They must be distinguished to avoid attributing experimental or private functionality to the public prototype.
 
-- **Early proof of concept** — the project README retrospectively describes the first prototype as a rough script on older hardware, without a user interface, machine learning, CEPA or visualisation. The supplied sources do not date this stage, so this monograph assigns no year or release number to it.
+- **Early proof of concept** — the project README retrospectively describes an initial rough script developed on older hardware, without a graphical interface, machine learning, CEPA or visualisation. The available documentation does not establish a precise release date.
 
-- **Public AdBuster 2.0 PRO Test Build** — distributed as a ZIP. Its package inventory lists, among other items, AdBuster.exe, Aduster.exe, VolMaster.exe, Start.bat, configuration files, model.pkl and model_deep.pkl. The current README describes the package as including CEPA Core in a Perception → Behaviour → Action structure.
+- **Public AdBuster 2.0** — an experimental Windows prototype intended for external evaluation. Its public distribution and documentation describe a limited implementation of the audio-monitoring and volume-control concept. It should not be confused with the complete private PRO research environment.
 
-- **Full CEPA Logic v2** — the README distinguishes this from the CEPA Core in the public build and states that the full version described in the documentation is not included in the test ZIP. This matters: diagrams of the more extensive logic do not prove that every described mechanism is present in package 2.0.
+- **AdBuster PRO** — a separate private laboratory and research version used for more extensive development, experimentation and investigation of additional architecture and control mechanisms. It is not the public AdBuster 2.0 release.
 
-- **Hybrid Engine v13** — a separate laboratory track documented in labs/hybrid, with its own diagrams, settings and startup report. A v13 description should not automatically be read as a description of every feature in the public 2.0 ZIP.
+- **CEPA Core** — the limited CEPA-related architecture described for the public prototype. Its presence does not establish that the full CEPA Logic concept is implemented.
 
-- **Experimental AD Detector** — ad_detector.pkl and its data.csv are described in laboratory/development materials, outside the public 2.0 ZIP.
+- **Full CEPA Logic v2** — a more extensive conceptual and research architecture described in separate project documentation. It should not automatically be attributed to the public 2.0 prototype.
 
-This version boundary matters. The repository contains public package documentation, historical material and experiments.
+- **Hybrid Engine v13** — a separate laboratory development track documented in the research materials. Its architecture, settings and experimental results belong to that track.
 
-Statements about the current ZIP refer to its inventory and public-build description. References to v13 or ad_detector.pkl identify separate research material.
+- **Experimental AD Detector** — a separate machine-learning research component documented outside the public AdBuster 2.0 package.
 
-The history is best represented as documented development landmarks, not a simple linear sequence in which each named track replaces the previous one: early audio measurement, the public 2.0 build with CEPA Core and models, the separately described full CEPA Logic v2, and the Hybrid v13 and AD Detector experiments.
+This distinction is important because the repository contains public documentation, historical material, private research descriptions and experimental development records.
 
-The sources identify these landmarks but do not provide a complete, dated history of every release.
+A feature described in a laboratory report is not necessarily included in the public prototype.
+
+Likewise, a diagram describing full CEPA Logic does not prove that every illustrated mechanism is present in AdBuster 2.0.
+
+The project history is therefore best understood as a collection of related development milestones rather than a simple sequence in which every named research track replaces the previous one.
 
 # System Architecture
 
-At a functional level, the system can be described as four cooperating parts. These are roles, not necessarily individual executable files.
+At a functional level, AdBuster can be described through four cooperating areas.
 
-1. **Audio input and analysis** — a microphone supplies audio samples. The application calculates simplified measurements and observes how they change over time.
+These are architectural responsibilities rather than necessarily individual executable files.
 
-2. **Classification and context** — ML components can provide labels or cues about audio behaviour. CEPA combines these with context, history and reaction constraints.
+1. **Audio input and analysis** — a microphone supplies audio samples. The application calculates numerical measurements and observes how they change over time.
 
-3. **Application logic and safety** — determines whether to remain idle, send a correction, wait or block an action due to limits.
+2. **Classification and contextual interpretation** — machine-learning components may provide labels or cues about audio behaviour. CEPA-related logic is intended to interpret these observations in relation to context, history and reaction constraints.
 
-4. **IR layer** — VolMaster, documented as a local Flask server, forwards a command to a Broadlink device, which sends an infrared signal to the TV.
+3. **Application logic and safety** — determines whether the system should remain idle, wait, permit a correction or block an action because of operational limits.
 
-The ZIP inventory lists several separate helper applications. Start.bat is used to launch the packaged components.
+4. **Infrared control** — the VolMaster service, documented as a local Flask server, forwards commands to a compatible Broadlink device, which transmits infrared signals to the television.
 
-The logical architecture should therefore not be confused with the number of EXE files.
+The number of executable files should not be confused with the number of logical architecture layers.
 
-The diagram shows component roles rather than a strict function-call graph. In the user-facing path, observation begins acoustically: a microphone captures sound in the room, not the television’s digital broadcast stream.
+The functional process can be described as follows:
 
-Processing and control can be described as follows:
+1. The microphone captures television sound in the room.
+2. The audio engine calculates current levels and relevant measurements.
+3. Machine-learning components, where enabled, provide classification results or supporting signals.
+4. CEPA-related decision logic interprets changes in context and over time.
+5. Application-level safeguards apply relevant limits.
+6. VolMaster receives a local HTTP request and forwards the command to Broadlink.
+7. Broadlink transmits an infrared signal to the television.
+8. The microphone observes the resulting acoustic environment again.
 
-1. Microphone captures TV sound in the room.
-2. DSP / audio engine calculates the current level and features or measurement history; details depend on the variant.
-3. ML, when enabled in a given mode, can provide an AD/NORMAL label or cue. The model is not an IR transmitter.
-4. CEPA interprets change in the context of events, state and recent history; depending on the version, it selects no action or a candidate correction.
-5. Application logic and safety layer apply limits such as cooldown, anti-spam and command caps.
-6. VolMaster receives a local HTTP request and forwards the command to a Broadlink device.
-7. Broadlink sends IR to the television. The microphone captures the changed room sound again, forming an acoustic observation loop; the documentation does not describe volume telemetry read back from the TV.
+This creates an acoustic observation loop.
 
-This is a functional model. Auto and ML modes, different packages and laboratory tracks may divide responsibilities differently or omit some stages.
+It is important to distinguish this from direct television telemetry: the described architecture does not provide a digital readback of the television's actual volume setting.
+
+The exact division of responsibilities varies between the public prototype and the separate research implementations.
 
 # Audio Analysis and Loudness Patterns
 
-Project documents describe measurements such as RMS, short-term changes, deviation, range, trends, spikes and stability.
+Project documents describe numerical audio measurements including RMS, short-term changes, deviation, range, trends, spikes and stability.
 
-These are numerical signal measurements, not transcription or semantic analysis of conversation.
+These measurements describe characteristics of the acoustic signal. They do not transcribe speech or determine the semantic meaning of television content.
 
-They can be used to observe whether sound is rising, remaining steady, changing abruptly or returning to an earlier range.
+They can help identify whether the observed signal is:
 
-The documents describe different feature sets at different stages. The acoustic report discusses 29 features, including MFCC, Chroma, spectral centroid, bandwidth, RMS and ZCR.
+- Increasing.
+- Decreasing.
+- Remaining relatively stable.
+- Changing abruptly.
+- Returning towards an earlier measurement range.
 
-Other materials for the hybrid model describe a reduced four-feature set: RMS, STD, DELTA and RANGE.
+Different project documents describe different feature sets.
 
-These figures should not be combined into a single model description without identifying the version and ML path.
+The acoustic research report discusses 29 features, including MFCC, Chroma, spectral centroid, bandwidth, RMS and ZCR.
 
-Project files use working categories such as AD, NORMAL, MUSIC and DIALOG, as well as drift, spike, stable zone and transition.
+Other Hybrid Engine materials describe a reduced four-feature set:
 
-These labels describe signal behaviour. They do not mean that the system will always identify the type of content correctly in every scene.
+- RMS.
+- STD.
+- DELTA.
+- RANGE.
+
+These descriptions refer to different research stages and must not be combined into one universal model specification.
+
+Project materials also use working categories such as AD, NORMAL, MUSIC and DIALOG, alongside concepts including drift, spike, stable zone and transition.
+
+These labels describe intended signal-analysis categories. They do not guarantee correct identification of every type of television content.
 
 # CEPA: Context and Decisions
 
 CEPA stands for **Contextual Event Pattern Analysis**.
 
-In this project, the name refers to a decision layer intended to interpret sequences of changes instead of reacting to every individual increase in level.
+It is an original project concept developed to investigate how a system can interpret sequences of events and their context instead of reacting independently to every change in signal level.
 
-A high reading could be a short sound effect, music or a change during a commercial; timing, stability and previous system behaviour also matter.
+A high audio measurement may represent a short sound effect, music, dialogue or a sustained change in loudness.
 
-Conceptual materials describe CEPA as combining context observation, pattern detection, action selection and reaction limits.
+The numerical value alone does not determine the appropriate response.
 
-Documented possible outcomes include VOL_DOWN, VOL_UP, PASS, and blocking or delaying an action.
+CEPA is intended to consider additional information, including:
 
-Details differ between version descriptions and are not presented here as a complete implementation specification for the public ZIP.
+- Recent observation history.
+- Changes over time.
+- Stability and transitions.
+- Repeated patterns.
+- Available machine-learning results.
+- Previous system actions.
+- Reaction constraints and safety rules.
 
-“Human-like” is used in the project documentation as shorthand for goals such as ignoring small fluctuations, avoiding overly frequent corrections and considering recent history.
+Conceptual materials describe possible outcomes such as VOL_DOWN, VOL_UP, PASS, delaying an action or blocking a response.
 
-It does not mean the algorithm is conscious, understands advertisements or reproduces human reasoning.
+The exact capabilities depend on the implementation and development stage.
+
+The public prototype and the more extensive private research architecture must remain separate when describing these functions.
+
+The expression human-like behaviour is used in the project documentation as shorthand for design objectives such as ignoring insignificant fluctuations, avoiding excessive corrections and considering recent history.
+
+It does not mean that CEPA is conscious or understands advertisements as a human viewer would.
 
 ## CEPA decision flow
 
 ![CEPA Diagram](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/docs/CEPA_diagram.png)
 
-The diagram separates a “No Event” branch, which ends in PASS, from an event treated as meaningful, which proceeds to ML confirmation and a further decision.
+The diagram separates a No Event branch, which ends in PASS, from an event considered meaningful enough for further analysis.
 
-IR action and stabilisation follow.
+The illustrated process includes ML confirmation, decision-making and possible infrared action.
 
-Its central idea is filtering before actuation: an acoustic change does not immediately become a command.
+Its central principle is that an acoustic change should not automatically become a volume command.
 
-The image summarises a conceptual model; the public build contains CEPA Core, and the fuller diagram does not prove that every shown step is implemented.
+The diagram represents the intended conceptual architecture. It does not establish that every illustrated stage is implemented in the public AdBuster 2.0 prototype.
 
-The following subsections explain CEPA’s role as a decision layer. They combine the public CEPA Core outline with the more extensive logic materials; they distinguish a concept or full version from a confirmed feature of the public 2.0 ZIP.
+The following sections discuss the wider CEPA concept and its research architecture.
 
 ## 6.1 A classifier and CEPA answer different questions
 
-A classical classifier primarily answers: which class best matches the analysed feature window, for example AD or NORMAL?
+A conventional classifier primarily answers:
 
-Its output may be a label or probability.
+Which class best matches the analysed feature window?
 
-That result alone does not determine whether to send a command to the TV, how long to wait, or whether a previous correction was sufficient.
+For example, AD or NORMAL.
 
-CEPA is intended to solve a different problem: which response should be allowed for an event in the current context?
+Its output may be a classification label or probability.
 
-It can combine an ML result with trend, stability, transition, previous actions, user mode and constraints.
+However, this result alone does not determine whether the system should send a command to the television, how long it should wait or whether an earlier correction was sufficient.
 
-In this design, classification is one input signal rather than a direct VOL_DOWN instruction.
+CEPA addresses a different architectural question:
 
-- **ML:** recognises a pattern from features and training data; its behaviour depends on the model, labels and data distribution.
-- **CEPA:** maintains state and response rules over time; it can return PASS, delay an action or permit a limited correction.
-- **Application layer:** handles execution, cooldowns, anti-spam and command limits.
+Which response should be permitted for an event in the current context?
 
-Separating these roles makes failure analysis clearer: a classifier error, a contextual decision and a failed IR transmission are different events.
+It is intended to combine available observations with temporal information, system state and reaction constraints.
 
-This separation does not by itself prove that the classifier is more accurate or that CEPA always avoids false reactions.
+The conceptual separation is:
+
+- **Machine Learning:** recognises patterns from features and training data.
+- **CEPA:** interprets events and context over time and determines an appropriate response.
+- **Application logic:** manages execution, cooldowns, anti-spam mechanisms and command limits.
+
+This separation provides a clearer basis for investigating errors.
+
+A classification error, an incorrect contextual decision and a failed infrared transmission are different problems and should be evaluated separately.
+
+The architecture itself does not prove higher classification accuracy or guarantee that CEPA will prevent false reactions.
 
 ## 6.2 Context and events over time
 
-A single level measurement does not describe an entire passage.
+A single audio measurement cannot describe an entire television passage.
 
-The same value may occur during stable dialogue, a short effect, a gradual rise or a sustained loud segment.
+The same numerical value may occur during stable dialogue, a short sound effect, gradual loudness growth or a sustained loud segment.
 
-CEPA materials therefore propose interpreting temporal relationships: direction and rate of change, repetition, stability and return to an earlier range.
+CEPA materials therefore propose interpreting temporal relationships, including:
 
-The full-logic documentation lists ML, perceptual, behavioural, time-of-day, manual-override, spike, drift, silence and safety contexts.
+- Direction and rate of change.
+- Repetition.
+- Stability.
+- Transitions.
+- Return to an earlier range.
+- Previous system responses.
 
-These should not all be attributed to every build.
+The full CEPA documentation describes additional context categories, including machine-learning, perceptual, behavioural, time-of-day, manual-override, spike, drift, silence and safety contexts.
 
-In practice, context is the set of signals and states available in a particular variant, not semantic understanding of what the viewer is watching.
+These belong to the wider research architecture and should not all be attributed to every implementation.
 
-A “context window” can be understood as a bounded section of history in which the system waits to see whether a change is transient or forms a consistent pattern.
+A context window can be understood as a bounded period during which the system observes whether a change is temporary or develops into a more consistent pattern.
 
-This can reduce reactions to brief disturbances, but it adds decision latency.
+This approach may reduce reactions to brief disturbances, but it can also introduce decision latency.
 
-Selecting the window length and confirmation condition requires measurement; this monograph assigns no universal values.
+The appropriate observation period and confirmation conditions require experimental evaluation.
 
 ## 6.3 Decision layers
 
-The logical design can be divided into these stages:
+The wider CEPA architecture can be organised into six conceptual stages:
 
-1. **Perception:** smooths input and estimates a difference from a reference level, trend, spikes or drift, depending on the variant.
-2. **Event interpretation:** groups measurements into candidates such as stable behaviour, rise, fall or sudden spike.
-3. **Context update:** considers history, active mode and available ML flags; it determines whether an event supports an emerging pattern.
-4. **Intent and comfort assessment:** considers whether a change appears undesirable or remains within the tolerated range.
-5. **Temporal and safety filters:** dead zone, stable zone, hysteresis, anti-drift, cooldown, anti-spam and command limits constrain oscillation and excessive commands.
-6. **Decision and execution:** CEPA or application logic may allow VOL_DOWN, VOL_UP or PASS; fuller descriptions also mention blocking or delaying. VolMaster and Broadlink execute a command only after it passes the relevant checks.
+1. **Perception:** processes input measurements and estimates changes relative to a reference level.
 
-Names and stage boundaries differ across diagrams.
+2. **Event interpretation:** identifies candidate behaviours such as stability, rising levels, falling levels or sudden spikes.
 
-This model organises shared concepts; it does not replace a source-code specification.
+3. **Context update:** considers recent history, active operating mode and available classification signals.
+
+4. **Intent and comfort assessment:** evaluates whether a change may justify a response.
+
+5. **Temporal and safety filters:** applies concepts such as dead zone, stable zone, hysteresis, anti-drift, cooldown, anti-spam and command limits.
+
+6. **Decision and execution:** permits an action, returns PASS, delays a response or blocks it according to the available implementation.
+
+This model organises the concepts described across the project documents.
+
+It is not a complete source-code specification or proof that all six stages exist in the public build.
 
 ## 6.4 Zones, dead zone and anti-drift
 
 The behaviour-zone graphic distinguishes stable, transition, unstable and high-risk regions.
 
-It is a useful conceptual map: stable input favours PASS, a transition calls for observation, instability may justify confirmation, and a risky pattern calls for a cautious decision or block.
+It provides a conceptual vocabulary for describing different operating conditions.
 
-Zone names are not automatically numerical thresholds; the supplied materials do not provide a complete set of boundaries for every version.
+The intended interpretation is:
 
-The dead zone is a range of changes that does not trigger a correction.
+- Stable conditions favour PASS.
+- Transition conditions encourage further observation.
+- Unstable conditions may require additional confirmation.
+- High-risk conditions favour cautious decisions and stronger constraints.
 
-Hysteresis uses different conditions for entering and leaving a state, reducing toggling near a boundary.
+The zone names should not automatically be interpreted as numerical thresholds.
 
-Anti-drift is intended to stop slow, cumulative level changes from causing an uncontrolled series of actions.
+The supplied materials do not establish a complete set of calibrated boundaries for every version.
 
-These solve different problems: ignoring small differences, stabilising state changes and controlling long-term trends.
+The dead zone represents a range of changes that should not trigger a correction.
 
-The supplied zone graphic should be read as an illustration of behaviour, not a validated risk scale.
+Hysteresis uses different conditions for entering and leaving a state, helping reduce repeated switching near a boundary.
 
-Without thresholds, window durations and test results, it cannot establish quantitative algorithm performance.
+Anti-drift is intended to limit unwanted cumulative reactions to gradual changes over time.
+
+These mechanisms address different problems:
+
+- Dead zone: insignificant differences.
+- Hysteresis: unstable transitions.
+- Anti-drift: cumulative long-term changes.
+
+The graphic illustrates intended behaviour. It is not a validated quantitative risk scale.
 
 ## 6.5 Worked decision example
 
-This conceptual example shows why a single class label should not automatically issue a command:
+The following conceptual example illustrates why a classification result should not automatically issue a volume command.
 
-1. During dialogue, the level remains within a typical range; the system observes and returns PASS.
-2. A short spike occurs. If it is too brief or within the dead zone, a filter can ignore it.
-3. The level then rises gradually. CEPA can open a context window but wait for confirmation.
-4. If the rise persists and the active model identifies an AD-like pattern, one VOL_DOWN step may be allowed.
-5. Cooldown and anti-spam prevent a rapid repeat; the next measurement checks whether behaviour is returning to a stable region.
-6. Once stable, the system closes the context and resumes observation.
+1. During dialogue, the measured level remains within a typical range. The system observes and returns PASS.
+2. A short spike occurs. A suitable filter may ignore it if it is too brief or falls within the dead zone.
+3. The level then rises gradually. The decision architecture may begin observing the change over a context window.
+4. If the change persists and the active model identifies an AD-like pattern, a limited VOL_DOWN correction may be permitted.
+5. Cooldown and anti-spam constraints prevent unnecessarily rapid repeated commands.
+6. Subsequent acoustic measurements help establish whether the environment is returning towards a stable condition.
 
-This illustrates the process described in project materials.
-
-It is not a repeated test result or a guarantee that the public build always responds this way.
+This is an illustration of the intended decision process, not a measured result or guarantee of public prototype behaviour.
 
 ## 6.6 Originality: what the evidence supports
 
-The strongest supported differentiator in the project documents is an application-level architecture: separating signal perception, pattern interpretation, behaviour selection and command execution, with explicit PASS states, temporal constraints and context.
+The strongest architectural differentiator described in the project documentation is the separation of signal perception, event interpretation, contextual decision-making and command execution.
 
-If maintained in implementation, this goes beyond “AD label → immediate command.”
+The concept emphasises:
 
-That does not establish that individual components—classification, spike detection, thresholds, hysteresis, time windows, state machines or cooldowns—are scientifically new.
+- Context before action.
+- Explicit PASS states.
+- Temporal observation.
+- Reaction constraints.
+- Separation of classification from control.
 
-These are established families of techniques.
+If implemented consistently, this architecture goes beyond a simple AD label followed immediately by a volume command.
 
-Potential originality lies in their particular organisation for TV volume control, which should be assessed against prior systems and the implementation.
+However, the individual techniques involved are not necessarily new.
 
-In this monograph, “CEPA originality” means a distinctive project concept and integration as described in the supplied documentation, not verified global or patent novelty, nor the result of a market comparison.
+Classification, spike detection, thresholds, hysteresis, time windows, state machines and cooldown mechanisms are established technical approaches.
 
-The README makes strong uniqueness claims, but the supplied evidence contains no literature review or comparative benchmark that independently confirms them.
+Potential originality lies in their particular organisation and integration for television volume-control applications.
 
-Implementation scope matters as well: according to the README, the public ZIP contains CEPA Core (Perception → Behaviour → Action), while the full CEPA Logic v2 described in the documentation is not included.
+The supplied documentation does not contain a systematic literature review, independent market comparison or patent novelty assessment.
 
-This section explains the project’s model; without a code audit, each detailed layer, zone and filter cannot be attributed to the released build.
+Accordingly, CEPA originality in this monograph refers to a distinctive project concept and architectural approach, not verified global scientific or patent novelty.
+
+The distinction between the public CEPA Core and the wider full CEPA Logic research concept is essential when assessing implementation scope.
 
 # Machine Learning and Data
 
-The public ZIP documentation lists two model files: model.pkl and model_deep.pkl.
+The project documentation describes machine-learning components used to identify patterns in numerical audio features.
 
-Their descriptions assign them short-term and longer-pattern roles, respectively.
+The public and private development tracks must be considered separately.
 
-ad_detector.pkl and data.csv appear in laboratory materials and are described as experimental, not as part of the public 2.0 package.
+The public package documentation lists model files, while separate laboratory materials describe additional experimental models and datasets.
 
-Model training is described as an offline process using data collected during or after sessions; training does not happen in real time during audio monitoring.
+In particular, the experimental AD Detector and its associated data are part of the research track, not automatically part of the public AdBuster 2.0 package.
 
-The project may collect derived audio measurements locally for model development.
+Project materials describe model development as an offline process involving collected or prepared training data.
 
-The application does not save raw microphone recordings as WAV files.
+This is different from online learning while the application monitors television audio.
 
-This describes prototype operation.
+The documentation also distinguishes derived numerical audio measurements from raw microphone recordings.
 
-A separate laboratory pipeline discusses WAV samples as training inputs; that is not the same as the running application saving live microphone audio.
+According to the project description, the running application does not save raw microphone recordings as WAV files. Derived measurements may be collected locally for research and model development.
 
-The project materials also describe development from a larger feature set to a lighter four-feature model.
+Separate laboratory workflows may use WAV samples as training inputs.
 
-This is an account of experiments, not a basis for claiming that every packaged model uses exactly the same inputs.
+These are different processes and should not be confused.
 
 ## ML training pipeline
 
 ![AdBuster CEPA ML Training Pipeline](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/docs/AdBuster_CEPA_ML_Training-pipeline.jpg)
 
-The pipeline separates labelled audio examples, feature extraction, a labelled dataset, training and validation from later deployment.
+The pipeline illustrates the preparation of labelled audio examples, feature extraction, dataset construction, model training and validation.
 
-It is a model-preparation cycle outside the volume-control loop.
+It represents an offline model-development process rather than continuous online learning during normal application operation.
 
-The Data Builder screenshot in the gallery shows a tool for preparing and training data; this should not be confused with online learning while the app monitors audio.
+The Data Builder screenshot shows a tool for preparing and training datasets.
+
+It should not be interpreted as evidence that the running application automatically retrains its models.
 
 # Broadlink, VolMaster and IR Control
 
 The computer and Broadlink device must communicate over the same local network.
 
-The computer may use Wi-Fi or Ethernet, while Broadlink connects over Wi-Fi.
-
-After initial device setup, the application uses local communication; internet access is not required for the ordinary operation described by the architecture.
+The computer may use Wi-Fi or Ethernet, while the Broadlink device connects through Wi-Fi.
 
 VolMaster is documented as a local Flask server that receives application commands and forwards them to Broadlink.
 
-The automatic control layer primarily uses VOL_UP and VOL_DOWN.
+The documented automatic control path primarily uses:
 
-Other commands, such as MUTE or POWER, are identified as manual in the IR policy description.
+- VOL_UP.
+- VOL_DOWN.
 
-Control depends on Broadlink model compatibility, correct device address, IR codes, network connectivity and placement of the transmitter within range of the TV.
+Other commands, such as MUTE or POWER, are described separately in the IR policy materials as manual controls.
 
-An HTTP response from the server confirms that the service handled a request; by itself, it does not prove that the TV physically executed the command or that the resulting change was exact.
+Operation depends on device compatibility, correct configuration, IR codes, network connectivity and transmitter placement.
 
-VolMaster’s interface and command controls are shown in the screenshot section.
+An HTTP response from the local service confirms that a request was handled by the service.
 
-The separate CEPA Setup window configures viewing preferences; it does not configure the Broadlink IP address or IR codes.
+It does not independently prove that the television physically received or executed the infrared command.
+
+Likewise, successful transmission does not establish that the resulting volume change was acoustically correct.
+
+The VolMaster interface and command controls are shown in the screenshot section.
+
+The separate CEPA Setup window concerns viewing preferences and should not be confused with Broadlink network or infrared configuration.
 
 # Privacy and Local Operation
 
-According to the current project description, the application does not save raw microphone recordings as WAV files and does not upload data to the cloud.
+According to the project documentation, ordinary application operation does not require an external cloud service.
 
-Derived audio measurements may be collected locally for model development.
+The application uses a local network connection to communicate with Broadlink.
 
-The most precise description therefore distinguishes audio recordings from locally stored numerical measurements instead of claiming that no data of any kind is collected.
+This is different from claiming that the system uses no network communication.
 
-Local operation does not mean that the system uses no network at all: the PC needs to communicate with Broadlink over the LAN to send an IR command.
+The project description distinguishes between:
 
-It means that, according to the documentation, the application does not need an external cloud service for that communication.
+- Raw microphone recordings.
+- Numerical audio measurements.
+- Local application configuration.
+- Local communication with the IR transmitter.
 
-Initial Broadlink provisioning may use the official mobile app.
+The running application is documented as not saving raw microphone recordings as WAV files or uploading audio to a cloud service.
+
+Derived numerical measurements may be collected locally for research and model development.
+
+Initial Broadlink provisioning may require the manufacturer's mobile application.
+
+The privacy description should therefore be understood in the context of the documented architecture and the specific build.
 
 # Testing, Results and Evidence Limits
 
-The project materials include laboratory screenshots, behaviour reports and example logs.
+The project materials contain laboratory screenshots, behaviour reports, example logs and experimental detector results.
 
-One experimental detector graphic reports accuracy and F1 around 0.80.
+One experimental detector graphic reports accuracy and F1 values around 0.80.
 
-Its accompanying description identifies the model as an early experiment trained on a small sample.
+Its accompanying description identifies the model as an early experiment based on a limited sample.
 
-These figures should not be treated as guaranteed performance for the public build in every home or with every advertisement.
+These figures should not be interpreted as guaranteed performance for AdBuster 2.0 or as evidence of general effectiveness across different televisions, microphones and room conditions.
 
-The Hybrid v13 report dated 13 September 2026 shows a series of local /status responses and /send requests returning HTTP 200.
+The Hybrid Engine v13 report dated 13 September 2026 shows local /status responses and /send requests returning HTTP 200.
 
-This is evidence that the local service responded to requests in the documented excerpt.
+This provides evidence that the documented local service responded to requests.
 
-The log alone does not measure advertisement-detection accuracy or acoustically confirm that every command changed the TV volume.
+It does not measure advertisement-detection accuracy, CEPA decision quality or the acoustic result of every television volume command.
 
-A reliable model evaluation would require a larger and documented test set, sample counts for each class, per-class results, recording conditions, repeatability and observations on different hardware setups.
+Reliable model evaluation would require:
 
-This publication does not invent missing results.
+- A larger and documented dataset.
+- Sample counts for each class.
+- Per-class performance measurements.
+- Clearly defined recording conditions.
+- Repeatable testing.
+- Evaluation on different hardware configurations.
+
+This publication does not invent missing experimental results.
 
 ## 10.1 Evidence basis
 
-This monograph distinguishes four evidence types.
+This monograph distinguishes four evidence categories.
 
-A package inventory confirms which files are listed for distribution.
+**Package inventory**
 
-The README and documentation describe intended architecture and purpose.
+Confirms which files are listed for distribution.
 
-A log or interface screenshot confirms a visible service or application state at a particular time.
+**Project documentation**
 
-A concept diagram explains an intended flow but does not establish implementation.
+Describes intended architecture, functionality and development objectives.
 
-None of these alone substitutes for a controlled effectiveness test.
+**Logs and screenshots**
 
-An HTTP 200 response is a service-communication result, not a test of CEPA decision quality or a measurement of the TV’s response.
+Show particular application states, interface elements or service responses at the time of capture.
 
-A plotted screenshot shows a sample of behaviour, but without raw data, labels, protocol and sample counts it cannot support reliable sensitivity or precision estimates.
+**Conceptual diagrams**
 
-This evidence hierarchy reduces the risk of attributing unmeasured results to the prototype.
+Explain intended architecture and decision processes but do not independently establish implementation.
+
+None of these categories alone substitutes for a controlled effectiveness test.
+
+An HTTP 200 response is a communication result, not proof of correct CEPA decisions or successful television volume adjustment.
+
+A plotted screenshot illustrates selected observations but cannot establish reliable sensitivity, precision or recall without underlying data, labels and a documented evaluation protocol.
 
 ## 10.2 Proposed validation protocol
 
-The following plan is a research recommendation, not a report of completed tests:
+The following is a proposed research plan, not a report of completed testing.
 
-1. Define event labels, the unit of evaluation and criteria for advertisement start and end; document recording conditions and equipment.
-2. Split data by complete sessions or recording sources into training, validation and test sets, preventing adjacent fragments of the same audio from leaking across sets.
-3. Compare at least three variants: a simple threshold with smoothing, the standalone ML classifier, and ML combined with CEPA and safety controls.
-4. Report precision, recall and F1 for each class, balanced accuracy, false suppressions per hour, missed events, reaction latency and IR command count.
-5. Measure system outcomes separately: whether a command reached Broadlink, changed the TV level and restored a comfortable level. Acoustic outcome requires an independent sound measurement.
-6. Run ablations by disabling context, hysteresis, dead zone, cooldown and ML in turn. This estimates each component’s contribution instead of assigning the result to the whole system at once.
+1. Define event labels, evaluation units and criteria for advertisement start and end. Document recording conditions and equipment.
 
-The protocol should cover different TVs, microphones, distances and room conditions, with repeated trials and uncertainty intervals.
+2. Separate complete recording sessions or sources into training, validation and test datasets. Avoid placing adjacent fragments of the same recording in different datasets.
 
-Such results would allow comparison between CEPA and a classifier without contextual logic and support a quantitative conclusion about CEPA’s contribution.
+3. Compare at least three approaches:
+   - A simple threshold with smoothing.
+   - A standalone ML classifier.
+   - ML combined with CEPA and safety constraints.
+
+4. Report precision, recall and F1 for each class, balanced accuracy, false suppressions per hour, missed events, reaction latency and IR command frequency.
+
+5. Evaluate the physical control process separately:
+   - Whether the request reached Broadlink.
+   - Whether the IR transmission was successful.
+   - Whether the television volume changed.
+   - Whether the resulting acoustic level moved towards the intended range.
+
+6. Conduct ablation experiments by disabling individual components such as context, hysteresis, dead zone, cooldown and ML.
+
+The protocol should cover different televisions, microphones, distances and room conditions.
+
+Repeated trials and uncertainty intervals would help establish how consistently the system behaves.
+
+Such research would provide a stronger basis for determining the contribution of CEPA compared with classification alone.
 
 # Prototype Limitations
 
-- The microphone may capture room sounds as well as TV audio.
-- The system evaluates measurements and acoustic patterns; it does not understand programme semantics.
-- Loud music, sound effects or dialogue may resemble an unusual audio pattern.
-- Actual behaviour depends on the microphone, settings, room acoustics, TV, IR codes and Broadlink device.
-- IR commands require correct setup, LAN connectivity and a clear signal path to the device.
-- The documentation describes a prototype and experiments, not independent certification or guaranteed production operation.
-- Tests on one device or in one session do not establish compatibility with every TV or robustness across all content.
+The current project concept and documentation identify several limitations:
 
-AdBuster operates as a volume-control system, not as a digital compressor connected to the audio path.
+- The microphone may capture room sounds as well as television audio.
+- The system evaluates acoustic measurements rather than understanding programme semantics.
+- Loud music, sound effects and dialogue may resemble unusual audio patterns.
+- Behaviour depends on microphone characteristics, settings, room acoustics, television configuration and Broadlink compatibility.
+- Infrared control requires correct setup, LAN connectivity and a suitable signal path.
+- Testing in one environment does not establish universal compatibility.
+- Experimental results do not constitute independent certification.
+- The documented architecture does not guarantee production-level reliability.
 
-It changes volume through external IR commands rather than processing and modifying the TV’s output audio signal.
+AdBuster is a volume-control system, not a digital audio compressor connected directly to the television's audio path.
+
+It changes the television's volume through external infrared commands rather than modifying the television's output audio signal.
 
 # Startup and Requirements
 
-The public build is described as a portable Windows package: download the ZIP, extract it and run Start.bat.
+The public AdBuster 2.0 prototype is documented as a Windows application package.
 
-Automatic control requires a compatible Broadlink IR transmitter; audio monitoring requires a microphone.
+The user documentation describes extracting the distributed package and launching it through the supplied startup procedure.
 
-The computer and IR device must be on the same local network.
+Audio monitoring requires a suitable microphone.
 
-The user documentation describes initial Broadlink Wi-Fi setup, checking the device address and IR codes, and placing the transmitter within range of the controlled device.
+Automatic infrared control requires a compatible Broadlink transmitter.
 
-Exact compatibility depends on the model and configuration.
+The computer and IR device must be connected to the same local network.
 
-Keep the packaged files together because Start.bat launches cooperating components.
+Initial device configuration includes checking the Broadlink address, configuring infrared codes and positioning the transmitter within range of the television.
+
+Exact compatibility depends on the device model and configuration.
+
+Packaged components should remain together where the startup procedure depends on multiple cooperating files.
+
+This section concerns the public prototype and should not be interpreted as a complete installation guide for the separate private PRO environment.
 
 # Development Status
 
-The public 2.0 package is documented as containing compiled components, two model files, configuration and supporting resources.
+AdBuster is an ongoing research and experimental development project.
 
-Source code is not included.
+The public AdBuster 2.0 prototype demonstrates a limited implementation of the underlying audio-monitoring and external volume-control concept.
 
-The laboratory track documents an experimental advertisement detector, a dataset-building pipeline, CEPA logic variants and Hybrid Engine v13.
+The separate AdBuster PRO environment supports more extensive laboratory development and research.
 
-These materials describe development directions and should not automatically be treated as features shipped in the test build.
+Related research materials include:
 
-The roadmap lists further work on stability, collection and evaluation of behavioural data, CEPA development and device integration.
+- CEPA Logic development.
+- Hybrid Engine v13.
+- Experimental AD Detector.
+- Audio feature analysis.
+- Dataset preparation and model training.
+- Behavioural observation.
+- IR integration and control experiments.
 
-Planned features are not presented here as already delivered.
+These materials document development activities and research directions.
+
+They should not automatically be treated as functionality included in the public 2.0 prototype.
+
+The project roadmap identifies further work in stability, behavioural data collection, evaluation, CEPA development and device integration.
+
+Planned improvements are not presented as completed features.
 
 # Licensing, Feedback and Documentation
 
-AdBuster PRO is a proprietary project distributed under a PRO license.
+AdBuster and CEPA Logic have separate licensing arrangements.
 
-The public package contains compiled files rather than source code.
+AdBuster PRO is a proprietary private research and development project.
 
-CEPA Logic has a separate license.
+The public AdBuster 2.0 experimental prototype is distributed under its applicable project license.
 
-Check the current repository license files for applicable terms; this monograph does not replace them.
+CEPA Logic is an independently documented project concept with its own licensing conditions.
 
-The test build is intended for personal evaluation and feedback under the applicable license.
+The applicable repository license files take precedence over summaries in this monograph.
 
-Useful feedback can include the microphone, TV and Broadlink models, network arrangement, selected mode and observed behaviour.
+This publication does not replace the licenses or grant additional rights.
 
-Avoid sharing private configuration values or activation keys.
+Feedback from experimental evaluation may include:
+
+- Microphone model.
+- Television model.
+- Broadlink model.
+- Network configuration.
+- Selected operating mode.
+- Observed behaviour.
+- Relevant application logs.
+
+Private configuration values and activation keys should not be included in public feedback.
 
 # Project Graphics and Screenshots
 
-The following screenshots show the interfaces supplied with the project materials: the AdBuster PRO monitor, its audio-level graph and mode states, the VolMaster server and a combined view of the running applications.
+The following screenshots and diagrams illustrate the interfaces, architecture and research concepts documented in the project materials.
 
-The diagrams and infographic illustrate concepts described in the documentation.
+They are presented as visual evidence of particular development states, not as independent proof of effectiveness or complete implementation.
 
-## AdBuster PRO — monitor and audio graph
+## AdBuster — Monitor and Audio Graph
 
-### 1. AdBuster PRO – Main Interface (A)
-![AdBuster PRO – Main UI A](https://github.com/user-attachments/assets/ed7a78b9-ce35-45b2-8649-b8c81b22ce54)
+### 1. Main Interface (A)
 
-### 2. AdBuster PRO – Main Interface (B)
-![AdBuster PRO – Main UI B](https://github.com/user-attachments/assets/7759397f-512e-4bb3-aa04-ad17a88b15ca)
+![AdBuster Main UI A](https://github.com/user-attachments/assets/ed7a78b9-ce35-45b2-8649-b8c81b22ce54)
 
-Two AdBuster PRO screenshots showing settings and audio monitoring.
+### 2. Main Interface (B)
 
-The first view shows the main screen with current and raw audio levels, time-of-day threshold profiles and AUTO, ML, MUSIC and CEPA switches.
+![AdBuster Main UI B](https://github.com/user-attachments/assets/7759397f-512e-4bb3-aa04-ad17a88b15ca)
 
-The second shows a monitoring panel with an approximately ten-second plot, series legend and a message that the VOL_UP limit was reached.
+These screenshots show application views containing audio monitoring, configuration and operating modes.
 
-The displayed values and statuses are the state at capture time; they are not a comparative test of detection sensitivity or effectiveness.
+The first view displays current and raw audio levels, time-of-day threshold profiles and AUTO, ML, MUSIC and CEPA switches.
 
-The panel distinguishes the user-facing level from the raw measurement and shows an average and a reference threshold.
+The second shows a monitoring panel with an approximately ten-second graph, series legend and a message indicating that the VOL_UP limit has been reached.
 
-This matters because a decision based on a smoothed value may be less sensitive to a single impulse than a decision based on an instantaneous maximum.
+The displayed values represent the application state at the time of capture.
 
-The plot labels THR, DAY THR, AVG, AUDIO and RAW identify different series for thresholds and observed levels; their exact calculation requires documentation for the specific build.
+They do not constitute a comparative detection test.
 
-The screenshots also show different switch configurations: ML is active in one, while AUTO and MUSIC are active in the other.
+The panel distinguishes user-facing measurements from raw observations and shows average and reference threshold values.
 
-They should not be read as one simultaneous application state.
+The graph labels THR, DAY THR, AVG, AUDIO and RAW identify different measurement and threshold series.
 
-The VOL_UP limit message illustrates a safety constraint; it does not prove that an advertisement was detected or that the volume correction was acoustically correct.
+Their precise calculations depend on the implementation.
+
+The screenshots show different switch configurations and should not be interpreted as one simultaneous application state.
+
+The VOL_UP limit message illustrates an operational constraint. It does not prove that an advertisement was correctly detected or that a volume adjustment was acoustically appropriate.
 
 ## VolMaster
 
-### 3. VolMaster – Broadlink Server
+### 3. Broadlink Server
+
 ![VolMaster Server](https://github.com/user-attachments/assets/91e95bbd-05d1-4c6a-84a6-dcb276ccf96e)
 
-VolMaster server and IR control window.
+The screenshot shows the VolMaster server and infrared control interface.
 
-The panel separates Broadlink configuration, server control, connection status, IR-code learning, manual buttons and command logs.
+The panel separates Broadlink configuration, server control, connection status, IR-code learning, manual controls and command logs.
 
-The screenshot shows an example “connected” status and command counters, but the interface alone does not confirm that the TV received every transmission.
+The visible connected status and command counters illustrate the state reported by the interface at capture time.
 
-Network identifiers are obscured in the image.
+They do not independently confirm that the television received every transmission.
 
-The visible log shows the server loading configuration, finding a device and recording VOL_UP and VOL_DOWN commands with timestamps.
+The log shows the service loading configuration, identifying a device and recording VOL_UP and VOL_DOWN commands.
 
-It illustrates the transport layer: the application makes a decision, the local service accepts a request and a device code is sent over IR.
+This illustrates the intended transport layer between application decisions and infrared transmission.
 
-The screenshot contains no measurement of the TV’s resulting loudness or confirmation that its IR receiver accepted each pulse; those require separate observation.
+The screenshot does not provide an independent measurement of the television's resulting volume.
 
-## Applications running together
+## Applications Running Together
 
-### 4. Full Application View – All Modules Working Together
+### 4. Full Application View
+
 ![Full App View](https://github.com/user-attachments/assets/5de05bd7-acf5-4345-872b-0c55b403f451)
 
-AdBuster PRO, ML controller, CEPA Setup and VolMaster.
+The composition shows several separate application windows:
 
-The composition brings together several separate windows: the AdBuster monitor, ML panel, CEPA Setup preference wizard and VolMaster server.
+- AdBuster monitoring interface.
+- ML controller.
+- CEPA Setup.
+- VolMaster server.
 
-It illustrates the division of the interface across processes and tools; it is not one unified screen or proof that all displayed switches were active in the same run.
+It illustrates the separation of responsibilities across different tools.
 
-Architecturally, the ML panel presents training functions and model state, VolMaster focuses on the IR device, and the main window focuses on audio and operating modes.
+It is not one unified application screen or proof that every displayed function was active in the same execution.
 
-This supports a separation between classification, decision and execution.
+The ML panel presents training-related functions and model state, VolMaster focuses on infrared control, and the main application focuses on audio monitoring and operating modes.
 
-The window layout alone does not establish process isolation, API boundaries or independent failure modes; those require inspection of the package and inter-process logs.
+This supports the architectural distinction between classification, decision-making and execution.
 
-## CEPA behaviour zones
+The window arrangement alone does not establish process isolation or the exact API boundaries between components.
+
+## CEPA Behaviour Zones
 
 ![Behaviour Zones](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/Behaviour%20Zones.png)
 
-Infographic of stable, transition, unstable and high-risk zones.
+The infographic illustrates four qualitative operating regions:
 
-The board shows four qualitative states—stable, transition, unstable and high risk—plus a separate example of loud advertisements and short bursts.
+- Stable.
+- Transition.
+- Unstable.
+- High risk.
 
-Its purpose is to explain the behaviour vocabulary.
+It also includes examples involving loud advertisements and short bursts.
 
-It contains no calibration, numerical boundaries or results that would validate the zones as a risk scale.
+Its purpose is to explain the behaviour vocabulary used in the wider CEPA concept.
 
-Operationally, the zones suggest graduated reactions: in a stable region the system should leave normal dynamics alone; during transition it should gather more context; under instability it should check whether a pattern persists; and in a high-risk state it may constrain further level increases.
+It contains no calibration data, numerical boundaries or experimental results validating the zones as a quantitative risk scale.
 
-This interprets the diagram’s intent rather than asserting confirmed runtime rules.
+The intended interpretation is that stable conditions favour normal observation, transitions require additional context, unstable conditions may require confirmation, and high-risk situations call for cautious control.
 
-An implementation should publish boundaries, state-duration requirements and behaviour at zone transitions.
+These descriptions represent the conceptual design rather than verified runtime rules.
 
-## CEPA behaviour flow
+## CEPA Behaviour Flow
 
 ![AdBuster CEPA Behaviour Flow](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/docs/AdBuster_CEPA_Behaviour_Flow.png)
 
-AdBuster PRO behaviour flow diagram.
+The diagram summarises an intended process involving audio input, AD/MUSIC/TALK/NORMAL context detection, CEPA priority, anti-drift, threshold correction and fallback behaviour.
 
-The diagram summarises the sequence: audio input, AD/MUSIC/TALK/NORMAL context detection, CEPA priority, anti-drift, threshold correction and fallback.
+It illustrates the principle that a response should consider context and constraints rather than relying exclusively on a model classification.
 
-It highlights that a response is intended to consider state and limits, not only a model label.
+This is a conceptual diagram, not a complete algorithm specification or execution trace.
 
-This is a conceptual diagram, not an execution trace or complete algorithm specification.
+The graphic does not define exact transition conditions or numerical parameters.
 
-Anti-drift and threshold correction appear before fallback, which can be read as an attempt to stabilise the observation before applying a substitute behaviour.
-
-The graphic does not define exact transition conditions.
-
-The distinction between diagram and algorithm matters: reproducing a decision would require parameters, input state, measurement history and unambiguous rules.
-
-## Real-time decision process
+## Real-Time Decision Process
 
 ![CEPA Real-Time Decision](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/docs/CEPA_real_time_decision.jpg)
 
-CEPA real-time decision layers diagram.
+This diagram expands the decision process through input features, AD/NORMAL classification, reaction history and trigger/hold/ignore choices, followed by infrared control and further observation.
 
-This board expands the decision layer: input features, AD/NORMAL classification, reaction history and a trigger/hold/ignore choice, followed by IR control and stabilisation.
+It presents machine learning as one source of information and control as a separate responsibility.
 
-Together with the layer description in Chapter 6, it shows ML as a source of context and control as a separate responsibility.
+The continuous adaptation concept illustrates an observation loop in which the system continues monitoring acoustic behaviour after a command.
 
-Names and completeness vary by version; the graphic does not prove that the entire illustrated path is in the public build.
+In the documented arrangement, feedback comes from the microphone rather than direct digital readback of the television's volume setting.
 
-The “Continuous adaptation” arrow suggests a loop in which the system keeps observing the acoustic result after a command and may adjust later decisions.
+If the television does not execute a command, or changes the volume differently than expected, the application can only observe the resulting acoustic environment, subject to delay and room effects.
 
-In the documented arrangement, feedback comes from the microphone rather than a digital readback of the TV’s current volume.
-
-If the TV does not execute a command, or changes the level differently, the audio layer can observe only the acoustic consequence, with delay and room effects.
+The diagram represents the research architecture and should not be interpreted as proof that the entire illustrated process is present in the public prototype.
 
 # Glossary
 
-- **RMS** — a numerical measure of signal energy/level over a defined window.
-- **STD** — a measure of the spread of observed values.
+- **RMS** — numerical measure of signal energy or level over a defined window.
+- **STD** — measure of the spread of observed values.
 - **DELTA** — change relative to an earlier observation.
-- **RANGE** — the span of values within an analysis window.
-- **CEPA** — Contextual Event Pattern Analysis; the context and decision layer.
-- **IR** — infrared, used here for remote-control-like commands.
-- **VolMaster** — the local server that forwards commands to Broadlink.
-- **AD Detector** — an experimental model documented outside the public 2.0 ZIP.
+- **RANGE** — span of values within an analysis window.
+- **CEPA** — Contextual Event Pattern Analysis; the project's contextual event and decision concept.
+- **IR** — infrared, used for remote-control-like commands.
+- **VolMaster** — local service documented as forwarding commands to Broadlink.
+- **AD Detector** — experimental advertisement-detection model documented in the research materials.
+- **Broadlink** — external infrared-control hardware used to transmit commands to compatible devices.
+- **Hybrid Engine v13** — separate experimental development track.
 
 # Project Source Materials
 
-The complete collection of AdBuster project documentation, technical reports, research materials, architecture descriptions, development notes, and licensing information is available in the main project repository.
+The complete collection of AdBuster project documentation, technical reports, research materials, architecture descriptions, development notes and licensing information is available in the main project repository.
 
 **Main Project Documentation:**
 
 [AdBuster — Project README](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/README.md)
 
-The README provides access to the project's documentation and supporting materials, including:
+The repository provides access to:
 
-- Project documentation and architecture
-- AdBuster prototype and development information
-- CEPA Logic technical documentation
-- Machine Learning and training materials
-- Audio analysis and signal processing reports
-- Hybrid Engine v13 documentation
-- Research materials, roadmaps and experimental development
-- AdBuster PRO and CEPA Logic licensing information
+- Project documentation and architecture.
+- Public AdBuster 2.0 prototype information.
+- AdBuster PRO research and development materials.
+- CEPA Logic technical documentation.
+- Machine-learning and training materials.
+- Audio analysis and signal-processing reports.
+- Hybrid Engine v13 documentation.
+- Experimental research and development.
+- Roadmaps and technical notes.
+- AdBuster and CEPA Logic licensing information.
 
 ---
 
-**End of monograph**
+**End of Monograph**
 
 © 2026 — D.P-G & AdBuster Development Team. All rights reserved.
