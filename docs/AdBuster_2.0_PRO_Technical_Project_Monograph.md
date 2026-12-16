@@ -573,6 +573,8 @@ An implementation should publish boundaries, state-duration requirements and beh
 
 ## CEPA behaviour flow
 
+![AdBuster CEPA Behaviour Flow](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/docs/AdBuster_CEPA_Behaviour_Flow.png)
+
 AdBuster PRO behaviour flow diagram.
 
 The diagram summarises the sequence: audio input, AD/MUSIC/TALK/NORMAL context detection, CEPA priority, anti-drift, threshold correction and fallback.
