@@ -577,33 +577,36 @@ function fixOldContentsLinks() {
 
 function buildNavigation() {
 
-    const navigation =
-        document.getElementById("navigation");
+    const navigation = document.getElementById("navigation");
 
     navigation.innerHTML = "";
 
     const headings = document.querySelectorAll(
-        "#document h2"
+        "#document h1, #document h2"
     );
 
-    headings.forEach((heading, index) => {
+    headings.forEach(heading => {
+
+        const id = heading.id;
+
+        // Pomijamy tytuł dokumentu i spis treści
+        if (
+            id === "adbuster-2-0-pro" ||
+            id === "contents"
+        ) {
+            return;
+        }
 
         const link = document.createElement("a");
 
-        link.href = "#" + heading.id;
-
-        link.textContent =
-            heading.textContent.trim();
+        link.href = "#" + id;
+        link.textContent = heading.textContent.trim();
 
         link.addEventListener("click", function(e) {
 
             e.preventDefault();
 
-            history.pushState(
-                null,
-                "",
-                "#" + heading.id
-            );
+            history.pushState(null, "", "#" + id);
 
             heading.scrollIntoView({
                 behavior: "smooth",
