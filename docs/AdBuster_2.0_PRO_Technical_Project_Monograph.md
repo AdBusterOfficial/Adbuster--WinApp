@@ -517,9 +517,7 @@ They should not be read as one simultaneous application state.
 
 The VOL_UP limit message illustrates a safety constraint; it does not prove that an advertisement was detected or that the volume correction was acoustically correct.
 
-## VolMaster — Broadlink server
-
-## 5. VolMaster – Broadlink Server
+## 3. VolMaster – Broadlink Server
 ![VolMaster Server](https://github.com/user-attachments/assets/91e95bbd-05d1-4c6a-84a6-dcb276ccf96e)
 
 VolMaster server and IR control window.
