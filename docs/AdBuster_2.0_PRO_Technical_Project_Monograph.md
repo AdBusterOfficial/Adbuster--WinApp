@@ -543,6 +543,8 @@ The window layout alone does not establish process isolation, API boundaries or 
 
 ## CEPA behaviour zones
 
+![Behaviour Zones](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/Behaviour%20Zones.png)
+
 Infographic of stable, transition, unstable and high-risk zones.
 
 The board shows four qualitative states—stable, transition, unstable and high risk—plus a separate example of loud advertisements and short bursts.
