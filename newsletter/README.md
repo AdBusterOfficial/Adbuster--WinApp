@@ -50,7 +50,7 @@ Prefer listening to reading? Listen to AdBuster Research Notes on Spotify.
 
 Research notes, technical analyses and preliminary articles currently under development. These materials are unpublished and may evolve as research progresses.
 
-[Open Working Drafts →](https://adbusterofficial.github.io/Adbuster--WinApp/newsletter/working-drafts/)
+[Open Working Drafts →](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter/working-drafts)
 
 ---
 
