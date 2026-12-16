@@ -110,6 +110,11 @@ Repository: <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/m
   </a>
 </p>
 
+📚 **Explore the PDF Documentation Libraries**
+
+- [AdBuster PRO — Official PDF Documentation](https://adbusterofficial.github.io/Adbuster--WinApp/docs/pdf/)
+- [AdBuster Research — PDF Library](https://adbusterofficial.github.io/Adbuster--WinApp/labs/pdf/)
+
 ---
 
 ## ✨ Overview
