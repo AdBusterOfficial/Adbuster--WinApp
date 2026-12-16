@@ -176,6 +176,8 @@ It does not mean the algorithm is conscious, understands advertisements or repro
 
 ## CEPA decision flow
 
+![CEPA Diagram](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/docs/CEPA_diagram.png)
+
 The diagram separates a “No Event” branch, which ends in PASS, from an event treated as meaningful, which proceeds to ML confirmation and a further decision.
 
 IR action and stabilisation follow.
