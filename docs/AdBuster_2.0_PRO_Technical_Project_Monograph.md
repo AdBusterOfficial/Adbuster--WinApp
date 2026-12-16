@@ -705,7 +705,7 @@ The window arrangement alone does not establish process isolation or the exact A
 
 ## CEPA Behaviour Zones
 
-<img src="LINK_DO_OBRAZU" alt="Behaviour Zones" width="75%">
+<img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/Behaviour%20Zones.png" alt="Behaviour Zones" width="650">
 
 The infographic illustrates four qualitative operating regions:
 
