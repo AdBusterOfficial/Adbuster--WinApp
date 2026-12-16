@@ -491,10 +491,10 @@ The diagrams and infographic illustrate concepts described in the documentation.
 
 ## AdBuster PRO — monitor and audio graph
 
-## 1. AdBuster PRO – Main Interface (A)
+### 1. AdBuster PRO – Main Interface (A)
 ![AdBuster PRO – Main UI A](https://github.com/user-attachments/assets/ed7a78b9-ce35-45b2-8649-b8c81b22ce54)
 
-## 2. AdBuster PRO – Main Interface (B)
+### 2. AdBuster PRO – Main Interface (B)
 ![AdBuster PRO – Main UI B](https://github.com/user-attachments/assets/7759397f-512e-4bb3-aa04-ad17a88b15ca)
 
 Two AdBuster PRO screenshots showing settings and audio monitoring.
@@ -517,7 +517,9 @@ They should not be read as one simultaneous application state.
 
 The VOL_UP limit message illustrates a safety constraint; it does not prove that an advertisement was detected or that the volume correction was acoustically correct.
 
-## 3. VolMaster – Broadlink Server
+## VolMaster
+
+### 3. VolMaster – Broadlink Server
 ![VolMaster Server](https://github.com/user-attachments/assets/91e95bbd-05d1-4c6a-84a6-dcb276ccf96e)
 
 VolMaster server and IR control window.
