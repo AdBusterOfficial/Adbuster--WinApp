@@ -589,6 +589,8 @@ The distinction between diagram and algorithm matters: reproducing a decision wo
 
 ## Real-time decision process
 
+![CEPA Real-Time Decision](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/docs/CEPA_real_time_decision.jpg)
+
 CEPA real-time decision layers diagram.
 
 This board expands the decision layer: input features, AD/NORMAL classification, reaction history and a trigger/hold/ignore choice, followed by IR control and stabilisation.
