@@ -52,9 +52,17 @@ Materials in [`posts/`](https://github.com/AdBusterOfficial/Adbuster--WinApp/tre
 
 Posts and articles may describe different development stages, including concepts, experiments and implemented features. A publication should not automatically be interpreted as confirmation that a described feature is available in a public release.
 
----
+<br>
 
 [← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
+
+[← Go to Newsletter](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter)
+
+[← Go to CEPA Logic Wiki](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki)
+
+[← Go to AdBuster PRO Repository](https://github.com/AdBusterOfficial/Adbuster--WinApp)
+
+---
 
 © 2026 D.P-G. | AdBuster Research Labs, Dublin
 
