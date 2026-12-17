@@ -99,12 +99,6 @@ Repository: <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/m
 </p>
 
 <p align="center">
-  <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/docs/pdf/AdBuster_booklet.pdf">
-    📘 Read the AdBuster Project Booklet (PDF)
-  </a>
-</p>
-
-<p align="center">
   <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/docs/pdf/AdBuster_Project_Monograph_Full.pdf">
     📗 Read the AdBuster Technical Monograph (PDF)
   </a>
