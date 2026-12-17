@@ -98,12 +98,6 @@ Repository: <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/m
   </a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/docs/AdBuster_2.0_PRO_Technical_Project_Monograph.md">
-    📘 <strong>AdBuster 2.0 PRO — Technical Project Monograph</strong>
-  </a>
-</p>
-
 <div align="center">
 
 <h3>📚 Explore the PDF Documentation Libraries</h3>
