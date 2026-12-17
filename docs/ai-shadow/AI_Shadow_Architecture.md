@@ -40,6 +40,8 @@ These questions define the initial research direction rather than confirmed tech
 
 ## 3. Conceptual Position Within AdBuster 3.0 NEXT
 
+![AI Shadow 2](https://github.com/AdBusterOfficial/Adbuster--WinApp/raw/refs/heads/main/docs/ai-shadow/AI_shadow_2.png)
+
 AI Shadow is being investigated as part of the broader AdBuster 3.0 NEXT research environment.
 
 Its potential role must be examined in relation to existing and developing elements of the project.
