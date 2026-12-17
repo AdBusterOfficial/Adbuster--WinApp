@@ -286,9 +286,7 @@ AI Shadow is not a production-ready system.
 
 <nav class="navigation">
     <p><a href="https://adbusterofficial.github.io/Adbuster--WinApp/">← Go to Website</a></p>
-    <p><a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/docs/ai-shadow">← AI Shadow Documentation</a></p>
     <p><a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki">← Go to CEPA Logic Wiki</a></p>
-    <p><a href="https://github.com/AdBusterOfficial/Adbuster--WinApp">← Go to AdBuster Repository</a></p>
 </nav>
 
 <footer class="footer">
@@ -298,17 +296,38 @@ AI Shadow is not a production-ready system.
 </main>
 
 <script>
-async function openArticle(event, file) {
-    event.preventDefault();
+const mainPage = document.getElementById("mainPage");
+const articleView = document.getElementById("articleView");
+const articleContent = document.getElementById("articleContent");
 
-    const mainPage = document.getElementById("mainPage");
-    const articleView = document.getElementById("articleView");
-    const articleContent = document.getElementById("articleContent");
+const allowedArticles = [
+    "./AI_Shadow_Architecture.md",
+    "./AI_Shadow_Extended_Research_Directions.md"
+];
 
-    articleContent.innerHTML = "<p>Loading article...</p>";
+function getArticleFromHash() {
+    const hash = window.location.hash;
+
+    if (!hash || hash === "#") {
+        return null;
+    }
+
+    try {
+        const file = decodeURIComponent(hash.substring(1));
+        return allowedArticles.includes(file) ? file : null;
+    } catch (error) {
+        return null;
+    }
+}
+
+async function loadArticle(file) {
+    if (!allowedArticles.includes(file)) {
+        return;
+    }
 
     mainPage.style.display = "none";
     articleView.style.display = "block";
+    articleContent.innerHTML = "<p>Loading article...</p>";
 
     window.scrollTo(0, 0);
 
@@ -321,58 +340,33 @@ async function openArticle(event, file) {
 
         const markdown = await response.text();
 
+        if (typeof marked === "undefined") {
+            throw new Error("Markdown renderer could not be loaded.");
+        }
+
+        if (getArticleFromHash() !== file) {
+            return;
+        }
+
         articleContent.innerHTML = marked.parse(markdown);
 
         const heading = articleContent.querySelector("h1");
+
         document.title = heading
             ? heading.textContent
             : "AI Shadow — Research";
 
-        history.pushState({ article: file }, "", "#" + encodeURIComponent(file));
-
         window.scrollTo(0, 0);
 
     } catch (error) {
-        articleContent.innerHTML =
-            '<div class="error">' +
-            '<h2>Unable to load article</h2>' +
-            '<p>The Markdown document could not be loaded.</p>' +
-            '<p>' + error.message + '</p>' +
-            '</div>';
-    }
-}
-
-function showMainPage() {
-    document.getElementById("mainPage").style.display = "block";
-    document.getElementById("articleView").style.display = "none";
-
-    document.getElementById("articleContent").innerHTML = "";
-
-    document.title = "AI Shadow — Research Overview";
-
-    history.pushState({}, "", window.location.pathname);
-
-    window.scrollTo(0, 0);
-}
-
-window.addEventListener("popstate", function(event) {
-    if (event.state && event.state.article) {
-        const file = event.state.article;
-        const link = document.querySelector(
-            'a[href="' + file + '"]'
-        );
-
-        if (link) {
-            openArticle(
-                { preventDefault: function() {} },
-                file
-            );
+        if (getArticleFromHash() !== file) {
+            return;
         }
-    } else {
-        showMainPage();
-    }
-});
-</script>
 
-</body>
-</html>
+        articleContent.innerHTML = "";
+
+        const errorBox = document.createElement("div");
+        errorBox.className = "error";
+
+        const heading = document.createElement("h2");
+        heading.textContent = "Unable to load article
