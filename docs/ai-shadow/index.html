@@ -111,6 +111,7 @@ li {
 
 #articleContent {
     margin-top: 24px;
+    overflow-wrap: break-word;
 }
 
 #articleContent h1 {
@@ -125,6 +126,16 @@ li {
 
 #articleContent h3 {
     margin-top: 24px;
+}
+
+#articleContent img {
+    display: block;
+    max-width: 75%;
+    max-height: 480px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 24px auto;
 }
 
 #articleContent pre {
@@ -175,6 +186,11 @@ li {
 
     h1 {
         font-size: 1.7em;
+    }
+
+    #articleContent img {
+        max-width: 100%;
+        max-height: 360px;
     }
 }
 </style>
@@ -307,11 +323,14 @@ async function openArticle(event, file) {
 
         articleContent.innerHTML = marked.parse(markdown);
 
-        document.title = "AI Shadow — " +
-            articleContent.querySelector("h1")?.textContent ||
-            "AI Shadow";
+        const heading = articleContent.querySelector("h1");
+        document.title = heading
+            ? heading.textContent
+            : "AI Shadow — Research";
 
-        window.location.hash = encodeURIComponent(file);
+        history.pushState({ article: file }, "", "#" + encodeURIComponent(file));
+
+        window.scrollTo(0, 0);
 
     } catch (error) {
         articleContent.innerHTML =
@@ -330,10 +349,29 @@ function showMainPage() {
     document.getElementById("articleContent").innerHTML = "";
 
     document.title = "AI Shadow — Research Overview";
-    history.replaceState(null, "", window.location.pathname);
+
+    history.pushState({}, "", window.location.pathname);
 
     window.scrollTo(0, 0);
 }
+
+window.addEventListener("popstate", function(event) {
+    if (event.state && event.state.article) {
+        const file = event.state.article;
+        const link = document.querySelector(
+            'a[href="' + file + '"]'
+        );
+
+        if (link) {
+            openArticle(
+                { preventDefault: function() {} },
+                file
+            );
+        }
+    } else {
+        showMainPage();
+    }
+});
 </script>
 
 </body>
