@@ -382,21 +382,15 @@ Progress should depend on evidence rather than assumptions or predetermined comp
 
 ## 12. Conclusion
 
-The available AdBuster research materials provide a starting point for examining AI Shadow within the wider AI Behavior Lab environment.
+The research materials provide the conceptual background for AI Shadow, while the reviewed AdBuster NEXT source code confirms that an initial experimental implementation already exists.
 
-They demonstrate the existence of technical documentation, experimental work, research notes and investigations into system behaviour and decision-related processes.
+This implementation includes historical telemetry processing, behaviour-policy training, prediction, comparison with existing program decisions and local user-feedback storage.
 
-However, the current source collection does not yet establish a complete technical description of AI Shadow or verify all of its potential capabilities.
+These capabilities provide a practical starting point for further investigation of system behaviour. However, the existence of these components does not establish that the model is independently reliable, that user feedback currently improves its predictions, or that all proposed research directions have been implemented.
 
-The next research priority should therefore be to identify the precise role of AI Shadow, examine the available technical evidence and determine which additional experiments are necessary.
+The next research stage should focus on evaluating prediction quality using data not included in training, examining the collected feedback and documenting the relationship between observed behaviour and actual system decisions.
 
-Its research responsibilities should remain distinct from CEPA Logic.
-
-AI Shadow concerns the investigation of system behaviour, while CEPA Logic concerns contextual event analysis and the justification of possible responses.
-
-Maintaining this distinction will help prevent overlapping responsibilities and support a clearer research architecture.
-
-The value of AI Shadow should ultimately be established through documented experiments, reproducible observations and technically verified results.
+AI Shadow remains an experimental research component. Its development should preserve the distinction between behavioural observation and prediction on one side, and contextual interpretation and decision-making by CEPA Logic on the other.
 
 ---
 
