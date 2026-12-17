@@ -19,8 +19,6 @@ A video demonstration of AI Shadow operating alongside the live AdBuster program
 
 **[View AI Behavior Lab (AI Shadow) — Demo Video](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/demos/AI%20Behavior%20Lab.md)**
 
----
-
 ## Overview
 
 AI Shadow is an experimental behaviour-policy research component within AdBuster 3.0 NEXT.
