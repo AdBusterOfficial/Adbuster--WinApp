@@ -12,6 +12,9 @@
 
 ## 1. Introduction
 
+![AI Behavior Lab](https://github.com/AdBusterOfficial/Adbuster--WinApp/raw/refs/heads/main/docs/ai-shadow/AI_Behavior_Lab.png)
+
+
 AI Shadow is an emerging research concept being explored within the AdBuster 3.0 NEXT development environment.
 
 The purpose of this research is to investigate possible approaches to observing, analysing and understanding system behaviour without prematurely assuming that a particular decision-making or control mechanism is necessary.
