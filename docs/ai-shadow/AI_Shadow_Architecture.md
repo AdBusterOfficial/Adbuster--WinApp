@@ -173,6 +173,55 @@ The monitoring interface reads recorded telemetry and presents predictions separ
 
 Research isolation, traceability and reproducibility remain important architectural principles.
 
+### 4.7 Implementation Files and Data Sources
+
+The current AI Shadow implementation is supported by a group of Python modules, a machine-learning resources directory and a historical telemetry database within the AdBuster 3.0 NEXT project.
+
+The following files and resources form part of the implementation:
+
+| File or Directory | Role in the Implementation |
+|---|---|
+| `behavior_policy.py` | Contains the experimental behaviour-policy implementation, including the RandomForest model and the `predict_shadow()` prediction mechanism. |
+| `train_behavior_shadow.py` | Provides the separate training process used to train the experimental behaviour model. |
+| `behavior_lab.py` | Provides the AI Behavior Lab monitoring interface used to observe and compare program decisions and AI Shadow predictions. |
+| `telemetry.py` | Contains telemetry-related functionality within the AdBuster environment. |
+| `ML/` | Directory containing machine-learning-related resources used by the project. |
+| `data/session.sqlite3` | Historical session database used as a telemetry data source for AI Shadow research and model training. |
+
+These components have different responsibilities and should not be treated as interchangeable.
+
+The main implementation relationships can be described as follows:
+
+**Historical telemetry — `data/session.sqlite3`**
+
+Provides recorded information about previous AdBuster sessions and system behaviour. This information supplies the historical data used in the AI Shadow research process.
+
+**Model training — `train_behavior_shadow.py`**
+
+Provides the separate training process. Historical telemetry and existing CEPA/AUTO decisions are used to prepare and train the experimental behaviour model.
+
+**Behaviour policy and prediction — `behavior_policy.py`**
+
+Contains the behaviour-policy implementation and the mechanism responsible for generating AI Shadow predictions.
+
+**Research monitoring — `behavior_lab.py`**
+
+Provides the visual environment for observing the active program decision alongside the AI Shadow prediction and examining their differences.
+
+**Telemetry functionality — `telemetry.py`**
+
+Forms part of the wider telemetry infrastructure associated with the AdBuster environment.
+
+**Machine-learning resources — `ML/`**
+
+Provides the project directory for machine-learning-related resources.
+
+Together, these files and resources form the technical basis of the current experimental AI Shadow implementation.
+
+The distinction between the historical telemetry database and other project databases is important. The presence of separate CEPA-related databases within AdBuster does not, by itself, establish that AI Shadow uses them as data sources.
+
+The implementation described here should be understood in terms of the specific files and data resources identified above, rather than as an assumption that every AdBuster research component shares the same data pipeline.
+
 ## 5. Relationship With AI Behavior Lab
 
 ![AI Behavior Lab](https://github.com/AdBusterOfficial/Adbuster--WinApp/raw/refs/heads/main/docs/ai-shadow/AI_Behavior_Lab.png)
@@ -452,6 +501,8 @@ The current implementation includes a Random Forest behaviour-policy model, a se
 
 It uses historical AdBuster telemetry and existing CEPA/AUTO decisions as reference data for learning and behavioural comparison.
 
+The implementation is supported by identifiable project components, including `behavior_policy.py`, `train_behavior_shadow.py`, `behavior_lab.py`, `telemetry.py`, the `ML/` directory and the historical telemetry database `data/session.sqlite3`.
+
 The AI Behavior Lab interface presents the active program decision alongside the Shadow prediction, allowing agreement and differences to be examined. User feedback can also be recorded locally for subsequent research.
 
 The reviewed Shadow modules do not contain a direct path for issuing TV control commands. Their predictions remain separate from the active program's operational decisions.
@@ -465,7 +516,7 @@ The architectural distinction between AI Shadow and CEPA Logic remains fundament
 ---
 
 **Document Status:** Internal Research Working Draft  
-**Version:** 0.4  
+**Version:** 0.5  
 **Last Updated:** December 2026
 
 *This document records an evolving research direction and an implemented experimental component. It is not an official specification of a completed or production-ready software component.*
