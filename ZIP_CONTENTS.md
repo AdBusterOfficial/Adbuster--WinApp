@@ -63,8 +63,8 @@ These files store application settings, IR command mappings, and machine learnin
 - This free PRO prototype is provided for testing and evaluation. You are welcome to share feedback and suggestions for improvements.
 - The package contains the compiled Windows application and its supporting components, model-development files, and configuration.
 - The application source code is not included in this PRO package.
-- Use of the software is subject to the [AdBuster 2.0 PRO Proprietary License Agreement](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/LICENSE.md).
-- CEPA Logic is subject to the [CEPA Logic Proprietary License & Trade Secret Agreement](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/CEPA_LOGIC_LICENSE.md).
+- Use of the software is subject to the [AdBuster 2.0 PRO Proprietary License Agreement](https://adbusterofficial.github.io/Adbuster--WinApp/LICENSE.html).
+- CEPA Logic is subject to the [CEPA Logic Proprietary License & Trade Secret Agreement](https://adbusterofficial.github.io/Adbuster--WinApp/CEPA_LOGIC_LICENSE.html).
 - For installation and startup instructions, consult `README.txt` or `README.odt`.
 
 <br>
