@@ -1,146 +1,328 @@
-
 # AI Shadow — Extended Research Directions
 
-### Behavioural Analysis, Temporal Patterns and Research Validation
-
-**Research Status:** Proposed Research Directions  
+**Research Status:** Experimental Research Directions  
 **Project:** AdBuster 3.0 NEXT  
 **Research Environment:** AI Behavior Lab  
-**Document Type:** Internal Research Documentation  
+**Document Type:** Internal Research Working Draft  
 **Author:** D.P-G  
 **Date:** December 2026
 
 ---
 
-## 1. Purpose
+## 1. Introduction
 
-This document extends the initial AI Shadow architectural research by identifying additional areas that may provide a basis for future investigation.
+This document extends the research framework established in *AI Shadow — Architecture and Research*.
 
-The objective is to move beyond the general concept of system behaviour observation and examine more specific analytical questions.
+Its purpose is to identify specific areas of investigation related to observing, reconstructing and analysing system behaviour over time.
 
-All areas described here are research proposals. They do not represent confirmed software capabilities or completed implementations.
+While the main architecture document defines the conceptual position and responsibilities of AI Shadow, this document examines possible research directions in greater detail.
+
+The topics presented here are proposed areas of investigation. They do not represent confirmed or completed software capabilities.
+
+The research is focused on system behaviour rather than contextual interpretation of events.
 
 ## 2. Behavioural Trace Reconstruction
 
-Investigate whether recorded events and state changes can be used to reconstruct the sequence of system behaviour.
+### Research Objective
 
-Potential research questions:
+Investigate methods for reconstructing sequences of system activity from available operational observations.
 
-- What happened before a particular event?
-- Which state changes followed it?
-- Can apparently independent events form a connected behavioural sequence?
-- Was the observed response consistent with previous system behaviour?
-- Can the sequence be reconstructed from available evidence?
+A behavioural trace may represent a series of actions, state changes or component interactions recorded during system operation.
 
-The objective is to understand the progression of system behaviour rather than examine isolated events independently.
+### Research Questions
+
+- Can individual observations be combined into a coherent operational sequence?
+- How should the order of recorded activities be established?
+- How can missing or incomplete observations be identified?
+- Can relationships between component activities be reconstructed?
+- How should uncertain sequence information be represented?
+
+### Potential Research Areas
+
+- Timestamp-based sequence reconstruction.
+- Component activity correlation.
+- Detection of incomplete operational traces.
+- Identification of repeated sequences.
+- Reconstruction of state transitions.
+
+### Expected Research Outcome
+
+A documented method for examining how system behaviour develops across a sequence of recorded activities.
+
+This research does not attempt to interpret the contextual meaning of external events.
 
 ## 3. Behavioural Deviation Analysis
 
-Investigate whether differences between recurring behaviour and newly observed behaviour can be identified.
+### Research Objective
 
-Potential research areas:
+Investigate methods for identifying differences between established system behaviour and newly observed behaviour.
 
-- Unexpected state changes.
-- Missing or delayed responses.
-- Repeated inconsistencies.
-- Changes in component behaviour.
-- Differences between expected and observed outcomes.
+A deviation may indicate a change in operational conditions, an unexpected component response or an inconsistency requiring further investigation.
 
-An observed deviation should not automatically be classified as an error.
+A deviation should not automatically be classified as an error or failure.
 
-Its interpretation may depend on the operational context and available evidence.
+### Research Questions
+
+- How can expected behaviour be established?
+- What constitutes a meaningful deviation?
+- How can isolated variations be distinguished from recurring changes?
+- Can deviations be classified according to their characteristics?
+- What evidence is necessary before a deviation can be considered significant?
+
+### Potential Research Areas
+
+- Comparison of operational sequences.
+- Identification of unexpected state transitions.
+- Detection of repeated inconsistencies.
+- Comparison of component response patterns.
+- Documentation of deviations and their frequency.
+
+### Expected Research Outcome
+
+A research framework for identifying and documenting differences in system behaviour without automatically assigning a cause or operational meaning.
 
 ## 4. Temporal Behaviour Analysis
 
-Investigate how system behaviour changes over time.
+### Research Objective
 
-Potential research questions:
+Examine how system behaviour changes over time.
 
-- How long does a particular state persist?
-- How frequently does a behaviour occur?
-- Are time intervals between events significant?
-- Does a behavioural pattern change gradually?
-- Do recurring patterns appear under similar conditions?
+The research should investigate whether timing, sequence duration and recurring intervals provide useful information about system operation.
 
-This research direction would examine the temporal characteristics of system behaviour rather than relying exclusively on event frequency or isolated observations.
+### Research Questions
 
-## 5. Behavioural Uncertainty
+- How do component behaviours change over time?
+- Can recurring timing patterns be identified?
+- How should delays between operational activities be measured?
+- Can changes in response timing indicate behavioural differences?
+- How can temporary variations be distinguished from persistent changes?
 
-Investigate how uncertainty should be represented when interpreting observed system behaviour.
+### Potential Research Areas
 
-A possible classification could distinguish between:
+- Time-based behavioural sequences.
+- Response interval analysis.
+- Repeated activity intervals.
+- Changes in operational timing.
+- Short-term and long-term behavioural variations.
 
-- **Observed Behaviour** — directly recorded information.
-- **Recurring Pattern** — behaviour observed repeatedly.
-- **Possible Relationship** — a relationship suggested by available observations.
-- **Research Hypothesis** — an interpretation requiring further investigation.
-- **Unresolved Behaviour** — behaviour for which available evidence is insufficient.
+### Expected Research Outcome
 
-The objective is to prevent assumptions and incomplete observations from being presented as established conclusions.
+A documented approach to analysing temporal characteristics of system behaviour.
 
-An important research question is how an analytical system should communicate uncertainty without producing unjustified interpretations.
+## 5. System State Observation
 
-## 6. Behavioural Evaluation and Validation
+### Research Objective
 
-Investigate how the usefulness and reliability of proposed behavioural analysis methods could be evaluated.
+Investigate how the operational states of individual components can be observed and represented.
 
-Potential evaluation criteria:
+System behaviour may involve transitions between different operational states. Understanding these transitions may help reconstruct the development of system activity.
 
-- Reproducibility of analytical results.
-- Consistency between recorded events and analytical conclusions.
-- Ability to distinguish recurring patterns from coincidental similarities.
-- Frequency of incorrect interpretations.
-- Traceability of conclusions to their original observations.
+### Research Questions
 
-Any proposed analytical mechanism should be evaluated through identifiable evidence and controlled experiments.
+- Which component states can be reliably observed?
+- How should state transitions be recorded?
+- Can inconsistent state information be identified?
+- How should unknown or unconfirmed states be represented?
+- What information is required to reconstruct a component's operational history?
 
-## 7. Potential Research Workflow
+### Potential Research Areas
 
-The following sequence provides a possible framework for investigating system behaviour:
+- Component state recording.
+- State transition sequences.
+- State consistency examination.
+- Unknown-state identification.
+- Operational state history.
 
-**OBSERVATION → TRACE RECONSTRUCTION → PATTERN ANALYSIS → TEMPORAL ANALYSIS → CONTEXTUAL INTERPRETATION → EVALUATION**
+### Expected Research Outcome
 
-This sequence is a conceptual research model.
+A proposed method for documenting component states and examining changes in their operational behaviour.
 
-It does not describe an existing AI Shadow processing pipeline or a confirmed implementation architecture.
+## 6. Expected vs Observed Behaviour
 
-## 8. Relationship With Existing Research
+### Research Objective
 
-These research directions may provide additional questions for the broader AdBuster 3.0 NEXT project.
+Investigate methods for comparing expected system behaviour with actual recorded observations.
 
-Their potential relationship with CEPA Logic should be investigated separately.
+The purpose is to establish whether a system operates consistently with a defined operational reference.
 
-AI Shadow research may examine the structure, progression and characteristics of observed system behaviour.
+### Research Questions
 
-CEPA Logic research focuses on contextual event pattern analysis.
+- How should expected behaviour be documented?
+- What constitutes a reliable reference for comparison?
+- How can differences between expected and observed behaviour be represented?
+- How should incomplete evidence influence conclusions?
+- Can repeated comparisons reveal persistent inconsistencies?
 
-Whether these research directions should exchange information or remain architecturally independent has not yet been established.
+### Potential Research Areas
 
-## 9. Research Priorities
+- Behavioural reference definitions.
+- Expected sequence descriptions.
+- Observed sequence comparison.
+- Identification of mismatched states.
+- Documentation of comparison results.
 
-The proposed priorities are:
+### Expected Research Outcome
 
-1. Establish what information is necessary for behavioural trace reconstruction.
-2. Investigate methods for distinguishing recurring behaviour from isolated events.
-3. Examine the importance of temporal relationships.
-4. Develop a consistent approach to documenting uncertainty.
-5. Define criteria for evaluating analytical results.
-6. Determine which research directions provide measurable technical value.
+A research method for comparing system behaviour against explicitly defined expectations.
 
-Progress should depend on experimental findings rather than assumptions about the final architecture.
+## 7. Behavioural Evidence and Uncertainty
 
-## 10. Limitations and Research Status
+### Research Objective
 
-The areas described in this document remain proposed research directions.
+Investigate how observations, reconstructed sequences and analytical conclusions can be supported by traceable evidence.
 
-No claim is made that AI Shadow currently performs behavioural trace reconstruction, deviation analysis, temporal analysis or automated uncertainty evaluation.
+An important part of behavioural analysis is distinguishing what has been directly observed from what has been inferred.
 
-Their technical feasibility, usefulness and implementation requirements remain to be investigated.
+### Research Questions
+
+- Which observations provide reliable evidence?
+- How should incomplete records be handled?
+- How can assumptions be separated from measured information?
+- How should uncertainty be documented?
+- What is necessary to make an experiment reproducible?
+
+### Potential Research Areas
+
+- Observation traceability.
+- Evidence classification.
+- Confidence and uncertainty documentation.
+- Source identification.
+- Reproducibility of experiments.
+- Separation of observation and interpretation.
+
+### Expected Research Outcome
+
+A framework for documenting the evidence behind behavioural observations and research conclusions.
+
+## 8. Behavioural Pattern Consistency
+
+### Research Objective
+
+Examine whether recurring system behaviours remain consistent across different operational conditions.
+
+The research should determine whether repeated patterns represent stable system behaviour or whether they change under different conditions.
+
+### Research Questions
+
+- How consistently does a component repeat a known operational sequence?
+- Which variations are normal?
+- How can persistent changes be distinguished from temporary fluctuations?
+- Can recurring inconsistencies be identified?
+- What evidence is needed to establish behavioural consistency?
+
+### Potential Research Areas
+
+- Repeated sequence comparison.
+- Component behaviour consistency.
+- Operational variation analysis.
+- Recurring deviation identification.
+- Comparison across separate experiments.
+
+### Expected Research Outcome
+
+A documented method for examining consistency and variation in system behaviour.
+
+## 9. Research Boundaries and Separation From CEPA Logic
+
+AI Shadow and CEPA Logic address different analytical problems.
+
+This distinction must remain clear throughout further research.
+
+**AI Shadow investigates:**
+
+- How a system behaves.
+- How component states change.
+- How operational sequences develop.
+- Whether observed behaviour differs from expected behaviour.
+- What evidence supports a behavioural observation.
+
+**CEPA Logic investigates:**
+
+- What an event means within its context.
+- How event patterns relate to contextual information.
+- Which contextual conditions influence event interpretation.
+- Whether a possible system response is justified.
+
+AI Shadow should not independently assume responsibility for contextual event interpretation or response justification.
+
+CEPA Logic should not automatically be treated as responsible for reconstructing system-wide operational behaviour.
+
+Both concepts may potentially use some of the same recorded information, but shared information does not establish shared analytical responsibilities or a formal integration.
+
+## 10. Experimental Evaluation
+
+Each research direction should be evaluated through controlled experiments where suitable data and test conditions are available.
+
+A proposed evaluation process includes:
+
+1. Define a specific behavioural research question.
+2. Identify the system or component under examination.
+3. Establish what information can be observed.
+4. Record the relevant operational behaviour.
+5. Analyse the collected observations.
+6. Compare results with the defined research expectation.
+7. Document limitations and uncertainty.
+8. Repeat the experiment where necessary.
+9. Record whether the hypothesis is supported, rejected or remains inconclusive.
+
+Experimental results should be documented separately from proposed architectural mechanisms.
+
+No general capability should be claimed solely on the basis of an isolated successful experiment.
+
+## 11. Research Priorities
+
+The following order is proposed for initial investigation:
+
+| Priority | Research Direction | Main Purpose |
+|---|---|---|
+| 1 | Behavioural Trace Reconstruction | Understand operational sequences |
+| 2 | System State Observation | Examine component states and transitions |
+| 3 | Expected vs Observed Behaviour | Establish a basis for comparison |
+| 4 | Behavioural Deviation Analysis | Identify differences in system operation |
+| 5 | Temporal Behaviour Analysis | Examine changes over time |
+| 6 | Behavioural Evidence and Uncertainty | Improve traceability and reliability |
+| 7 | Behavioural Pattern Consistency | Examine recurring behaviour |
+
+This is a proposed research order, not a confirmed development roadmap.
+
+The priorities may change as evidence is collected.
+
+## 12. Current Research Limitations
+
+The research directions described in this document remain conceptual.
+
+At present, this document does not establish that:
+
+- All listed analytical mechanisms have been implemented.
+- Behavioural reconstruction has been technically validated.
+- Reliable deviation classification has been achieved.
+- System-wide state observation is available.
+- Temporal analysis produces verified results.
+- AI Shadow has a completed independent architecture.
+- AI Shadow is formally integrated with CEPA Logic.
+
+Further investigation and experimental evidence are required before such capabilities can be claimed.
+
+## 13. Conclusion
+
+The research directions presented in this document provide a more detailed framework for investigating AI Shadow.
+
+They focus on understanding system operation through behavioural observation, sequence reconstruction, state analysis, temporal examination and evidence-based comparison.
+
+The central objective is to establish what can be reliably determined about system behaviour from available observations.
+
+AI Shadow remains separate from CEPA Logic in its analytical purpose.
+
+While CEPA Logic investigates the meaning of events within their context and the justification of possible responses, AI Shadow investigates how a system behaves and how that behaviour changes over time.
+
+Further development should be guided by experiments, reproducible observations and clearly documented evidence.
+
+The research directions should evolve as technical understanding improves.
 
 ---
 
-**Document Version:** 0.1  
-**Status:** Internal Research Working Document  
+**Document Status:** Internal Research Working Draft  
+**Version:** 0.1  
 **Last Updated:** December 2026
 
-*This document extends the AI Shadow research framework. It does not define a completed software component or production-ready architecture.*
+*This document describes proposed research directions. It does not represent a completed architecture, validated implementation or production-ready software specification.*
