@@ -5,11 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
 
-<title>AI Shadow — Architecture and Research</title>
+<title>AI Shadow — Research Overview</title>
 
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
 <style>
+:root {
+    --bg: #ffffff;
+    --panel: #f6f8fa;
+    --border: #d1d9e0;
+    --text: #1f2328;
+    --muted: #59636e;
+    --link: #0969da;
+    --hover: #f3f4f6;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -17,35 +27,59 @@
 body {
     margin: 0;
     padding: 32px 20px;
-    background: #ffffff;
-    color: #1f2328;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
 }
 
 .container {
-    max-width: 1010px;
+    max-width: 1050px;
     margin: 0 auto;
 }
 
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.banner {
+    display: block;
+    width: 100%;
+    margin-bottom: 25px;
+    border-radius: 6px;
+}
+
+hr {
+    height: 1px;
+    border: 0;
+    background: var(--border);
+    margin: 28px 0;
+}
+
 h1 {
-    padding-bottom: 10px;
-    border-bottom: 1px solid #d1d9e0;
-    font-size: 2em;
+    font-size: 30px;
     font-weight: 600;
+    line-height: 1.3;
+    margin: 25px 0 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
 }
 
 h2 {
-    margin-top: 32px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #d1d9e0;
-    font-size: 1.5em;
+    font-size: 23px;
     font-weight: 600;
+    margin: 32px 0 14px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
 }
 
 h3 {
-    margin-top: 24px;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 15px 0 12px;
 }
 
 p {
@@ -53,7 +87,7 @@ p {
 }
 
 a {
-    color: #0969da;
+    color: var(--link);
     text-decoration: none;
 }
 
@@ -61,125 +95,149 @@ a:hover {
     text-decoration: underline;
 }
 
-ul, ol {
+ul {
     padding-left: 28px;
 }
 
 li {
-    margin: 6px 0;
+    margin: 7px 0;
 }
 
-code {
-    padding: 2px 5px;
-    background: #f6f8fa;
-    border-radius: 4px;
-    font-size: 0.9em;
+strong {
+    font-weight: 600;
 }
 
-.status {
-    color: #656d76;
-    font-size: 0.9em;
-}
-
-hr {
-    height: 1px;
-    margin: 32px 0;
-    border: 0;
-    background: #d1d9e0;
-}
-
-#document-view {
-    display: none;
-    margin-top: 25px;
-}
-
-#document-content img {
-    max-width: 100%;
-    height: auto;
-}
-
-#document-content pre {
-    overflow-x: auto;
-    padding: 16px;
-    background: #f6f8fa;
-    border-radius: 6px;
-}
-
-#document-content table {
-    border-collapse: collapse;
-    width: 100%;
-    display: block;
-    overflow-x: auto;
-}
-
-#document-content th,
-#document-content td {
-    border: 1px solid #d1d9e0;
-    padding: 8px 12px;
-}
-
-#document-content blockquote {
+.metadata {
     margin: 20px 0;
-    padding: 10px 18px;
-    border-left: 4px solid #d1d9e0;
-    color: #656d76;
 }
 
-.back-button {
-    display: inline-block;
-    margin-bottom: 20px;
-    padding: 8px 14px;
-    border: 1px solid #d1d9e0;
-    border-radius: 6px;
-    color: #0969da;
+.metadata p {
+    margin: 4px 0;
+}
+
+.intro {
+    color: var(--muted);
 }
 
 .navigation {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 12px 25px;
     margin-top: 30px;
-    padding: 18px 0;
-    border-top: 1px solid #d1d9e0;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
 }
 
 .navigation a {
-    font-size: 14px;
+    font-weight: 500;
 }
 
 .footer {
-    margin-top: 28px;
-    color: #656d76;
-    font-size: 14px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
     text-align: center;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .footer img {
     display: block;
     width: 100%;
+    margin-top: 22px;
+}
+
+#article-view {
+    display: none;
+    margin-top: 25px;
+}
+
+#article-content {
+    overflow-wrap: break-word;
+}
+
+#article-content img {
+    max-width: 100%;
     height: auto;
-    margin-top: 18px;
 }
 
-.error {
-    padding: 15px;
-    background: #fff1f0;
-    border: 1px solid #ffccc7;
+#article-content pre {
+    overflow-x: auto;
+    padding: 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
     border-radius: 6px;
-    color: #cf222e;
 }
 
-@media (max-width: 600px) {
+#article-content code {
+    background: var(--panel);
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+#article-content pre code {
+    padding: 0;
+    background: transparent;
+}
+
+#article-content blockquote {
+    margin-left: 0;
+    padding: 2px 18px;
+    border-left: 4px solid var(--border);
+    color: var(--muted);
+}
+
+#article-content table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+
+#article-content th,
+#article-content td {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+}
+
+#article-content hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+}
+
+.back-button {
+    display: inline-block;
+    margin-bottom: 22px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--link);
+    font-weight: 500;
+}
+
+.back-button:hover {
+    background: var(--panel);
+    text-decoration: none;
+}
+
+@media (max-width: 650px) {
     body {
-        padding: 20px 14px;
+        padding: 18px 12px;
     }
 
     h1 {
-        font-size: 1.65em;
+        font-size: 25px;
     }
 
     h2 {
-        font-size: 1.3em;
+        font-size: 20px;
+    }
+
+    .navigation {
+        flex-direction: column;
+        gap: 12px;
     }
 }
 </style>
@@ -191,26 +249,23 @@ hr {
 
 <div id="main-page">
 
-    <h1>AI Shadow — Architecture and Research</h1>
+    <img
+        class="banner"
+        src="./AdBuster%20AI%20Shadow.png"
+        alt="AdBuster AI Shadow"
+    >
 
-    <div style="text-align:center; margin:25px auto;">
-        <img
-            src="./AdBuster%20AI%20Shadow.png"
-            alt="AdBuster AI Shadow"
-            style="width:100%; max-width:900px; height:auto; border-radius:8px;"
-        >
+    <h1>AI Shadow</h1>
+
+    <h3>Research Overview</h3>
+
+    <div class="metadata">
+        <p><strong>Research Status:</strong> Experimental Implementation and Ongoing Research</p>
+        <p><strong>Project:</strong> AdBuster 3.0 NEXT</p>
+        <p><strong>Research Environment:</strong> AI Behavior Lab</p>
+        <p><strong>Author:</strong> D.P-G</p>
+        <p><strong>Date:</strong> December 2026</p>
     </div>
-
-    <p class="status">
-        Experimental Implementation · Ongoing Research
-    </p>
-
-    <p>
-        <strong>Project:</strong> AdBuster 3.0 NEXT<br>
-        <strong>Research Environment:</strong> AI Behavior Lab<br>
-        <strong>Author:</strong> D.P-G<br>
-        <strong>Date:</strong> December 2026
-    </p>
 
     <hr>
 
@@ -242,14 +297,14 @@ hr {
 
     <ul>
         <li>
-            <a href="./AI_Shadow_Architecture.md" class="document-link">
-                AI Shadow — Architecture and Research
+            <a href="./AI_Shadow_Architecture.md" class="article-link">
+                Architecture and Research
             </a>
         </li>
 
         <li>
-            <a href="./AI_Shadow_Extended_Research_Directions.md" class="document-link">
-                AI Shadow — Extended Research Directions
+            <a href="./AI_Shadow_Extended_Research_Directions.md" class="article-link">
+                Extended Research Directions
             </a>
         </li>
     </ul>
@@ -257,9 +312,9 @@ hr {
     <h2>Current Status</h2>
 
     <p>
-        An initial experimental implementation exists.
-        Prediction accuracy, generalisation and practical applications
-        remain subjects of ongoing research.
+        An initial experimental implementation exists. Prediction accuracy,
+        generalisation and practical applications remain subjects of
+        ongoing research.
     </p>
 
     <p>
@@ -268,92 +323,141 @@ hr {
 
     <hr>
 
-    <p class="status">
-        Document Version: 0.2 · Internal Research Documentation
-    </p>
+    <p><strong>Document Version:</strong> 0.2</p>
+    <p><strong>Status:</strong> Internal Research Documentation</p>
+    <p><strong>Last Updated:</strong> December 2026</p>
+
+    <nav class="navigation">
+
+        <a href="https://adbusterofficial.github.io/Adbuster--WinApp/">
+            ← Go to Website
+        </a>
+
+        <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/docs/ai-shadow">
+            ← AI Shadow Documentation
+        </a>
+
+        <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp">
+            ← Go to AdBuster Repository
+        </a>
+
+    </nav>
 
 </div>
 
-<div id="document-view">
+<div id="article-view">
 
     <a href="#" class="back-button" id="back-button">
         ← Back to AI Shadow
     </a>
 
-    <div id="document-content"></div>
+    <div id="article-content"></div>
 
 </div>
 
-<nav class="navigation">
+<footer class="footer">
 
-    <a href="https://adbusterofficial.github.io/Adbuster--WinApp/">
-        ← Go to Website
-    </a>
-
-    <a href="../">
-        ← Go to Documentation
-    </a>
-
-    <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp">
-        ← Go to AdBuster Repository
-    </a>
-
-</nav>
-
-<hr>
-
-<div class="footer">
-
-    <p>© 2026 D.P-G. | AdBuster Research Labs, Dublin</p>
+    <p>
+        © 2026 — <strong>D.P-G &amp; AdBuster Team Dublin. All rights reserved.</strong>
+    </p>
 
     <img
         src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png"
-        alt="AdBuster Footer"
+        alt="Footer"
     >
 
-</div>
+</footer>
 
 </div>
 
 <script>
 
-marked.setOptions({
-    gfm: true,
-    breaks: false
-});
-
 const mainPage = document.getElementById("main-page");
-const documentView = document.getElementById("document-view");
-const documentContent = document.getElementById("document-content");
+const articleView = document.getElementById("article-view");
+const articleContent = document.getElementById("article-content");
+const pageFooter = document.querySelector(".footer");
 
-async function openDocument(file, updateHistory = true) {
+function showMainPage() {
+    articleView.style.display = "none";
+    mainPage.style.display = "block";
+    pageFooter.style.display = "block";
+    window.scrollTo(0, 0);
+}
+
+async function openArticle(file, updateHistory = true) {
 
     try {
 
-        documentContent.innerHTML = "<p>Loading document...</p>";
+        const articleURL = new URL(file, window.location.href);
 
-        const response = await fetch(
-            new URL(file, window.location.href)
-        );
+        if (
+            articleURL.origin !== window.location.origin ||
+            !articleURL.pathname.toLowerCase().endsWith(".md")
+        ) {
+            throw new Error("Invalid Markdown article path.");
+        }
+
+        articleContent.innerHTML = "<p>Loading article...</p>";
+
+        mainPage.style.display = "none";
+        articleView.style.display = "block";
+        pageFooter.style.display = "none";
+
+        const response = await fetch(articleURL.href);
 
         if (!response.ok) {
-            throw new Error(
-                "Document could not be loaded: " + response.status
-            );
+            throw new Error("Article could not be loaded: " + response.status);
         }
 
         const markdown = await response.text();
 
-        documentContent.innerHTML = marked.parse(markdown);
+        if (typeof marked === "undefined") {
+            throw new Error("Markdown renderer could not be loaded.");
+        }
 
-        mainPage.style.display = "none";
-        documentView.style.display = "block";
+        articleContent.innerHTML = marked.parse(markdown);
+
+        // Resolve images relative to the Markdown file.
+        articleContent.querySelectorAll("img[src]").forEach(img => {
+            img.src = new URL(img.getAttribute("src"), articleURL).href;
+        });
+
+        // Resolve links and support navigation between Markdown articles.
+        articleContent.querySelectorAll("a[href]").forEach(link => {
+
+            const href = link.getAttribute("href");
+
+            if (!href || href.startsWith("#")) {
+                return;
+            }
+
+            const targetURL = new URL(href, articleURL);
+
+            if (
+                targetURL.origin === window.location.origin &&
+                targetURL.pathname.toLowerCase().endsWith(".md")
+            ) {
+
+                link.addEventListener("click", event => {
+                    event.preventDefault();
+                    openArticle(targetURL.href);
+                });
+
+            } else {
+                link.href = targetURL.href;
+            }
+
+        });
 
         if (updateHistory) {
             history.pushState(
-                { document: file },
+                { article: articleURL.href },
                 "",
-                "#" + encodeURIComponent(file)
+                "#" + encodeURIComponent(
+                    articleURL.pathname.substring(
+                        articleURL.pathname.lastIndexOf("/") + 1
+                    )
+                )
             );
         }
 
@@ -361,65 +465,59 @@ async function openDocument(file, updateHistory = true) {
 
     } catch (error) {
 
-        documentContent.innerHTML =
-            "<div class='error'>" +
-            "<h2>Unable to load document</h2>" +
-            "<p>" + error.message + "</p>" +
-            "</div>";
+        articleContent.innerHTML =
+            "<h2>Unable to load article</h2><p>" +
+            error.message +
+            "</p>";
 
         mainPage.style.display = "none";
-        documentView.style.display = "block";
+        articleView.style.display = "block";
+        pageFooter.style.display = "none";
+
     }
 }
 
-document.querySelectorAll(".document-link").forEach(link => {
+// Open Markdown documents from the main page.
+document.querySelectorAll(".article-link").forEach(link => {
 
     link.addEventListener("click", event => {
-
         event.preventDefault();
-
-        openDocument(link.getAttribute("href"));
-
+        openArticle(link.getAttribute("href"));
     });
 
 });
 
+// Back to the main page.
 document.getElementById("back-button").addEventListener("click", event => {
 
     event.preventDefault();
 
     history.pushState({}, "", window.location.pathname);
 
-    documentView.style.display = "none";
-    mainPage.style.display = "block";
-
-    window.scrollTo(0, 0);
+    showMainPage();
 
 });
 
+// Browser Back / Forward support.
 window.addEventListener("popstate", event => {
 
-    if (event.state && event.state.document) {
-
-        openDocument(event.state.document, false);
-
+    if (event.state && event.state.article) {
+        openArticle(event.state.article, false);
     } else {
-
-        documentView.style.display = "none";
-        mainPage.style.display = "block";
-
+        showMainPage();
     }
 
 });
 
+// Allow direct opening of an article through its URL hash.
 const initialHash = window.location.hash;
 
 if (initialHash) {
 
     const file = decodeURIComponent(initialHash.substring(1));
 
-    if (file.endsWith(".md")) {
-        openDocument(file, false);
+    if (file.toLowerCase().endsWith(".md")) {
+        openArticle(file, false);
     }
 
 }
