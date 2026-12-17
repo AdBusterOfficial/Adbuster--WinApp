@@ -272,15 +272,11 @@ AI Shadow is not a production-ready system.
 
 <div id="articleView">
 
-<button class="back-button" onclick="showMainPage()">
+<button class="back-button" id="back-button">
 ← Back to AI Shadow
 </button>
 
 <div id="articleContent"></div>
-
-<button class="back-button" onclick="showMainPage()">
-← Back to AI Shadow
-</button>
 
 </div>
 
@@ -299,43 +295,85 @@ AI Shadow is not a production-ready system.
 const mainPage = document.getElementById("mainPage");
 const articleView = document.getElementById("articleView");
 const articleContent = document.getElementById("articleContent");
+const backButton = document.getElementById("back-button");
 
 const allowedArticles = [
-    "./AI_Shadow_Architecture.md",
-    "./AI_Shadow_Extended_Research_Directions.md"
+    "AI_Shadow_Architecture.md",
+    "AI_Shadow_Extended_Research_Directions.md"
 ];
 
 function getArticleFromHash() {
-    const hash = window.location.hash;
-
-    if (!hash || hash === "#") {
+    if (!window.location.hash) {
         return null;
     }
 
     try {
-        const file = decodeURIComponent(hash.substring(1));
-        return allowedArticles.includes(file) ? file : null;
+        const filename = decodeURIComponent(
+            window.location.hash.substring(1)
+        );
+
+        return allowedArticles.includes(filename)
+            ? filename
+            : null;
+
     } catch (error) {
         return null;
     }
 }
 
-async function loadArticle(file) {
-    if (!allowedArticles.includes(file)) {
+function showMainPage() {
+    mainPage.style.display = "block";
+    articleView.style.display = "none";
+    articleContent.innerHTML = "";
+
+    document.title = "AI Shadow — Research Overview";
+
+    window.scrollTo(0, 0);
+}
+
+async function openArticle(event, file, updateHistory = true) {
+
+    if (event) {
+        event.preventDefault();
+    }
+
+    const filename = file.split("/").pop();
+
+    if (!allowedArticles.includes(filename)) {
         return;
+    }
+
+    const articleURL = new URL(filename, window.location.href);
+
+    if (updateHistory) {
+        const newHash = "#" + encodeURIComponent(filename);
+
+        if (window.location.hash !== newHash) {
+            history.pushState(
+                { article: filename },
+                "",
+                window.location.pathname +
+                window.location.search +
+                newHash
+            );
+        }
     }
 
     mainPage.style.display = "none";
     articleView.style.display = "block";
+
     articleContent.innerHTML = "<p>Loading article...</p>";
 
     window.scrollTo(0, 0);
 
     try {
-        const response = await fetch(file);
+
+        const response = await fetch(articleURL.href);
 
         if (!response.ok) {
-            throw new Error("HTTP " + response.status);
+            throw new Error(
+                "Article could not be loaded: " + response.status
+            );
         }
 
         const markdown = await response.text();
@@ -344,11 +382,53 @@ async function loadArticle(file) {
             throw new Error("Markdown renderer could not be loaded.");
         }
 
-        if (getArticleFromHash() !== file) {
+        // Prevent an older request from replacing a newer article.
+        if (getArticleFromHash() !== filename) {
             return;
         }
 
+        // Render Markdown inside the built-in article reader.
         articleContent.innerHTML = marked.parse(markdown);
+
+        // Resolve images relative to the Markdown document.
+        articleContent.querySelectorAll("img[src]").forEach(img => {
+            const src = img.getAttribute("src");
+
+            if (src) {
+                img.src = new URL(src, articleURL).href;
+            }
+        });
+
+        // Resolve links and keep Markdown navigation inside the reader.
+        articleContent.querySelectorAll("a[href]").forEach(link => {
+
+            const href = link.getAttribute("href");
+
+            if (!href || href.startsWith("#")) {
+                return;
+            }
+
+            const targetURL = new URL(href, articleURL);
+
+            if (
+                targetURL.origin === window.location.origin &&
+                targetURL.pathname.toLowerCase().endsWith(".md")
+            ) {
+
+                link.addEventListener("click", event => {
+                    event.preventDefault();
+
+                    openArticle(
+                        event,
+                        targetURL.href,
+                        true
+                    );
+                });
+
+            } else {
+                link.href = targetURL.href;
+            }
+        });
 
         const heading = articleContent.querySelector("h1");
 
@@ -359,7 +439,8 @@ async function loadArticle(file) {
         window.scrollTo(0, 0);
 
     } catch (error) {
-        if (getArticleFromHash() !== file) {
+
+        if (getArticleFromHash() !== filename) {
             return;
         }
 
@@ -369,4 +450,62 @@ async function loadArticle(file) {
         errorBox.className = "error";
 
         const heading = document.createElement("h2");
-        heading.textContent = "Unable to load article
+        heading.textContent = "Unable to load article";
+
+        const description = document.createElement("p");
+        description.textContent =
+            "The Markdown document could not be loaded.";
+
+        const details = document.createElement("p");
+        details.textContent = error.message;
+
+        errorBox.appendChild(heading);
+        errorBox.appendChild(description);
+        errorBox.appendChild(details);
+
+        articleContent.appendChild(errorBox);
+    }
+}
+
+// Back button returns to the main page.
+backButton.addEventListener("click", function() {
+
+    if (getArticleFromHash()) {
+        history.pushState(
+            { article: null },
+            "",
+            window.location.pathname + window.location.search
+        );
+    }
+
+    showMainPage();
+});
+
+// Browser Back and Forward navigation.
+window.addEventListener("popstate", function() {
+
+    const filename = getArticleFromHash();
+
+    if (filename) {
+        openArticle(null, filename, false);
+    } else {
+        showMainPage();
+    }
+});
+
+// Restore the article after page refresh or direct access.
+(function restorePage() {
+
+    const filename = getArticleFromHash();
+
+    if (filename) {
+        openArticle(null, filename, false);
+    } else {
+        showMainPage();
+    }
+
+})();
+</script>
+
+</body>
+</html>
