@@ -44,6 +44,10 @@ h2 {
     font-weight: 600;
 }
 
+h3 {
+    margin-top: 24px;
+}
+
 p {
     margin: 12px 0;
 }
@@ -198,56 +202,152 @@ hr {
     </div>
 
     <p class="status">
-        Experimental Concept · Ongoing Development
+        Experimental Implementation · Ongoing Research
     </p>
 
     <p>
-        AI Shadow is an experimental research concept being investigated
+        AI Shadow is an experimental research component being developed
         within the AdBuster 3.0 NEXT project.
     </p>
 
     <p>
-        This documentation describes the current research direction,
-        architectural considerations and proposed approaches to
-        behaviour observation and analysis.
+        The research investigates whether a separate behaviour-policy
+        model can learn patterns from previously recorded system telemetry
+        and predict behaviour based on historical operational decisions.
+    </p>
+
+    <p>
+        An initial experimental implementation already exists in the
+        AdBuster NEXT research code. Its architecture, prediction quality
+        and potential applications remain under investigation.
     </p>
 
     <h2>Research Environment</h2>
 
     <p>
-        <strong>AI Behavior Lab</strong> is the current research and
-        development environment associated with this work.
+        <strong>AI Behavior Lab</strong> is the research and development
+        environment associated with this work.
     </p>
 
-<h2>Documentation</h2>
+    <ul>
+        <li><strong>AI Behavior Lab</strong> — research and development environment.</li>
+        <li><strong>AI Shadow</strong> — experimental behaviour-policy research component.</li>
+        <li><strong>AdBuster 3.0 NEXT</strong> — broader software development and research project.</li>
+        <li><strong>CEPA Logic</strong> — separate research concept focused on contextual event analysis.</li>
+    </ul>
 
-<ul>
-    <li>
-        <a href="./AI_Shadow_Architecture.md" class="document-link">
-            AI Shadow — Architecture and Research
-        </a>
-    </li>
-
-    <li>
-        <a href="./AI_Shadow_Extended_Research_Directions.md" class="document-link">
-            AI Shadow — Extended Research Directions
-        </a>
-    </li>
-</ul>
-
-    <h2>Research Status</h2>
+    <h2>Experimental Implementation</h2>
 
     <p>
-        AI Shadow remains an experimental concept under development.
-        Its final architecture, implementation boundaries and
-        integration with other AdBuster components have not yet
-        been established.
+        The current experimental implementation includes a separate
+        RandomForest-based behaviour-policy model.
+    </p>
+
+    <ul>
+        <li>Reads historical telemetry from <code>data/session.sqlite3</code> in read-only mode.</li>
+        <li>Uses existing CEPA/AUTO decisions as teacher-derived training labels.</li>
+        <li>Produces experimental predictions through <code>predict_shadow()</code>.</li>
+        <li>Returns predicted actions and associated probabilities.</li>
+        <li>Maintains a separate model file from the active advertisement detection model.</li>
+    </ul>
+
+    <p>
+        This implementation provides a starting point for investigating
+        whether historical system behaviour can be modelled independently.
+        It does not establish independently validated prediction accuracy,
+        autonomous decision-making or operational control.
+    </p>
+
+    <h2>Relationship with CEPA Logic</h2>
+
+    <p>
+        AI Shadow and CEPA Logic address different research questions.
     </p>
 
     <p>
-        The documentation distinguishes research hypotheses,
-        proposed architecture, experimental implementations and
-        verified behaviour.
+        <strong>AI Shadow investigates system behaviour:</strong>
+    </p>
+
+    <ul>
+        <li>What behaviour has been recorded?</li>
+        <li>What patterns can be learned from historical telemetry?</li>
+        <li>What action might the separate model predict?</li>
+    </ul>
+
+    <p>
+        <strong>CEPA Logic investigates contextual event analysis:</strong>
+    </p>
+
+    <ul>
+        <li>What does an event mean in its context?</li>
+        <li>How should event patterns be interpreted?</li>
+        <li>Is a possible system response justified?</li>
+    </ul>
+
+    <p>
+        AI Shadow uses existing CEPA/AUTO decisions as training labels.
+        This does not mean that it independently performs CEPA contextual
+        analysis or replaces its decision-making responsibilities.
+    </p>
+
+    <h2>Documentation</h2>
+
+    <ul>
+        <li>
+            <a href="./AI_Shadow_Architecture.md" class="document-link">
+                AI Shadow — Architecture and Research
+            </a>
+            <br>
+            Main architectural research document describing the concept,
+            its position within AdBuster 3.0 NEXT and its architectural boundaries.
+        </li>
+
+        <li>
+            <a href="./AI_Shadow_Extended_Research_Directions.md" class="document-link">
+                AI Shadow — Extended Research Directions
+            </a>
+            <br>
+            Extended research covering the experimental implementation,
+            behavioural analysis, prediction evaluation, research limitations
+            and proposed future investigations.
+        </li>
+    </ul>
+
+    <h2>Research Principles</h2>
+
+    <ol>
+        <li>Experimental concepts must remain distinguishable from implemented functionality.</li>
+        <li>Architectural proposals must not be presented as verified capabilities.</li>
+        <li>Model predictions must be distinguished from actual system behaviour.</li>
+        <li>Existing CEPA Logic responsibilities must remain separate.</li>
+        <li>Research conclusions should be supported by traceable evidence.</li>
+        <li>Training results must not be treated as independent validation.</li>
+        <li>Limitations and unresolved questions must be documented.</li>
+        <li>Further development should follow experimental findings.</li>
+    </ol>
+
+    <h2>Current Status</h2>
+
+    <p>
+        AI Shadow has progressed beyond the initial conceptual research stage.
+        An initial experimental behaviour-policy implementation exists and
+        provides a basis for further investigation using historical AdBuster telemetry.
+    </p>
+
+    <p>
+        Its prediction quality, generalisation to previously unseen data
+        and potential practical applications still require systematic evaluation.
+    </p>
+
+    <p>
+        AI Shadow is not a finished or production-ready software system.
+        It does not currently replace existing AdBuster decision mechanisms
+        or directly issue operational television-control commands.
+    </p>
+
+    <p>
+        Its further development remains dependent on experimental evidence
+        and architectural evaluation.
     </p>
 
     <hr>
