@@ -50,6 +50,7 @@ The distinction is:
 | Document | Description |
 |---|---|
 | [Architecture and Research](AI_Shadow_Architecture.md) | Main architectural research document |
+| [Extended Research Directions](AI_Shadow_Extended_Research_Directions.md) | Additional research directions covering behavioural trace reconstruction, temporal analysis, behavioural uncertainty and evaluation methods. |
 
 ## Research Principles
 
