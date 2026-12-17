@@ -1,4 +1,3 @@
-
 # AI Shadow — Architecture and Research
 
 **Research Status:** Experimental Concept and Ongoing Development  
@@ -14,9 +13,15 @@
 
 AI Shadow is an emerging research concept being explored within the AdBuster 3.0 NEXT development environment.
 
-The purpose of this research is to investigate possible approaches to observing, analysing and understanding system behaviour without prematurely assuming that a particular decision-making or control mechanism is necessary.
+The purpose of this research is to investigate possible approaches to observing, reconstructing and analysing system behaviour over time.
 
-AI Shadow is currently an experimental research direction. Its architecture, responsibilities, internal mechanisms and potential relationship with other system components remain under investigation.
+The research focuses on how individual system components operate, how their states change, how sequences of behaviour develop and how observed behaviour can be compared with expected operational behaviour.
+
+An important distinction must be maintained between analysing the behaviour of a system and interpreting the meaning of individual events within their context.
+
+AI Shadow is intended to investigate the first of these areas. Contextual event interpretation remains a separate research responsibility associated with CEPA Logic.
+
+AI Shadow is currently an experimental research direction. Its architecture, responsibilities, internal mechanisms and potential relationships with other system components remain under investigation.
 
 This document establishes an initial framework for research and architectural discussion.
 
@@ -24,16 +29,23 @@ It is not a specification of a completed software component.
 
 ## 2. Research Objectives
 
-The initial research focuses on several questions:
+The initial research focuses on the following objectives:
 
-- How can system behaviour be observed and analysed independently of direct system control?
-- How can behavioural patterns be distinguished from isolated events?
-- Can contextual information improve the interpretation of observed behaviour?
-- How should observations, hypotheses and conclusions be separated?
-- How can experimental analysis be performed without interfering with the operation of the primary system?
-- What architectural boundaries would be necessary if AI Shadow were developed into a functional component?
+- Investigating methods for observing system and component behaviour.
+- Reconstructing sequences of operational behaviour.
+- Examining changes in system states over time.
+- Identifying recurring patterns in system operation.
+- Comparing expected and observed system behaviour.
+- Identifying inconsistencies and unexpected behavioural changes.
+- Establishing methods for documenting behavioural evidence.
+- Investigating how behavioural analysis can remain independent of direct operational control.
+- Defining architectural boundaries between AI Shadow and other research concepts.
 
-These questions define the initial research direction rather than confirmed technical capabilities.
+The primary objective is to understand how a system behaves, how that behaviour changes and what can be established from available evidence.
+
+AI Shadow is not intended to duplicate CEPA Logic's contextual event interpretation or its examination of whether a particular response is justified.
+
+These objectives describe the research direction rather than confirmed technical capabilities.
 
 ## 3. Conceptual Position Within AdBuster 3.0 NEXT
 
@@ -41,9 +53,11 @@ These questions define the initial research direction rather than confirmed tech
 
 AI Shadow is being investigated as part of the broader AdBuster 3.0 NEXT research environment.
 
-Its potential role must be examined in relation to existing and developing elements of the project.
+Its potential role concerns the observation and analysis of system behaviour, including operational sequences, component states and changes occurring over time.
 
-At this stage, no permanent architectural dependency or integration contract has been established.
+The concept should be examined independently of the contextual event analysis performed by CEPA Logic.
+
+At this stage, no permanent architectural dependency or integration contract has been established between these research directions.
 
 The research should preserve a clear distinction between:
 
@@ -60,35 +74,84 @@ The following areas provide a starting point for architectural investigation.
 
 ### 4.1 Behaviour Observation
 
-Investigate whether system behaviour can be observed through structured information about events, state changes and interactions.
+Investigate whether system and component behaviour can be observed through structured information about operational events, state changes and interactions.
 
-The research should establish what information is necessary and which observations are technically reliable.
+The research should establish:
 
-### 4.2 Pattern Analysis
+- Which system activities should be observed.
+- What information is necessary to reconstruct behaviour.
+- Which observations are technically reliable.
+- How observations can be recorded without interfering with normal system operation.
 
-Examine possible approaches to identifying recurring behavioural patterns.
+The focus is on collecting evidence about system operation rather than interpreting the contextual meaning of individual events.
 
-An important question is whether repeated events represent meaningful behaviour or simply coincidental similarities.
+### 4.2 Behavioural Sequence Analysis
 
-### 4.3 Contextual Interpretation
+Examine possible approaches to reconstructing sequences of system behaviour.
 
-Investigate how contextual information could contribute to interpreting observed events.
+This may include:
 
-This area may provide a connection to the broader CEPA Logic research direction.
+- The order of operational activities.
+- Changes in component states.
+- Relationships between successive system operations.
+- Behaviour developing across multiple stages.
+- Differences between expected and observed sequences.
 
-However, no specific implementation relationship between AI Shadow and CEPA Logic is currently established.
+The objective is to understand how system behaviour develops over time.
 
-### 4.4 Decision Independence
+This is different from determining what an individual event means or whether a particular response should occur.
 
-Examine the possibility of separating behavioural analysis from operational decisions.
+### 4.3 Temporal and Behavioural Pattern Analysis
 
-An important architectural question is whether an analytical component can evaluate system behaviour without directly issuing commands or modifying the primary system state.
+Investigate methods for identifying recurring patterns in system operation.
 
-### 4.5 Research Isolation
+Potential areas of examination include:
 
-Investigate how experimental mechanisms could operate without introducing unintended changes to the existing AdBuster functionality.
+- Repeated state transitions.
+- Recurring operational sequences.
+- Changes in response timing.
+- Repeated inconsistencies.
+- Differences between established and newly observed behaviour.
+
+The research should distinguish meaningful operational patterns from coincidental similarities.
+
+The focus remains on patterns in system behaviour rather than contextual interpretation of external events.
+
+### 4.4 Behavioural Deviation Analysis
+
+Investigate whether observed system behaviour can be compared with previously established or expected behaviour.
+
+Potential research questions include:
+
+- What constitutes a behavioural deviation?
+- How can unexpected changes be identified?
+- Can repeated deviations be distinguished from isolated variations?
+- What evidence is necessary before a deviation can be considered significant?
+
+A detected deviation should not automatically be classified as an error or failure.
+
+Its significance must be established through evidence and further investigation.
+
+### 4.5 Decision Independence
+
+Examine the possibility of separating system behaviour analysis from operational decisions.
+
+AI Shadow should investigate and document how a system behaves without automatically assuming responsibility for:
+
+- Deciding whether an event requires a response.
+- Determining whether an operational action is justified.
+- Issuing commands to the primary system.
+- Modifying the operational state of the system.
+
+This separation is important for maintaining a clear distinction between analytical observation and operational control.
+
+### 4.6 Research Isolation
+
+Investigate how experimental mechanisms could operate without introducing unintended changes to existing AdBuster functionality.
 
 Research isolation, traceability and reproducibility should be considered throughout development.
+
+Any experimental implementation should have clearly identified boundaries and documented limitations.
 
 ## 5. Relationship With AI Behavior Lab
 
@@ -100,11 +163,13 @@ It provides the working context in which AI Shadow-related ideas, behavioural ob
 
 The distinction between the research environment and the research concept is important:
 
-- **AI Behavior Lab** — the current research program and development environment.
-- **AI Shadow** — the experimental concept being investigated.
+- **AI Behavior Lab** — the research program and development environment.
+- **AI Shadow** — the experimental concept focused on system behaviour observation and analysis.
 - **AdBuster 3.0 NEXT** — the broader project within which this research takes place.
 
 These names describe different levels of the research structure and should not be used interchangeably.
+
+AI Behavior Lab may support experiments involving AI Shadow without implying that every laboratory activity belongs to the AI Shadow concept.
 
 ## 6. Research Methodology
 
@@ -113,18 +178,21 @@ The development of AI Shadow should follow an evidence-based research process.
 Proposed research stages:
 
 1. Define the research question.
-2. Identify the relevant system behaviour.
-3. Collect or examine available observations.
-4. Identify possible behavioural patterns.
-5. Formulate an architectural hypothesis.
-6. Develop an isolated experimental implementation, where appropriate.
-7. Compare expected and observed results.
-8. Document limitations and unresolved questions.
-9. Revise the architectural assumptions.
+2. Identify the relevant system or component behaviour.
+3. Collect or examine available operational observations.
+4. Reconstruct relevant behavioural sequences.
+5. Identify possible recurring patterns or deviations.
+6. Formulate an architectural hypothesis.
+7. Develop an isolated experimental implementation, where appropriate.
+8. Compare expected and observed behaviour.
+9. Document evidence, uncertainty and limitations.
+10. Revise architectural assumptions according to experimental findings.
 
 An important principle is that an experimental result should not automatically be interpreted as proof of a general system capability.
 
 Each conclusion should be supported by identifiable evidence.
+
+The research should also distinguish between an observed correlation and an established relationship between system behaviours.
 
 ## 7. Evidence and Implementation Classification
 
@@ -141,22 +209,102 @@ To maintain technical accuracy, future documentation should distinguish between 
 
 These classifications should prevent proposed mechanisms from being confused with implemented functionality.
 
+A documented observation does not, by itself, establish that a proposed analytical mechanism has been implemented or validated.
+
 ## 8. Relationship With CEPA Logic
 
 CEPA Logic (Contextual Event Pattern Analysis) is a separate research concept within the broader AdBuster development work.
 
-Both research directions may investigate aspects of contextual information and behavioural interpretation.
+Although both concepts may work with information originating from the same system, their analytical objectives and responsibilities should remain clearly distinguished.
 
-However, their responsibilities should not be assumed to be identical.
+The purpose of this separation is to avoid developing two overlapping concepts that attempt to perform the same analytical function.
 
-Further research is needed to establish:
+### 8.1 CEPA Logic — Event and Context Analysis
 
-- Whether their analytical objectives overlap.
-- Whether they could exchange structured information.
-- Whether their architectures should remain independent.
-- Whether any integration would provide a measurable technical benefit.
+CEPA Logic focuses on the analysis of events and their surrounding context.
 
-No formal integration between AI Shadow and CEPA Logic is defined by this document.
+Its research direction includes:
+
+- Identifying and analysing events and event patterns.
+- Examining contextual information associated with events.
+- Investigating the significance of events within a particular context.
+- Evaluating whether a system response is justified.
+- Examining conditions that influence the interpretation of an event.
+
+The central research question of CEPA Logic is:
+
+**"What does an event mean in its context, and is a response justified?"**
+
+CEPA Logic investigates the relationship between an event, its context and the appropriateness of a possible response.
+
+### 8.2 AI Shadow — System Behaviour Analysis
+
+AI Shadow focuses on observing and analysing how a system and its components behave over time.
+
+Its research direction includes:
+
+- Observing system and component behaviour.
+- Reconstructing operational sequences.
+- Examining changes in system states.
+- Identifying recurring behavioural patterns.
+- Comparing expected and observed system behaviour.
+- Investigating unexpected behavioural changes.
+- Documenting behavioural evidence and uncertainty.
+
+The central research question of AI Shadow is:
+
+**"How is the system behaving, how does that behaviour change, and what can be established from the available evidence?"**
+
+AI Shadow investigates system operation rather than determining the contextual meaning of an event or deciding whether a response is justified.
+
+### 8.3 Separation of Responsibilities
+
+The distinction between these concepts should be maintained at the architectural level.
+
+| Area | CEPA Logic | AI Shadow |
+|---|---|---|
+| Primary focus | Events and their context | System and component behaviour |
+| Main subject | Events and event patterns | Operational sequences and state changes |
+| Analytical objective | Contextual interpretation | Behavioural observation and reconstruction |
+| Main question | What does an event mean? | How is the system behaving? |
+| Response justification | Within its research scope | Not its primary responsibility |
+| Behaviour over time | In relation to event context | In relation to system operation |
+| Evidence | Contextual event information | Operational and behavioural observations |
+
+AI Shadow should not duplicate CEPA Logic's contextual interpretation or evaluation of response justification.
+
+Similarly, CEPA Logic should not automatically be assumed to perform the system-wide behavioural observation and reconstruction being investigated by AI Shadow.
+
+### 8.4 Potential Information Exchange
+
+The two research directions may, in principle, use some of the same recorded information.
+
+For example:
+
+- AI Shadow may provide observations about system behaviour and operational sequences.
+- CEPA Logic may independently examine the meaning of relevant events and their surrounding context.
+
+Such information exchange is a possible research consideration, not an established technical integration.
+
+No shared decision mechanism, direct architectural dependency or formal communication interface is currently defined.
+
+The existence of shared information does not mean that the two concepts must become one system.
+
+### 8.5 Architectural Independence
+
+AI Shadow and CEPA Logic should currently be treated as independent research concepts with separate analytical responsibilities.
+
+Any future integration should be considered only when research demonstrates a clear technical benefit.
+
+Such integration would require:
+
+- A defined purpose.
+- Clearly separated responsibilities.
+- Identifiable information exchanged between the concepts.
+- Evidence that integration improves the overall architecture.
+- No unnecessary duplication of analytical functions.
+
+Until such evidence exists, architectural independence is the appropriate research position.
 
 ## 9. Current Limitations
 
@@ -164,53 +312,57 @@ At the present research stage:
 
 - AI Shadow is not documented as a completed software component.
 - Its final architecture has not been established.
-- Its operational responsibilities remain under investigation.
+- Its internal mechanisms remain under investigation.
+- Its operational responsibilities are defined only at a conceptual level.
 - Its integration interfaces have not been formally defined.
 - Its performance and analytical effectiveness have not been validated.
+- No formal integration with CEPA Logic has been established.
+- No independent operational decision-making capability is claimed.
 - No production-readiness claim is made.
 
-These limitations are intentional and should remain visible until supported by further development and testing.
+These limitations should remain visible until supported by further development and testing.
 
 ## 10. Open Research Questions
 
 The following questions should guide subsequent work:
 
-1. What specific problem should AI Shadow address?
-2. What information should it observe?
-3. Should its primary responsibility be observation, analysis or both?
-4. What constitutes a meaningful behavioural pattern?
-5. How should contextual information influence interpretation?
-6. Should AI Shadow operate independently of the primary control mechanisms?
-7. What evidence would be required to demonstrate that its approach is useful?
-8. What would justify introducing it as a separate software component?
+1. What specific system behaviours should AI Shadow observe?
+2. What information is necessary to reconstruct operational sequences?
+3. How can meaningful behavioural patterns be distinguished from coincidental similarities?
+4. How should changes in system states be represented and analysed?
+5. How should expected and observed behaviour be compared?
+6. What evidence is necessary to establish a meaningful behavioural deviation?
+7. How should uncertainty in behavioural observations be documented?
+8. How can behavioural analysis remain independent of operational control?
+9. How should AI Shadow maintain its separation from CEPA Logic's contextual event analysis?
+10. Could information exchange between the two concepts provide a measurable technical benefit?
+11. What evidence would justify developing AI Shadow as a separate software component?
 
 These questions should be addressed progressively rather than resolved through assumptions.
 
 ## 11. Proposed Development Direction
 
-The next stage should concentrate on understanding the concept before expanding its implementation.
-
-Recommended priorities:
+The next stage should concentrate on understanding the concept and establishing its boundaries before expanding implementation.
 
 **Stage 1 — Concept Definition**
 
-Clarify the intended purpose, boundaries and research objectives.
+Clarify the intended purpose, research objectives and boundaries of AI Shadow, including its distinction from CEPA Logic.
 
 **Stage 2 — Architectural Investigation**
 
-Identify possible internal structures and relationships with existing project components.
+Identify possible internal structures, observation requirements and methods for reconstructing system behaviour.
 
 **Stage 3 — Experimental Evaluation**
 
-Examine selected hypotheses through controlled experiments.
+Examine selected hypotheses through controlled and isolated experiments.
 
 **Stage 4 — Evidence Collection**
 
-Document observations, limitations and reproducible results.
+Document operational observations, behavioural sequences, limitations and reproducible results.
 
 **Stage 5 — Architectural Revision**
 
-Update the proposed architecture according to experimental findings.
+Update the proposed architecture according to experimental findings and establish whether further development is justified.
 
 Progression between stages should depend on research results rather than predetermined completion dates.
 
@@ -223,7 +375,11 @@ All future AI Shadow documentation should follow these principles:
 - Keep experimental results separate from architectural assumptions.
 - Identify dependencies only when technically established.
 - Document unsuccessful experiments as well as successful ones.
+- Distinguish between observed behaviour and verified behaviour.
+- Document uncertainty and limitations.
 - Preserve the distinction between AI Behavior Lab, AI Shadow and the wider AdBuster project.
+- Maintain a clear separation between AI Shadow's system behaviour analysis and CEPA Logic's contextual event analysis.
+- Do not introduce overlapping responsibilities without a documented technical justification.
 
 The documentation should evolve alongside the research.
 
@@ -231,7 +387,15 @@ The documentation should evolve alongside the research.
 
 AI Shadow represents an emerging research direction within AdBuster 3.0 NEXT.
 
-Its potential value will depend on whether further investigation establishes a meaningful and technically justified role within the broader system architecture.
+Its primary research focus is the observation, reconstruction and analysis of system and component behaviour over time.
+
+Its purpose is to investigate how operational sequences develop, how system states change, how recurring behavioural patterns can be identified and what can be established from available evidence.
+
+CEPA Logic represents a separate research direction focused on event patterns, contextual interpretation and the justification of possible responses.
+
+Although both concepts may potentially use some of the same information, they address different analytical questions and should maintain separate responsibilities.
+
+The relationship between them may be investigated in the future, but no direct integration or architectural dependency should be assumed.
 
 At this stage, the priority is not to define a finished component, but to understand the problem, examine possible approaches and establish a reliable foundation for future development.
 
@@ -240,7 +404,8 @@ The architecture should emerge from research and experimental evidence rather th
 ---
 
 **Document Status:** Internal Research Working Draft  
-**Version:** 0.1  
+**Version:** 0.2  
 **Last Updated:** December 2026
 
 *This document records an evolving research direction. It is not an official specification of a completed or production-ready software component.*
+
