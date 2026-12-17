@@ -1,6 +1,6 @@
 # AI Shadow — Architecture and Research
 
-**Research Status:** Experimental Concept and Ongoing Development  
+**Research Status:** Experimental Implementation and Ongoing Research  
 **Project:** AdBuster 3.0 NEXT  
 **Research Environment:** AI Behavior Lab  
 **Document Type:** Internal Research Working Draft  
@@ -11,25 +11,25 @@
 
 ## 1. Introduction
 
-AI Shadow is an emerging research concept being explored within the AdBuster 3.0 NEXT development environment.
+AI Shadow is an experimental research initiative within the AdBuster 3.0 NEXT development environment.
 
-The purpose of this research is to investigate possible approaches to observing, reconstructing and analysing system behaviour over time.
+The purpose of this research is to investigate approaches to observing, reconstructing and analysing system behaviour over time.
 
 The research focuses on how individual system components operate, how their states change, how sequences of behaviour develop and how observed behaviour can be compared with expected operational behaviour.
 
 An important distinction must be maintained between analysing the behaviour of a system and interpreting the meaning of individual events within their context.
 
-AI Shadow is intended to investigate the first of these areas. Contextual event interpretation remains a separate research responsibility associated with CEPA Logic.
+AI Shadow investigates system behaviour, while contextual event interpretation remains a separate research responsibility associated with CEPA Logic.
 
-AI Shadow is currently an experimental research direction. Its architecture, responsibilities, internal mechanisms and potential relationships with other system components remain under investigation.
+An initial experimental implementation of AI Shadow already exists in the AdBuster 3.0 NEXT codebase. It includes a behaviour-policy model, a separate training process, a prediction mechanism and a dedicated visual monitoring interface.
 
-This document establishes an initial framework for research and architectural discussion.
+The current implementation provides a practical starting point for further research, but it does not yet cover all the broader architectural and analytical objectives described in this document.
 
-It is not a specification of a completed software component.
+This document establishes a framework for research and architectural development. It is not a specification of a completed or production-ready software component.
 
 ## 2. Research Objectives
 
-The initial research focuses on the following objectives:
+The broader research focuses on the following objectives:
 
 - Investigating methods for observing system and component behaviour.
 - Reconstructing sequences of operational behaviour.
@@ -43,21 +43,27 @@ The initial research focuses on the following objectives:
 
 The primary objective is to understand how a system behaves, how that behaviour changes and what can be established from available evidence.
 
+The current implementation addresses an initial part of this research through historical telemetry analysis, behaviour-policy training and comparison of program decisions with AI Shadow predictions.
+
 AI Shadow is not intended to duplicate CEPA Logic's contextual event interpretation or its examination of whether a particular response is justified.
 
-These objectives describe the research direction rather than confirmed technical capabilities.
+These objectives describe the broader research direction rather than a set of fully implemented technical capabilities.
 
 ## 3. Conceptual Position Within AdBuster 3.0 NEXT
 
 ![AI Shadow 2](https://github.com/AdBusterOfficial/Adbuster--WinApp/raw/refs/heads/main/docs/ai-shadow/AI_shadow_2.png)
 
-AI Shadow is being investigated as part of the broader AdBuster 3.0 NEXT research environment.
+AI Shadow is being developed and investigated as part of the broader AdBuster 3.0 NEXT research environment.
 
-Its potential role concerns the observation and analysis of system behaviour, including operational sequences, component states and changes occurring over time.
+Its current experimental implementation focuses on learning from historical AdBuster telemetry and existing CEPA/AUTO decisions, generating behaviour predictions and comparing those predictions with the decisions recorded by the active program.
+
+Its broader research role concerns the observation and analysis of system behaviour, including operational sequences, component states and changes occurring over time.
 
 The concept should be examined independently of the contextual event analysis performed by CEPA Logic.
 
-At this stage, no permanent architectural dependency or integration contract has been established between these research directions.
+The use of existing CEPA/AUTO decisions as reference labels for model training does not establish a formal architectural integration or make AI Shadow part of CEPA Logic.
+
+At this stage, no permanent architectural dependency or formal integration contract has been established between these research directions.
 
 The research should preserve a clear distinction between:
 
@@ -66,17 +72,19 @@ The research should preserve a clear distinction between:
 - Proposed architectural mechanisms.
 - Research hypotheses requiring further validation.
 
-AI Shadow should not be treated as an independently completed subsystem.
+AI Shadow has an initial experimental software implementation, but should not yet be treated as an independently completed or fully validated subsystem.
 
 ## 4. Initial Architectural Considerations
 
-The following areas provide a starting point for architectural investigation.
+The following areas provide a framework for further architectural investigation. Some are represented by initial experimental functionality, while others remain proposed research directions.
 
 ### 4.1 Behaviour Observation
 
 Investigate whether system and component behaviour can be observed through structured information about operational events, state changes and interactions.
 
-The research should establish:
+The current implementation uses recorded AdBuster telemetry as its source of information.
+
+Further research should establish:
 
 - Which system activities should be observed.
 - What information is necessary to reconstruct behaviour.
@@ -97,6 +105,10 @@ This may include:
 - Behaviour developing across multiple stages.
 - Differences between expected and observed sequences.
 
+The current implementation processes individual historical telemetry samples and compares recorded program decisions with model predictions.
+
+More extensive reconstruction of operational sequences remains a subject for further research.
+
 The objective is to understand how system behaviour develops over time.
 
 This is different from determining what an individual event means or whether a particular response should occur.
@@ -115,6 +127,8 @@ Potential areas of examination include:
 
 The research should distinguish meaningful operational patterns from coincidental similarities.
 
+The current Random Forest implementation uses selected telemetry features to predict historical decision categories. It should not be interpreted as a complete temporal or behavioural pattern analysis mechanism.
+
 The focus remains on patterns in system behaviour rather than contextual interpretation of external events.
 
 ### 4.4 Behavioural Deviation Analysis
@@ -128,6 +142,10 @@ Potential research questions include:
 - Can repeated deviations be distinguished from isolated variations?
 - What evidence is necessary before a deviation can be considered significant?
 
+The current monitoring interface can identify differences between the active program decision and the AI Shadow prediction.
+
+Such differences are comparison results, not automatically verified system errors or behavioural failures.
+
 A detected deviation should not automatically be classified as an error or failure.
 
 Its significance must be established through evidence and further investigation.
@@ -135,6 +153,8 @@ Its significance must be established through evidence and further investigation.
 ### 4.5 Decision Independence
 
 Examine the possibility of separating system behaviour analysis from operational decisions.
+
+The current AI Shadow modules implement an observational model that generates predictions without directly issuing TV control commands.
 
 AI Shadow should investigate and document how a system behaves without automatically assuming responsibility for:
 
@@ -147,7 +167,11 @@ This separation is important for maintaining a clear distinction between analyti
 
 ### 4.6 Research Isolation
 
-Investigate how experimental mechanisms could operate without introducing unintended changes to existing AdBuster functionality.
+Investigate how experimental mechanisms can operate without introducing unintended changes to existing AdBuster functionality.
+
+The reviewed Shadow modules do not import the audio engine or contain a direct path to the VolMaster service.
+
+The monitoring interface reads recorded telemetry and presents predictions separately from the active program decision.
 
 Research isolation, traceability and reproducibility should be considered throughout development.
 
@@ -157,14 +181,22 @@ Any experimental implementation should have clearly identified boundaries and do
 
 ![AI Behavior Lab](https://github.com/AdBusterOfficial/Adbuster--WinApp/raw/refs/heads/main/docs/ai-shadow/AI_Behavior_Lab.png)
 
-AI Behavior Lab is the current research and development environment associated with this work.
+AI Behavior Lab is the research and development environment associated with this work.
 
 It provides the working context in which AI Shadow-related ideas, behavioural observations and experimental approaches can be investigated.
+
+The current laboratory implementation includes a visual monitoring interface that presents:
+
+- The active program decision.
+- The AI Shadow prediction.
+- A comparison between both results.
+- Prediction confidence values.
+- Locally stored user feedback.
 
 The distinction between the research environment and the research concept is important:
 
 - **AI Behavior Lab** — the research program and development environment.
-- **AI Shadow** — the experimental concept focused on system behaviour observation and analysis.
+- **AI Shadow** — the experimental concept and implementation focused on system behaviour observation, learning and prediction.
 - **AdBuster 3.0 NEXT** — the broader project within which this research takes place.
 
 These names describe different levels of the research structure and should not be used interchangeably.
@@ -174,6 +206,8 @@ AI Behavior Lab may support experiments involving AI Shadow without implying tha
 ## 6. Research Methodology
 
 The development of AI Shadow should follow an evidence-based research process.
+
+The current implementation provides an initial experimental basis for this process through telemetry collection, model training, prediction and comparison.
 
 Proposed research stages:
 
@@ -194,9 +228,11 @@ Each conclusion should be supported by identifiable evidence.
 
 The research should also distinguish between an observed correlation and an established relationship between system behaviours.
 
+Model training fidelity should not be treated as independent evidence of predictive reliability. Evaluation on data not used during training is necessary to establish how well the model generalises.
+
 ## 7. Evidence and Implementation Classification
 
-To maintain technical accuracy, future documentation should distinguish between the following categories:
+To maintain technical accuracy, documentation should distinguish between the following categories:
 
 | Classification | Meaning |
 |---|---|
@@ -207,7 +243,17 @@ To maintain technical accuracy, future documentation should distinguish between 
 | Verified Behaviour | Behaviour confirmed through reproducible testing |
 | Implemented Component | Functionality confirmed in the actual source code |
 
-These classifications should prevent proposed mechanisms from being confused with implemented functionality.
+The current AI Shadow implementation contains code-confirmed experimental functionality, including:
+
+- Historical telemetry reading.
+- Feature preparation for model training and prediction.
+- Random Forest behaviour-policy training.
+- Separate storage of the trained Shadow model.
+- Prediction of historical decision categories.
+- Visual comparison between program decisions and Shadow predictions.
+- Local storage of user feedback.
+
+These capabilities confirm the existence of an initial experimental implementation. They do not establish that all broader research objectives have been implemented or validated.
 
 A documented observation does not, by itself, establish that a proposed analytical mechanism has been implemented or validated.
 
@@ -251,6 +297,8 @@ Its research direction includes:
 - Investigating unexpected behavioural changes.
 - Documenting behavioural evidence and uncertainty.
 
+Its current experimental implementation adds behaviour-policy learning and prediction based on historical AdBuster telemetry and existing program decisions.
+
 The central research question of AI Shadow is:
 
 **"How is the system behaving, how does that behaviour change, and what can be established from the available evidence?"**
@@ -265,7 +313,7 @@ The distinction between these concepts should be maintained at the architectural
 |---|---|---|
 | Primary focus | Events and their context | System and component behaviour |
 | Main subject | Events and event patterns | Operational sequences and state changes |
-| Analytical objective | Contextual interpretation | Behavioural observation and reconstruction |
+| Analytical objective | Contextual interpretation | Behavioural observation, learning and prediction |
 | Main question | What does an event mean? | How is the system behaving? |
 | Response justification | Within its research scope | Not its primary responsibility |
 | Behaviour over time | In relation to event context | In relation to system operation |
@@ -281,12 +329,18 @@ The two research directions may, in principle, use some of the same recorded inf
 
 For example:
 
-- AI Shadow may provide observations about system behaviour and operational sequences.
+- AI Shadow may analyse recorded system behaviour and compare predictions with existing program decisions.
 - CEPA Logic may independently examine the meaning of relevant events and their surrounding context.
 
-Such information exchange is a possible research consideration, not an established technical integration.
+The current Shadow model uses historical CEPA/AUTO decisions as reference labels during training.
 
-No shared decision mechanism, direct architectural dependency or formal communication interface is currently defined.
+This represents a data relationship: the existing program decisions provide examples from which the Shadow model learns.
+
+It does not establish that CEPA Logic and AI Shadow share a decision mechanism or that one controls the other.
+
+Further information exchange between the two research directions remains a possible research consideration, not an established technical integration.
+
+No formal communication interface or permanent architectural dependency is currently defined.
 
 The existence of shared information does not mean that the two concepts must become one system.
 
@@ -308,16 +362,19 @@ Until such evidence exists, architectural independence is the appropriate resear
 
 ## 9. Current Limitations
 
-At the present research stage:
+The current AdBuster 3.0 NEXT codebase contains an initial experimental implementation of AI Shadow. However, several limitations remain:
 
-- AI Shadow is not documented as a completed software component.
-- Its final architecture has not been established.
-- Its internal mechanisms remain under investigation.
-- Its operational responsibilities are defined only at a conceptual level.
-- Its integration interfaces have not been formally defined.
-- Its performance and analytical effectiveness have not been validated.
-- No formal integration with CEPA Logic has been established.
-- No independent operational decision-making capability is claimed.
+- The behaviour-policy model learns from historical telemetry and existing CEPA/AUTO decision labels.
+- The current model uses Random Forest to predict one of four decision categories: HOLD, VOLUME_DOWN, VOLUME_UP or WAIT.
+- The reported training fidelity is calculated on the same samples used during training. It does not establish predictive performance on unseen data.
+- The visual monitoring interface compares the active program decision with the AI Shadow prediction for the latest available telemetry sample.
+- The comparison indicates agreement or difference; it does not independently establish which decision is correct.
+- User feedback is stored locally in a separate database but is not currently used by the demonstrated training process.
+- The broader research objectives, including detailed behavioural sequence reconstruction, comprehensive temporal pattern analysis and systematic deviation analysis, should not be assumed to be fully implemented.
+- The model is stored separately from the live ad detection model.
+- The reviewed Shadow modules do not contain a direct path for issuing TV control commands.
+- The final architecture and broader analytical capabilities have not been independently validated.
+- No formal architectural integration with CEPA Logic has been established, although historical CEPA/AUTO decisions are used as training reference labels.
 - No production-readiness claim is made.
 
 These limitations should remain visible until supported by further development and testing.
@@ -336,29 +393,31 @@ The following questions should guide subsequent work:
 8. How can behavioural analysis remain independent of operational control?
 9. How should AI Shadow maintain its separation from CEPA Logic's contextual event analysis?
 10. Could information exchange between the two concepts provide a measurable technical benefit?
-11. What evidence would justify developing AI Shadow as a separate software component?
+11. How well does the behaviour-policy model perform on telemetry samples not used during training?
+12. Can locally collected user feedback provide a reliable basis for a future evaluation or training process?
+13. What evidence would justify developing AI Shadow as a separate, more extensive software component?
 
 These questions should be addressed progressively rather than resolved through assumptions.
 
 ## 11. Proposed Development Direction
 
-The next stage should concentrate on understanding the concept and establishing its boundaries before expanding implementation.
+The next stage should concentrate on evaluating the existing experimental implementation and establishing its broader research boundaries.
 
-**Stage 1 — Concept Definition**
+**Stage 1 — Implementation Review**
 
-Clarify the intended purpose, research objectives and boundaries of AI Shadow, including its distinction from CEPA Logic.
+Review the existing behaviour-policy model, training process, prediction mechanism, monitoring interface and feedback storage.
 
-**Stage 2 — Architectural Investigation**
+**Stage 2 — Evaluation**
 
-Identify possible internal structures, observation requirements and methods for reconstructing system behaviour.
+Examine prediction quality using data not included in the training process. Investigate agreement and disagreement between program decisions and Shadow predictions.
 
-**Stage 3 — Experimental Evaluation**
+**Stage 3 — Architectural Investigation**
 
-Examine selected hypotheses through controlled and isolated experiments.
+Identify which additional observation, sequence reconstruction and behavioural analysis capabilities would provide a meaningful research benefit.
 
 **Stage 4 — Evidence Collection**
 
-Document operational observations, behavioural sequences, limitations and reproducible results.
+Document operational observations, behavioural comparisons, limitations and reproducible results.
 
 **Stage 5 — Architectural Revision**
 
@@ -380,28 +439,32 @@ All future AI Shadow documentation should follow these principles:
 - Preserve the distinction between AI Behavior Lab, AI Shadow and the wider AdBuster project.
 - Maintain a clear separation between AI Shadow's system behaviour analysis and CEPA Logic's contextual event analysis.
 - Do not introduce overlapping responsibilities without a documented technical justification.
+- Distinguish training results from independent model evaluation.
+- Do not interpret prediction agreement as proof that a decision is correct.
 
-The documentation should evolve alongside the research.
+The documentation should evolve alongside the research and reflect the actual state of the implementation.
 
 ## 13. Conclusion
 
-AI Shadow has progressed beyond an initial architectural concept. The current AdBuster NEXT codebase contains an experimental behaviour-policy model implemented using Random Forest, a separate training process, a prediction mechanism and a dedicated visual monitoring interface.
+AI Shadow has progressed beyond an initial architectural concept. The current AdBuster 3.0 NEXT codebase contains an experimental behaviour-policy model implemented using Random Forest, a separate training process, a prediction mechanism and a dedicated visual monitoring interface.
 
-The implementation allows historical AdBuster telemetry and existing CEPA/AUTO decisions to be used as reference data for learning and behavioural comparison.
+The implementation uses historical AdBuster telemetry and existing CEPA/AUTO decisions as reference data for learning and behavioural comparison.
 
-AI Shadow remains separate from the active TV control logic in the reviewed modules. Its predictions are observational and do not directly issue TV commands.
+The AI Behavior Lab interface presents the active program decision alongside the Shadow prediction, allowing agreement and differences to be examined. User feedback can also be recorded locally for subsequent research.
+
+The reviewed Shadow modules do not contain a direct path for issuing TV control commands. Their predictions remain separate from the active program's operational decisions.
 
 The current implementation should be regarded as an experimental research component rather than a completed or independently validated system.
 
-Further research is required to evaluate prediction quality on unseen data, examine the usefulness of collected user feedback and establish the reliability of behavioural comparisons.
+Further research is required to evaluate prediction quality on unseen data, examine the usefulness of collected user feedback and establish the reliability and scope of behavioural analysis.
 
-The architectural distinction between AI Shadow and CEPA Logic remains fundamental: AI Shadow investigates and predicts system behaviour, while CEPA Logic focuses on contextual interpretation and whether a response is justified.
+The architectural distinction between AI Shadow and CEPA Logic remains fundamental: AI Shadow investigates system behaviour through observation, learning and prediction, while CEPA Logic focuses on contextual event interpretation and whether a response is justified.
 
 ---
 
 **Document Status:** Internal Research Working Draft  
-**Version:** 0.2  
+**Version:** 0.3  
 **Last Updated:** December 2026
 
-*This document records an evolving research direction. It is not an official specification of a completed or production-ready software component.*
+*This document records an evolving research direction and an initial experimental implementation. It is not an official specification of a completed or production-ready software component.*
 
