@@ -1,6 +1,6 @@
 # AI Shadow — Extended Research Directions
 
-**Research Status:** Experimental Research Directions  
+**Research Status:** Experimental Research and Ongoing Investigation  
 **Project:** AdBuster 3.0 NEXT  
 **Research Environment:** AI Behavior Lab  
 **Document Type:** Internal Research Working Draft  
@@ -9,320 +9,399 @@
 
 ---
 
-## 1. Introduction
+## 1. Purpose of This Document
 
-This document extends the research framework established in *AI Shadow — Architecture and Research*.
+This document extends the research framework presented in *AI Shadow — Architecture and Research*.
 
-Its purpose is to identify specific areas of investigation related to observing, reconstructing and analysing system behaviour over time.
+Its purpose is to examine the research context surrounding AI Shadow, identify possible areas for further investigation and distinguish documented information from assumptions that still require verification.
 
-While the main architecture document defines the conceptual position and responsibilities of AI Shadow, this document examines possible research directions in greater detail.
+The document is based on available AdBuster project materials, technical documentation, research notes, LinkedIn publications and the results of an internal document search and synthesis process.
 
-The topics presented here are proposed areas of investigation. They do not represent confirmed or completed software capabilities.
+The available material provides evidence of an ongoing research environment involving AdBuster, CEPA Logic and AI Behavior Lab. However, it does not yet establish a complete technical specification or a verified implementation of AI Shadow.
 
-The research is focused on system behaviour rather than contextual interpretation of events.
+For this reason, the following sections distinguish between:
 
-## 2. Behavioural Trace Reconstruction
+- Information supported by available documentation.
+- Research interpretations derived from that information.
+- Proposed directions requiring further investigation.
 
-### Research Objective
+The objective is to develop the research understanding of AI Shadow without presenting unverified mechanisms as existing functionality.
 
-Investigate methods for reconstructing sequences of system activity from available operational observations.
+## 2. Research Sources and Their Significance
 
-A behavioural trace may represent a series of actions, state changes or component interactions recorded during system operation.
+The initial investigation identified 30 text fragments from 27 sources.
 
-### Research Questions
+The available material included:
 
-- Can individual observations be combined into a coherent operational sequence?
-- How should the order of recorded activities be established?
-- How can missing or incomplete observations be identified?
-- Can relationships between component activities be reconstructed?
-- How should uncertain sequence information be represented?
+- Technical documentation.
+- README files.
+- Internal working drafts.
+- PDF project documentation.
+- LinkedIn research publications.
+- AI Behavior Lab references.
+- AdBuster technical overviews.
 
-### Potential Research Areas
+The source collection included the following particularly relevant materials.
 
-- Timestamp-based sequence reconstruction.
-- Component activity correlation.
-- Detection of incomplete operational traces.
-- Identification of repeated sequences.
-- Reconstruction of state transitions.
+### 2.1 AI Behavior Lab Documentation
 
-### Expected Research Outcome
+The available document titled *AI Behavior Lab* contains a demonstration reference associated with AdBuster PRO.
 
-A documented method for examining how system behaviour develops across a sequence of recorded activities.
+It establishes a documented connection between the AI Behavior Lab name and the AdBuster research environment.
 
-This research does not attempt to interpret the contextual meaning of external events.
+However, the available demonstration page does not provide sufficient technical detail to establish the internal architecture, analytical mechanisms or operational capabilities of AI Shadow.
 
-## 3. Behavioural Deviation Analysis
+Further documentation is therefore required.
 
-### Research Objective
+### 2.2 AdBuster Technical Documentation
 
-Investigate methods for identifying differences between established system behaviour and newly observed behaviour.
+The AdBuster documentation provides the wider technical context in which the research takes place.
 
-A deviation may indicate a change in operational conditions, an unexpected component response or an inconsistency requiring further investigation.
+Relevant materials include:
 
-A deviation should not automatically be classified as an error or failure.
+- AdBuster Engine Technical Overview.
+- AdBuster 2.0 PRO Technical Project Monograph.
+- AdBuster project documentation.
+- README and development materials.
 
-### Research Questions
+These sources can help establish the existing system architecture and distinguish implemented functionality from proposed research concepts.
 
-- How can expected behaviour be established?
-- What constitutes a meaningful deviation?
-- How can isolated variations be distinguished from recurring changes?
-- Can deviations be classified according to their characteristics?
-- What evidence is necessary before a deviation can be considered significant?
+They should not automatically be interpreted as documentation of AI Shadow itself.
 
-### Potential Research Areas
+### 2.3 CEPA Logic Working Materials
 
-- Comparison of operational sequences.
-- Identification of unexpected state transitions.
-- Detection of repeated inconsistencies.
-- Comparison of component response patterns.
-- Documentation of deviations and their frequency.
+The working document *From Detection Flags to Decisions: Reading the AdBuster PRO Logs* examines experimental observations and the relationship between machine-learning detection and CEPA Logic.
 
-### Expected Research Outcome
+It provides an important example of research into how information moves through different analytical and decision-related stages.
 
-A research framework for identifying and documenting differences in system behaviour without automatically assigning a cause or operational meaning.
+The document describes an experimental dataset containing 60,495 recorded observations across 22 data fields, collected between 25 and 27 October 2026.
 
-## 4. Temporal Behaviour Analysis
+Its subject is the examination of recorded information and the relationship between detection and subsequent processing.
 
-### Research Objective
+This material is relevant to understanding the wider research environment, but its findings should not be attributed to AI Shadow.
 
-Examine how system behaviour changes over time.
+### 2.4 Research Publications and Working Notes
 
-The research should investigate whether timing, sequence duration and recurring intervals provide useful information about system operation.
+The LinkedIn material titled *Behind the Research — What Happens Before Anything Gets Published* describes the existence of a wider collection of observations, questions, experiments, unsuccessful approaches, design decisions and technical notes.
 
-### Research Questions
+This provides useful context for understanding the research process.
 
-- How do component behaviours change over time?
-- Can recurring timing patterns be identified?
-- How should delays between operational activities be measured?
-- Can changes in response timing indicate behavioural differences?
-- How can temporary variations be distinguished from persistent changes?
+It also supports the need to preserve the distinction between unpublished working material, experimental results and established technical documentation.
 
-### Potential Research Areas
+## 3. Research Interpretation of AI Behavior Lab
 
-- Time-based behavioural sequences.
-- Response interval analysis.
-- Repeated activity intervals.
-- Changes in operational timing.
-- Short-term and long-term behavioural variations.
+AI Behavior Lab should be understood as a research and development environment rather than as the name of a single completed software component.
 
-### Expected Research Outcome
+Within this environment, different research concepts may be investigated independently.
 
-A documented approach to analysing temporal characteristics of system behaviour.
+AI Shadow is one of the concepts requiring further architectural and technical clarification.
 
-## 5. System State Observation
+The available source material establishes a thematic connection between AI Behavior Lab and AdBuster PRO, but does not yet provide enough evidence to define every relationship between the laboratory, AI Shadow and the wider project.
 
-### Research Objective
+The following distinction is therefore maintained:
 
-Investigate how the operational states of individual components can be observed and represented.
+| Element | Research Position |
+|---|---|
+| AdBuster | The wider software development project |
+| AdBuster PRO | Private experimental and research development environment |
+| AI Behavior Lab | Research and development environment |
+| AI Shadow | Experimental research concept under investigation |
+| CEPA Logic | Separate research concept focused on contextual event analysis |
 
-System behaviour may involve transitions between different operational states. Understanding these transitions may help reconstruct the development of system activity.
+These descriptions define the current research framework. They do not establish undocumented technical dependencies.
 
-### Research Questions
+## 4. Potential Research Significance of AI Shadow
 
-- Which component states can be reliably observed?
-- How should state transitions be recorded?
-- Can inconsistent state information be identified?
-- How should unknown or unconfirmed states be represented?
-- What information is required to reconstruct a component's operational history?
+The available materials justify further investigation into how AI Shadow could contribute to understanding system behaviour.
 
-### Potential Research Areas
+At this stage, its potential value should be examined through research questions rather than assumed capabilities.
 
-- Component state recording.
-- State transition sequences.
-- State consistency examination.
-- Unknown-state identification.
-- Operational state history.
+The following areas represent proposed directions.
 
-### Expected Research Outcome
+### 4.1 System Behaviour Observation
 
-A proposed method for documenting component states and examining changes in their operational behaviour.
+Investigate what information is necessary to understand the behaviour of individual system components.
 
-## 6. Expected vs Observed Behaviour
+Questions include:
 
-### Research Objective
+- What operational information is available?
+- Which component activities can be observed?
+- What information is missing?
+- How can observations be distinguished from assumptions?
 
-Investigate methods for comparing expected system behaviour with actual recorded observations.
+The purpose is to establish a reliable basis for subsequent behavioural analysis.
 
-The purpose is to establish whether a system operates consistently with a defined operational reference.
+### 4.2 Behavioural Sequence Reconstruction
 
-### Research Questions
+Investigate whether recorded observations can be organised into meaningful operational sequences.
 
-- How should expected behaviour be documented?
-- What constitutes a reliable reference for comparison?
-- How can differences between expected and observed behaviour be represented?
-- How should incomplete evidence influence conclusions?
-- Can repeated comparisons reveal persistent inconsistencies?
+Questions include:
 
-### Potential Research Areas
+- Can the order of component activities be reconstructed?
+- Can changes in operational states be identified?
+- How should incomplete sequences be represented?
+- What evidence is necessary to establish relationships between activities?
 
-- Behavioural reference definitions.
-- Expected sequence descriptions.
-- Observed sequence comparison.
-- Identification of mismatched states.
-- Documentation of comparison results.
+This direction concerns the reconstruction of system operation rather than contextual interpretation of external events.
 
-### Expected Research Outcome
+### 4.3 Behavioural Change Investigation
 
-A research method for comparing system behaviour against explicitly defined expectations.
+Examine how system behaviour may change during repeated operation or under different experimental conditions.
 
-## 7. Behavioural Evidence and Uncertainty
+Questions include:
 
-### Research Objective
+- Does a component behave consistently across repeated tests?
+- Are changes temporary or persistent?
+- Can recurring variations be identified?
+- What evidence is necessary to distinguish a meaningful change from normal variation?
 
-Investigate how observations, reconstructed sequences and analytical conclusions can be supported by traceable evidence.
+### 4.4 Evidence-Based Behavioural Analysis
 
-An important part of behavioural analysis is distinguishing what has been directly observed from what has been inferred.
+Investigate how conclusions about system behaviour can be supported by traceable observations.
 
-### Research Questions
+Questions include:
 
-- Which observations provide reliable evidence?
-- How should incomplete records be handled?
-- How can assumptions be separated from measured information?
-- How should uncertainty be documented?
-- What is necessary to make an experiment reproducible?
+- Which conclusions are directly supported by recorded information?
+- Which conclusions depend on interpretation?
+- How should incomplete evidence be documented?
+- How can research results be reproduced?
 
-### Potential Research Areas
+This direction is particularly important for preventing experimental assumptions from becoming undocumented technical claims.
 
-- Observation traceability.
-- Evidence classification.
-- Confidence and uncertainty documentation.
-- Source identification.
-- Reproducibility of experiments.
-- Separation of observation and interpretation.
+## 5. Relationship Between AI Shadow and Existing AdBuster Research
 
-### Expected Research Outcome
+AI Shadow should be investigated in the context of existing AdBuster research without automatically inheriting the responsibilities of existing components.
 
-A framework for documenting the evidence behind behavioural observations and research conclusions.
+The AdBuster materials provide information about audio analysis, detection mechanisms, system behaviour and experimental decision processes.
 
-## 8. Behavioural Pattern Consistency
+These materials may provide useful technical context for future AI Shadow research.
 
-### Research Objective
+However, the existence of a particular function in AdBuster does not prove that AI Shadow implements or controls that function.
 
-Examine whether recurring system behaviours remain consistent across different operational conditions.
+Further investigation should establish:
 
-The research should determine whether repeated patterns represent stable system behaviour or whether they change under different conditions.
+- Which existing AdBuster components produce information potentially relevant to AI Shadow.
+- Which information can be observed without changing existing system behaviour.
+- Whether behavioural analysis requires additional instrumentation.
+- How experimental observations can be separated from operational commands.
+- Whether a separate analytical component would provide measurable benefits.
 
-### Research Questions
+Any proposed connection must be supported by technical evidence.
 
-- How consistently does a component repeat a known operational sequence?
-- Which variations are normal?
-- How can persistent changes be distinguished from temporary fluctuations?
-- Can recurring inconsistencies be identified?
-- What evidence is needed to establish behavioural consistency?
+## 6. Relationship With CEPA Logic
 
-### Potential Research Areas
+AI Shadow and CEPA Logic should retain separate research responsibilities.
 
-- Repeated sequence comparison.
-- Component behaviour consistency.
-- Operational variation analysis.
-- Recurring deviation identification.
-- Comparison across separate experiments.
+Their relationship should be understood through the distinction between system behaviour analysis and contextual event analysis.
 
-### Expected Research Outcome
+### 6.1 AI Shadow
 
-A documented method for examining consistency and variation in system behaviour.
+The proposed research focus of AI Shadow is:
 
-## 9. Research Boundaries and Separation From CEPA Logic
+- System and component behaviour.
+- Operational sequences.
+- Changes in system states.
+- Behavioural consistency and variation.
+- Evidence supporting observations about system operation.
 
-AI Shadow and CEPA Logic address different analytical problems.
+Its central research question is:
 
-This distinction must remain clear throughout further research.
+**How does the system behave, and what can be established from its observed behaviour?**
 
-**AI Shadow investigates:**
+### 6.2 CEPA Logic
 
-- How a system behaves.
-- How component states change.
-- How operational sequences develop.
-- Whether observed behaviour differs from expected behaviour.
-- What evidence supports a behavioural observation.
+CEPA Logic (Contextual Event Pattern Analysis) investigates:
 
-**CEPA Logic investigates:**
-
-- What an event means within its context.
-- How event patterns relate to contextual information.
-- Which contextual conditions influence event interpretation.
+- Events and event patterns.
+- Contextual information.
+- The significance of events.
+- Relationships between events and their context.
 - Whether a possible system response is justified.
 
-AI Shadow should not independently assume responsibility for contextual event interpretation or response justification.
+Its central research question is:
 
-CEPA Logic should not automatically be treated as responsible for reconstructing system-wide operational behaviour.
+**What does an event mean in its context, and is a response justified?**
 
-Both concepts may potentially use some of the same recorded information, but shared information does not establish shared analytical responsibilities or a formal integration.
+### 6.3 Maintaining the Boundary
 
-## 10. Experimental Evaluation
+The distinction is important because system behaviour and event meaning are different analytical subjects.
 
-Each research direction should be evaluated through controlled experiments where suitable data and test conditions are available.
+AI Shadow should not duplicate CEPA Logic's contextual interpretation or response justification.
 
-A proposed evaluation process includes:
+CEPA Logic should not automatically be assigned responsibility for reconstructing system-wide operational behaviour.
 
-1. Define a specific behavioural research question.
-2. Identify the system or component under examination.
-3. Establish what information can be observed.
-4. Record the relevant operational behaviour.
-5. Analyse the collected observations.
-6. Compare results with the defined research expectation.
-7. Document limitations and uncertainty.
-8. Repeat the experiment where necessary.
-9. Record whether the hypothesis is supported, rejected or remains inconclusive.
+Some recorded information may be relevant to both research directions, but this does not establish a shared analytical mechanism or formal integration.
 
-Experimental results should be documented separately from proposed architectural mechanisms.
+## 7. Research Opportunities Emerging From the Existing Material
 
-No general capability should be claimed solely on the basis of an isolated successful experiment.
+The current documentation suggests several opportunities for further investigation.
 
-## 11. Research Priorities
+These are proposed research opportunities, not confirmed AI Shadow capabilities.
 
-The following order is proposed for initial investigation:
+### 7.1 Connecting Observations With System Behaviour
 
-| Priority | Research Direction | Main Purpose |
-|---|---|---|
-| 1 | Behavioural Trace Reconstruction | Understand operational sequences |
-| 2 | System State Observation | Examine component states and transitions |
-| 3 | Expected vs Observed Behaviour | Establish a basis for comparison |
-| 4 | Behavioural Deviation Analysis | Identify differences in system operation |
-| 5 | Temporal Behaviour Analysis | Examine changes over time |
-| 6 | Behavioural Evidence and Uncertainty | Improve traceability and reliability |
-| 7 | Behavioural Pattern Consistency | Examine recurring behaviour |
+Investigate whether existing AdBuster observations can provide sufficient information to reconstruct component behaviour.
 
-This is a proposed research order, not a confirmed development roadmap.
+The research should identify which information is already available and which additional observations would be necessary.
 
-The priorities may change as evidence is collected.
+### 7.2 Distinguishing Detection From Interpretation
 
-## 12. Current Research Limitations
+Examine how a recorded detection signal differs from a conclusion about system behaviour.
 
-The research directions described in this document remain conceptual.
+A detection result, an observed operational change and an interpretation of an event should not be treated as interchangeable.
 
-At present, this document does not establish that:
+This distinction is important when examining the relationship between AdBuster, AI Shadow and CEPA Logic.
 
-- All listed analytical mechanisms have been implemented.
-- Behavioural reconstruction has been technically validated.
-- Reliable deviation classification has been achieved.
-- System-wide state observation is available.
-- Temporal analysis produces verified results.
-- AI Shadow has a completed independent architecture.
-- AI Shadow is formally integrated with CEPA Logic.
+### 7.3 Establishing Behavioural Evidence
 
-Further investigation and experimental evidence are required before such capabilities can be claimed.
+Investigate how recorded information can support claims about operational behaviour.
 
-## 13. Conclusion
+Potential requirements include:
 
-The research directions presented in this document provide a more detailed framework for investigating AI Shadow.
+- Identifiable observation sources.
+- Consistent timestamps.
+- Clear separation between measured and inferred information.
+- Reproducible experiments.
+- Documented limitations.
 
-They focus on understanding system operation through behavioural observation, sequence reconstruction, state analysis, temporal examination and evidence-based comparison.
+### 7.4 Understanding Relationships Between Components
 
-The central objective is to establish what can be reliably determined about system behaviour from available observations.
+Examine whether information about multiple components can be compared to identify operational relationships.
 
-AI Shadow remains separate from CEPA Logic in its analytical purpose.
+Any apparent relationship should be treated as an observation requiring verification rather than immediate proof of causation.
 
-While CEPA Logic investigates the meaning of events within their context and the justification of possible responses, AI Shadow investigates how a system behaves and how that behaviour changes over time.
+### 7.5 Preserving the Research History
 
-Further development should be guided by experiments, reproducible observations and clearly documented evidence.
+The existing collection of working drafts, technical notes and experimental materials provides an opportunity to document how the concept develops.
 
-The research directions should evolve as technical understanding improves.
+Future research should preserve:
+
+- Original research questions.
+- Experimental assumptions.
+- Changes in architectural thinking.
+- Successful and unsuccessful approaches.
+- Evidence supporting revised conclusions.
+
+This can help maintain continuity between early research and later technical implementation.
+
+## 8. Proposed Research and Validation Process
+
+Further investigation should follow a controlled and evidence-based process.
+
+A proposed sequence is:
+
+1. Identify a specific question concerning system behaviour.
+2. Locate relevant existing AdBuster documentation or experimental data.
+3. Establish what information is actually available.
+4. Identify missing observations or technical requirements.
+5. Define an isolated experiment where appropriate.
+6. Record the observed results.
+7. Compare observations with the original hypothesis.
+8. Document uncertainty and alternative explanations.
+9. Determine whether the research question has been answered.
+10. Update the documentation according to the evidence.
+
+Research conclusions should be classified as:
+
+| Classification | Meaning |
+|---|---|
+| Documented | Present in an identifiable project source |
+| Observed | Recorded during an experiment |
+| Supported | Consistent with available evidence |
+| Proposed | Suggested for future investigation |
+| Unverified | Requires additional evidence |
+| Rejected | Not supported by the investigation |
+
+This classification should be used consistently in future AI Shadow research.
+
+## 9. Limitations of the Current Research Synthesis
+
+The initial document search and synthesis identified relevant material, but its methodology has important limitations.
+
+The search used deterministic rule-based synthesis without an additional language model.
+
+It identified 30 fragments from 27 sources.
+
+The results provide a useful starting point for locating relevant material, but they do not constitute a complete technical analysis.
+
+In particular:
+
+- Shared terminology does not prove that two documents describe the same mechanism.
+- Similar document names do not establish that their contents are identical.
+- A thematic relationship does not establish an architectural dependency.
+- The search did not automatically resolve contradictions.
+- The presence of a topic in a source does not establish that the corresponding functionality exists in software.
+- Results depend on the documents imported into the research environment and their current versions.
+
+The identified relationships therefore require examination of the original documents.
+
+The current synthesis should be treated as a research navigation aid rather than final technical verification.
+
+## 10. Outstanding Research Questions
+
+The following questions remain open:
+
+1. What is the precise intended technical role of AI Shadow?
+2. Which AI Shadow mechanisms have already been experimentally investigated?
+3. Which existing AdBuster data sources could support its research?
+4. What information is necessary to reconstruct system behaviour?
+5. Does AI Shadow require separate observation or recording mechanisms?
+6. How should observed behaviour be distinguished from inferred behaviour?
+7. What technical boundaries should separate AI Shadow from existing AdBuster components?
+8. What information, if any, could be exchanged with CEPA Logic without duplicating responsibilities?
+9. Which experiments would provide the strongest evidence for the concept?
+10. What would justify developing AI Shadow as an independent software component?
+
+These questions require examination of source documentation, actual implementations and experimental results.
+
+## 11. Proposed Next Research Steps
+
+The next stage should concentrate on improving the evidence base.
+
+**Step 1 — Source Verification**
+
+Examine the original AI Behavior Lab materials and identify any additional documentation specifically describing AI Shadow.
+
+**Step 2 — Technical Mapping**
+
+Compare relevant AdBuster documentation with the actual available implementation to establish which mechanisms exist and which remain conceptual.
+
+**Step 3 — Research Gap Identification**
+
+Identify the information and technical mechanisms that are still missing.
+
+**Step 4 — Controlled Experiments**
+
+Define experiments that can test specific AI Shadow research hypotheses.
+
+**Step 5 — Documentation Update**
+
+Record verified findings separately from proposed mechanisms and unresolved questions.
+
+Progress should depend on evidence rather than assumptions or predetermined completion dates.
+
+## 12. Conclusion
+
+The available AdBuster research materials provide a starting point for examining AI Shadow within the wider AI Behavior Lab environment.
+
+They demonstrate the existence of technical documentation, experimental work, research notes and investigations into system behaviour and decision-related processes.
+
+However, the current source collection does not yet establish a complete technical description of AI Shadow or verify all of its potential capabilities.
+
+The next research priority should therefore be to identify the precise role of AI Shadow, examine the available technical evidence and determine which additional experiments are necessary.
+
+Its research responsibilities should remain distinct from CEPA Logic.
+
+AI Shadow concerns the investigation of system behaviour, while CEPA Logic concerns contextual event analysis and the justification of possible responses.
+
+Maintaining this distinction will help prevent overlapping responsibilities and support a clearer research architecture.
+
+The value of AI Shadow should ultimately be established through documented experiments, reproducible observations and technically verified results.
 
 ---
 
 **Document Status:** Internal Research Working Draft  
-**Version:** 0.1  
+**Version:** 0.2  
 **Last Updated:** December 2026
 
-*This document describes proposed research directions. It does not represent a completed architecture, validated implementation or production-ready software specification.*
+*This document presents research interpretations and proposed directions based on currently available project materials. It does not claim that unverified AI Shadow mechanisms have been implemented or validated.*
