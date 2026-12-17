@@ -17,7 +17,7 @@
 
 AI Shadow is an experimental behaviour-policy research component within AdBuster 3.0 NEXT.
 
-Its initial implementation uses a RandomForest model to analyse historical system telemetry and predict behaviour using existing CEPA/AUTO decisions as training labels.
+Its current implementation uses a RandomForest model to analyse historical system telemetry and predict behaviour using existing CEPA/AUTO decisions as training labels.
 
 AI Shadow is separate from CEPA Logic. It investigates learned behavioural patterns, while CEPA Logic focuses on contextual event analysis and interpretation.
 
@@ -30,9 +30,13 @@ AI Shadow does not control television operations or replace existing AdBuster de
 
 ## Current Status
 
-An initial experimental implementation exists. Prediction accuracy, generalisation and practical applications remain subjects of ongoing research.
+AI Shadow has a working experimental implementation within AdBuster 3.0 NEXT.
 
-AI Shadow is not a production-ready system.
+The prototype analyses historical system telemetry and generates its own behavioural predictions and decisions. Its outputs can be observed and compared with the existing AdBuster decision mechanisms.
+
+Prediction accuracy, generalisation and practical applications remain subjects of ongoing research.
+
+AI Shadow is an operational research prototype, not a production-ready system.
 
 ---
 
