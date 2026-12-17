@@ -156,6 +156,62 @@ li {
     color: #57606a;
 }
 
+/* Markdown tables */
+
+#articleContent .table-wrapper {
+    width: 100%;
+    margin: 24px 0;
+    overflow-x: auto;
+    border: 1px solid #d1d9e0;
+    border-radius: 6px;
+}
+
+#articleContent table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+#articleContent th,
+#articleContent td {
+    padding: 11px 12px;
+    border: 1px solid #d1d9e0;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+#articleContent th {
+    background: #f6f8fa;
+    color: #24292f;
+    font-weight: 600;
+}
+
+#articleContent td:first-child,
+#articleContent th:first-child {
+    width: 24%;
+    font-weight: 600;
+}
+
+#articleContent td:nth-child(2),
+#articleContent th:nth-child(2),
+#articleContent td:nth-child(3),
+#articleContent th:nth-child(3) {
+    width: 38%;
+}
+
+#articleContent tbody tr:nth-child(even) {
+    background: #f6f8fa;
+}
+
+#articleContent tbody tr:hover {
+    background: #eef4fa;
+}
+
 .back-button {
     display: inline-block;
     margin: 0 0 20px;
@@ -191,6 +247,20 @@ li {
     #articleContent img {
         max-width: 100%;
         max-height: 500px;
+    }
+
+    #articleContent .table-wrapper {
+        margin: 20px 0;
+    }
+
+    #articleContent table {
+        min-width: 680px;
+        font-size: 13px;
+    }
+
+    #articleContent th,
+    #articleContent td {
+        padding: 9px 10px;
     }
 }
 </style>
@@ -331,6 +401,25 @@ function showMainPage() {
     window.scrollTo(0, 0);
 }
 
+function prepareTables() {
+    const tables = articleContent.querySelectorAll("table");
+
+    tables.forEach(table => {
+        if (table.parentElement.classList.contains("table-wrapper")) {
+            return;
+        }
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "table-wrapper";
+        wrapper.setAttribute("role", "region");
+        wrapper.setAttribute("aria-label", "Scrollable table");
+        wrapper.setAttribute("tabindex", "0");
+
+        table.parentNode.insertBefore(wrapper, table);
+        wrapper.appendChild(table);
+    });
+}
+
 async function openArticle(event, file, updateHistory = true) {
 
     if (event) {
@@ -389,6 +478,9 @@ async function openArticle(event, file, updateHistory = true) {
 
         // Render Markdown inside the built-in article reader.
         articleContent.innerHTML = marked.parse(markdown);
+
+        // Prepare responsive Markdown tables.
+        prepareTables();
 
         // Resolve images relative to the Markdown document.
         articleContent.querySelectorAll("img[src]").forEach(img => {
