@@ -69,6 +69,8 @@ These files store application settings, IR command mappings, and machine learnin
 
 <br>
 
+[← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
+
 [← Back to AdBuster PRO Repository](https://github.com/AdBusterOfficial/Adbuster--WinApp)
 
 ---
