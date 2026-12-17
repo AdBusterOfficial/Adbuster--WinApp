@@ -93,8 +93,8 @@ Repository: <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/m
 </p>
 
 <p align="center">
-  <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/ZIP_CONTENTS.md">
-    📦 Explore the AdBuster PRO package contents
+  <a href="https://adbusterofficial.github.io/Adbuster--WinApp/zip-contents.html">
+    📦 ZIP Contents
   </a>
 </p>
 
