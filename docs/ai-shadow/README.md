@@ -25,8 +25,8 @@ AI Shadow does not control television operations or replace existing AdBuster de
 
 ## Research Documentation
 
-- [Architecture and Research](./AI_Shadow_Architecture.md)
-- [Extended Research Directions](./AI_Shadow_Extended_Research_Directions.md)
+- [Architecture and Research](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/docs/ai-shadow/AI_Shadow_Architecture.md)
+- [Extended Research Directions](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/docs/ai-shadow/AI_Shadow_Extended_Research_Directions.md)
 
 ## Current Status
 
