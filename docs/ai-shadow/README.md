@@ -39,6 +39,3 @@ AI Shadow is not a production-ready system.
 **Document Version:** 0.2  
 **Status:** Internal Research Documentation  
 **Last Updated:** December 2026
-AI Shadow is separate from CEPA Logic. It investigates learned behavioural patterns, while CEPA Logic focuses on contextual event analysis and interpretation.
-
-AI Shadow does not control television operations or replace existing AdBuster decision mechanisms.
