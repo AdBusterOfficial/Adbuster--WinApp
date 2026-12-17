@@ -1,3 +1,4 @@
+
 # AI Shadow — Extended Research Directions
 
 **Research Status:** Experimental Implementation and Ongoing Research  
@@ -242,6 +243,53 @@ Further investigation should establish:
 The current implementation remains separate from the active detection model and operational control mechanisms.
 
 Any proposed connection must be supported by technical evidence.
+
+### 5.1 AI Shadow Implementation Files and Data Sources
+
+The current experimental implementation of AI Shadow is supported by identifiable Python modules, a machine-learning resources directory and a historical telemetry database within AdBuster 3.0 NEXT.
+
+The following files and resources form part of the implementation:
+
+| File or Directory | Research and Technical Role |
+|---|---|
+| `behavior_policy.py` | Contains the experimental behaviour-policy implementation, including the RandomForest classifier and the `predict_shadow()` prediction mechanism. |
+| `train_behavior_shadow.py` | Provides the separate training process responsible for training the experimental behaviour model. |
+| `behavior_lab.py` | Provides the visual AI Behavior Lab monitoring interface used to observe and compare active program decisions with AI Shadow predictions. |
+| `telemetry.py` | Contains telemetry-related functionality within the wider AdBuster environment. |
+| `ML/` | Directory containing machine-learning-related resources used by the project. |
+| `data/session.sqlite3` | Historical session database used as a telemetry data source for AI Shadow research and model training. |
+
+These files and resources have distinct responsibilities within the experimental research environment.
+
+**Historical telemetry — `data/session.sqlite3`**
+
+Provides recorded session information used as a historical data source. The current implementation reads this database in read-only mode.
+
+**Training process — `train_behavior_shadow.py`**
+
+Provides the separate training process through which the experimental RandomForest behaviour-policy model is trained using historical information and existing CEPA/AUTO decisions as teacher-derived labels.
+
+**Behaviour-policy implementation — `behavior_policy.py`**
+
+Contains the model implementation and the `predict_shadow()` mechanism. The prediction mechanism returns a predicted action and associated probabilities.
+
+**Research monitoring — `behavior_lab.py`**
+
+Provides the visual environment for observing AI Shadow predictions alongside the corresponding active program decisions. It allows differences and agreement between the two to be examined.
+
+**Telemetry infrastructure — `telemetry.py`**
+
+Forms part of the wider AdBuster telemetry functionality supporting the collection and handling of system information.
+
+**Machine-learning resources — `ML/`**
+
+Contains machine-learning-related project resources associated with the experimental implementation.
+
+Together, these components provide the technical foundation for the current AI Shadow research workflow.
+
+The distinction between the historical telemetry database and other AdBuster research databases must be maintained. The presence of separate CEPA-related databases within the wider project does not establish that AI Shadow directly uses them.
+
+The implementation should therefore be described through its identified files and data sources rather than through assumed dependencies on other research components.
 
 ## 6. Relationship With CEPA Logic
 
@@ -518,7 +566,7 @@ The broader research directions presented in this document remain open areas of 
 ---
 
 **Document Status:** Internal Research Working Draft  
-**Version:** 0.3  
+**Version:** 0.4  
 **Last Updated:** December 2026
 
 *This document presents research interpretations, experimentally implemented mechanisms and proposed directions based on available project materials and source-code examination. It distinguishes existing experimental functionality from broader research objectives that have not yet been independently validated.*
