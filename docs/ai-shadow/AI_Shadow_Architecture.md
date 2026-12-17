@@ -385,21 +385,17 @@ The documentation should evolve alongside the research.
 
 ## 13. Conclusion
 
-AI Shadow represents an emerging research direction within AdBuster 3.0 NEXT.
+AI Shadow has progressed beyond an initial architectural concept. The current AdBuster NEXT codebase contains an experimental behaviour-policy model implemented using Random Forest, a separate training process, a prediction mechanism and a dedicated visual monitoring interface.
 
-Its primary research focus is the observation, reconstruction and analysis of system and component behaviour over time.
+The implementation allows historical AdBuster telemetry and existing CEPA/AUTO decisions to be used as reference data for learning and behavioural comparison.
 
-Its purpose is to investigate how operational sequences develop, how system states change, how recurring behavioural patterns can be identified and what can be established from available evidence.
+AI Shadow remains separate from the active TV control logic in the reviewed modules. Its predictions are observational and do not directly issue TV commands.
 
-CEPA Logic represents a separate research direction focused on event patterns, contextual interpretation and the justification of possible responses.
+The current implementation should be regarded as an experimental research component rather than a completed or independently validated system.
 
-Although both concepts may potentially use some of the same information, they address different analytical questions and should maintain separate responsibilities.
+Further research is required to evaluate prediction quality on unseen data, examine the usefulness of collected user feedback and establish the reliability of behavioural comparisons.
 
-The relationship between them may be investigated in the future, but no direct integration or architectural dependency should be assumed.
-
-At this stage, the priority is not to define a finished component, but to understand the problem, examine possible approaches and establish a reliable foundation for future development.
-
-The architecture should emerge from research and experimental evidence rather than precede it.
+The architectural distinction between AI Shadow and CEPA Logic remains fundamental: AI Shadow investigates and predicts system behaviour, while CEPA Logic focuses on contextual interpretation and whether a response is justified.
 
 ---
 
