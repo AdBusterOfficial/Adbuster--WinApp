@@ -48,8 +48,6 @@ For readers of earlier documentation versions, the current implementation status
 
 [AI Shadow — Documentation Update](./AI_Shadow_Documentation_Update.md)
 
----
-
 **Document Version:** 0.2  
 **Status:** Internal Research Documentation  
 **Last Updated:** December 2026
