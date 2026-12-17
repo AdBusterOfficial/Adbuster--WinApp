@@ -298,7 +298,7 @@ AI Shadow is an experimental behaviour-policy research component within AdBuster
 </p>
 
 <p>
-Its initial implementation uses a RandomForest model to analyse historical system telemetry and predict behaviour using existing CEPA/AUTO decisions as training labels.
+Its current implementation uses a RandomForest model to analyse historical system telemetry and predict behaviour using existing CEPA/AUTO decisions as training labels.
 </p>
 
 <p>
@@ -329,11 +329,38 @@ AI Shadow does not control television operations or replace existing AdBuster de
 <h2>Current Status</h2>
 
 <p>
-An initial experimental implementation exists. Prediction accuracy, generalisation and practical applications remain subjects of ongoing research.
+AI Shadow has a working experimental implementation within AdBuster 3.0 NEXT.
 </p>
 
 <p>
-AI Shadow is not a production-ready system.
+The prototype analyses historical system telemetry and generates its own behavioural predictions and decisions. Its outputs can be observed and compared with the existing AdBuster decision mechanisms.
+</p>
+
+<p>
+Prediction accuracy, generalisation and practical applications remain subjects of ongoing research.
+</p>
+
+<p>
+AI Shadow is an operational research prototype, not a production-ready system.
+</p>
+
+<hr>
+
+<h3>Documentation Update</h3>
+
+<p>
+AI Shadow has progressed from architectural research to a working experimental implementation.
+</p>
+
+<p>
+For readers of earlier documentation versions, the current implementation status and development progress are explained in the following update:
+</p>
+
+<p>
+<a href="./AI_Shadow_Documentation_Update.md"
+   onclick="openArticle(event, './AI_Shadow_Documentation_Update.md')">
+    AI Shadow — Documentation Update
+</a>
 </p>
 
 <hr>
@@ -369,7 +396,8 @@ const backButton = document.getElementById("back-button");
 
 const allowedArticles = [
     "AI_Shadow_Architecture.md",
-    "AI_Shadow_Extended_Research_Directions.md"
+    "AI_Shadow_Extended_Research_Directions.md",
+    "AI_Shadow_Documentation_Update.md"
 ];
 
 function getArticleFromHash() {
