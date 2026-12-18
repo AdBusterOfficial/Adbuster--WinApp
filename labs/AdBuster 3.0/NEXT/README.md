@@ -1,8 +1,4 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/header.png">
-</p>
 
-<br>
 
 ![AdBuster 3.0 NEXT](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/AdBuster%203.0/NEXT/AdBuster%203.0%20NEXT.png)
 
