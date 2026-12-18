@@ -11,6 +11,7 @@
 
 - [Telemetry and AI Shadow Research Notes](?doc=Telemetry_and_AI_Shadow_Research_Notes.md)
 - [Consolidated System Review](?doc=AdBuster_3.0_NEXT_Consolidated_System_Review.md)
+- [AdBuster 3.0 → NEXT — Evolution and Development Comparison](?doc=AdBuster_3.0_vs_NEXT_Comparison.md)
 
 ---
 
