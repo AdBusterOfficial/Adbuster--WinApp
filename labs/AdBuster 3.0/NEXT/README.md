@@ -10,10 +10,14 @@ See [AdBuster 3.0 Prototype Notes](https://adbusterofficial.github.io/Adbuster--
 
 ### Technical Documentation & Research
 
-For a deeper look at the current AdBuster 3.0 NEXT implementation and ongoing research, see:
+For a deeper look at the current AdBuster 3.0 NEXT implementation and ongoing research, visit the documentation portal:
 
-- **[Consolidated System Review](docs/AdBuster_3.0_NEXT_Consolidated_System_Review.md)** — technical review of the NEXT architecture, implementation, components and current system status.
-- **[Telemetry and AI Shadow Research Notes](docs/Telemetry_and_AI_Shadow_Research_Notes.md)** — research notes covering telemetry, CEPA integration, AI Shadow and behavioural analysis.
+**[Browse NEXT Documentation](https://adbusterofficial.github.io/Adbuster--WinApp/labs/AdBuster%203.0/NEXT/docs/)**
+
+The documentation portal includes:
+
+- **Consolidated System Review** — technical review of the NEXT architecture, implementation, components and current system status.
+- **Telemetry and AI Shadow Research Notes** — research notes covering telemetry, CEPA integration, AI Shadow and behavioural analysis.
 
 ## Quick start
 
