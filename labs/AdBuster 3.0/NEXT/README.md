@@ -160,6 +160,8 @@ AdBuster 3.0 (NEXT) is an experimental research prototype currently focused on b
 
 <br>
 
+← [Go to Newsletter](https://adbusterofficial.github.io/Adbuster--WinApp/newsletter/)
+
 ← [Go to CEPA Logic Wiki](https://adbusterofficial.github.io/Adbuster--WinApp/wiki/)
 
 ← [Go to AdBuster PRO Repository](https://github.com/AdBusterOfficial/Adbuster--WinApp)
