@@ -23,6 +23,7 @@ The documentation portal includes:
 
 - **Consolidated System Review** — technical review of the NEXT architecture, implementation, components and current system status.
 - **Telemetry and AI Shadow Research Notes** — research notes covering telemetry, CEPA integration, AI Shadow and behavioural analysis.
+- **AdBuster 3.0 vs NEXT — Evolution and Development Comparison** — comparison of the original hybrid prototype and the NEXT experimental development build.
 
 ---
 
