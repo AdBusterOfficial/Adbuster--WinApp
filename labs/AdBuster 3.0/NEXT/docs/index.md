@@ -1,9 +1,9 @@
 # AdBuster 3.0 NEXT — Documentation
 
-1. [AdBuster--WinApp](../../../../)
-2. [labs](../../../)
-3. [AdBuster 3.0](../../)
-4. [NEXT](../)
+1. [AdBuster--WinApp](https://adbusterofficial.github.io/Adbuster--WinApp/)
+2. [labs](https://adbusterofficial.github.io/Adbuster--WinApp/labs/)
+3. [AdBuster 3.0](https://adbusterofficial.github.io/Adbuster--WinApp/labs/AdBuster%203.0/)
+4. [NEXT](https://adbusterofficial.github.io/Adbuster--WinApp/labs/AdBuster%203.0/NEXT/)
 5. **docs**
 
 ## Documentation Files
