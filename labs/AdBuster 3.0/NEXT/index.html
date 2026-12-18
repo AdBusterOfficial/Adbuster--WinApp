@@ -17,7 +17,7 @@ body {
     margin: 0;
     padding: 0;
     background: #ffffff;
-    color: #1f2328;
+    color: #24292f;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
                  Helvetica, Arial, sans-serif;
     line-height: 1.65;
@@ -37,34 +37,53 @@ body {
 }
 
 .container {
-    max-width: 1000px;
-    margin: 35px auto;
-    padding: 35px 45px;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px 45px 50px;
 }
 
 #content {
+    max-width: 950px;
+    margin: 0 auto;
     overflow-wrap: break-word;
 }
 
 #content h1 {
     font-size: 2em;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #d1d9e0;
+    line-height: 1.3;
+    margin: 0 0 25px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #d8dee4;
 }
 
 #content h2 {
-    margin-top: 38px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #d1d9e0;
-    font-size: 1.5em;
+    font-size: 1.55em;
+    line-height: 1.35;
+    margin-top: 48px;
+    margin-bottom: 20px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid #d8dee4;
 }
 
 #content h3 {
-    margin-top: 28px;
+    font-size: 1.2em;
+    margin-top: 32px;
+    margin-bottom: 12px;
 }
 
 #content p {
-    margin: 16px 0;
+    margin: 14px 0 20px;
+}
+
+#content ul,
+#content ol {
+    padding-left: 30px;
+    margin: 14px 0 24px;
+}
+
+#content li {
+    margin: 8px 0;
+    padding-left: 3px;
 }
 
 #content a {
@@ -76,23 +95,53 @@ body {
     text-decoration: underline;
 }
 
-#content img {
-    max-width: 100%;
-    height: auto;
+#content strong {
+    color: #1f2328;
 }
 
-#content pre {
-    padding: 16px;
-    overflow-x: auto;
+#content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 25px auto;
+    border-radius: 5px;
+}
+
+#content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 22px 0 28px;
+}
+
+#content th,
+#content td {
+    padding: 11px 15px;
+    border: 1px solid #d8dee4;
+    text-align: left;
+}
+
+#content th {
     background: #f6f8fa;
-    border-radius: 6px;
+    font-weight: 600;
+}
+
+#content tr:nth-child(even) {
+    background: #fafbfc;
 }
 
 #content code {
-    padding: 2px 5px;
-    background: #f6f8fa;
+    padding: 3px 6px;
+    background: #f0f2f4;
     border-radius: 4px;
-    font-size: 0.9em;
+    font-size: 0.88em;
+    overflow-wrap: anywhere;
+}
+
+#content pre {
+    padding: 18px;
+    overflow-x: auto;
+    background: #f6f8fa;
+    border-radius: 6px;
 }
 
 #content pre code {
@@ -101,43 +150,20 @@ body {
 }
 
 #content blockquote {
-    margin: 20px 0;
-    padding: 2px 18px;
+    margin: 22px 0;
+    padding: 5px 20px;
     border-left: 4px solid #d1d9e0;
-    color: #59636e;
-}
-
-#content ul,
-#content ol {
-    padding-left: 28px;
-}
-
-#content li {
-    margin: 5px 0;
+    color: #57606a;
 }
 
 #content hr {
     border: 0;
-    border-top: 1px solid #d1d9e0;
-    margin: 30px 0;
+    border-top: 1px solid #d8dee4;
+    margin: 40px 0;
 }
 
-#content table {
-    width: 100%;
-    border-collapse: collapse;
-    display: block;
-    overflow-x: auto;
-}
-
-#content th,
-#content td {
-    padding: 9px 13px;
-    border: 1px solid #d1d9e0;
-    text-align: left;
-}
-
-#content th {
-    background: #f6f8fa;
+#content p:has(img) {
+    text-align: center;
 }
 
 .status {
@@ -146,37 +172,14 @@ body {
     color: #656d76;
 }
 
-.footer {
-    max-width: 1100px;
-    margin: 30px auto 0;
-    padding: 20px 25px 35px;
-    text-align: center;
-}
-
-.footer img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.copyright {
-    margin: 25px 0;
-    color: #656d76;
-    font-size: 14px;
-}
-
 @media (max-width: 700px) {
-    .container {
-        padding: 20px;
-        margin: 15px auto;
-    }
-
     .header {
         padding: 0 15px;
     }
 
-    .footer {
-        padding: 15px;
+    .container {
+        padding: 15px 20px 35px;
+        margin: 15px auto;
     }
 
     #content h1 {
@@ -184,7 +187,18 @@ body {
     }
 
     #content h2 {
-        font-size: 1.3em;
+        font-size: 1.35em;
+        margin-top: 36px;
+    }
+
+    #content h3 {
+        font-size: 1.12em;
+    }
+
+    #content table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
     }
 }
 </style>
@@ -227,24 +241,20 @@ async function loadDocumentation() {
 
         let markdown = await response.text();
 
-        // Convert GitHub image URLs into direct image URLs
         markdown = markdown.replace(
             /https:\/\/github\.com\/([^/]+\/[^/]+)\/blob\/([^/]+)\//g,
             "https://raw.githubusercontent.com/$1/$2/"
         );
 
-        // Configure Markdown renderer
         marked.setOptions({
             gfm: true,
-            breaks: true
+            breaks: false
         });
 
-        // Render Markdown and sanitize HTML
         const html = marked.parse(markdown);
 
         content.innerHTML = DOMPurify.sanitize(html);
 
-        // Open external links in a new tab
         content.querySelectorAll("a").forEach(link => {
 
             if (link.hostname && link.hostname !== location.hostname) {
@@ -254,11 +264,12 @@ async function loadDocumentation() {
 
         });
 
-        // Make documentation images responsive
         content.querySelectorAll("img").forEach(img => {
+
             img.loading = "lazy";
             img.style.maxWidth = "100%";
             img.style.height = "auto";
+
         });
 
     } catch (error) {
