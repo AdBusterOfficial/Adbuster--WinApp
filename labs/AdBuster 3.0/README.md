@@ -1,4 +1,4 @@
-![AdBuster 3.0 Prototype](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/AdB_3.0%20prototype.png)
+
 
 ![AdBuster 3.0 Prototype](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/labs/AdB_3.0%20prototype.png)
 
