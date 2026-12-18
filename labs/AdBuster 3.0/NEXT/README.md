@@ -50,8 +50,75 @@ Manual volume commands bypass the automatic pause and rate cap, with a 0.5-secon
 
 Mute and power commands are sent immediately.
 
-The signal analysis uses CEPA together with the ad model and target-level rules (HYBRID mode). Signal level is based on block RMS, mapped from −80 to −30 dBFS onto 0–60, and smoothed to reduce jumps. Targets are stored separately for night (23:00–06:00), morning (06:00–12:00), afternoon (12:00–18:00), and evening (18:00–23:00); the active target switches automatically with local time. Each period has a default target until you calibrate or set it with the slider. The slider changes the target setpoint, not TV volume immediately. AdBuster does not calibrate itself from live program audio. After updating the meter, calibrate or set a target before automatic control will arm; manual controls remain available. Automatic volume down requires the level to stay more than 2 points above target for 2 seconds. Automatic volume up requires it to stay more than 2 points below target for 6 seconds. CEPA volume suggestions are gated by these target rules. Automatic commands are limited to three volume steps per two minutes, with a 20-second safety pause between steps. If the controller disconnects while listening, the Broadlink watchdog checks authentication every three seconds and retries discovery/authentication with a capped backoff. Volume commands remain paused while disconnected and for two seconds after reconnection; automatic corrections resume after the next healthy status poll. Calibration pauses corrections for twenty seconds, then resumes them.
+## Signal Analysis and Automatic Volume Control
 
+### Signal Analysis
+
+Signal analysis uses CEPA together with the ad model and target-level rules (**HYBRID mode**).
+
+- Signal level is based on block RMS.
+- The RMS value is mapped from −80 to −30 dBFS onto a 0–60 scale.
+- Smoothing is applied to reduce sudden jumps.
+
+### Time-Based Target Levels
+
+Targets are stored separately for four daily periods:
+
+| Period | Time |
+|---|---|
+| Night | 23:00–06:00 |
+| Morning | 06:00–12:00 |
+| Afternoon | 12:00–18:00 |
+| Evening | 18:00–23:00 |
+
+The active target switches automatically according to local time.
+
+Each period has a default target until you calibrate it or adjust it using the slider.
+
+**Important:** The slider changes the target setpoint, not the TV volume immediately.
+
+### Calibration and Arming
+
+AdBuster does not calibrate itself from live program audio.
+
+After updating the meter, you must calibrate or set a target before automatic control can be armed.
+
+Manual controls remain available during this process.
+
+### Automatic Volume Correction Rules
+
+Automatic corrections use the following thresholds:
+
+| Condition | Required duration | Action |
+|---|---:|---|
+| Level more than 2 points above target | 2 seconds | Volume down |
+| Level more than 2 points below target | 6 seconds | Volume up |
+
+CEPA volume suggestions are subject to these target-level rules.
+
+### Safety Limits
+
+Automatic volume commands are restricted by two limits:
+
+- Maximum of **3 volume steps per 2 minutes**.
+- A **20-second safety pause** between automatic volume steps.
+
+### Controller Disconnection and Recovery
+
+If the controller disconnects while listening, the Broadlink watchdog:
+
+1. Checks authentication every 3 seconds.
+2. Retries discovery and authentication using a capped backoff.
+3. Keeps volume commands paused while disconnected.
+4. Maintains a 2-second pause after reconnection.
+
+Automatic corrections resume after the next healthy status poll.
+
+### Calibration Pause
+
+During calibration, automatic corrections are paused for 20 seconds.
+
+After this period, automatic corrections resume.
 ## Calibration
 
 Start listening during the time period you want to set, play ordinary TV audio at your usual setting, and click **CALIBRATE ACTIVE PERIOD · 20 SEC** in the Volume Target card. The app measures for twenty seconds and saves the median level plus two points for that period only. The median is less affected by brief loud or quiet moments than an average. Calibration does not send a volume command. The slider edits the active period's target directly. Other periods use their saved targets or defaults until you set them. AdBuster switches the active target automatically at 06:00, 12:00, 18:00, and 23:00; it does not recalibrate from live content.
