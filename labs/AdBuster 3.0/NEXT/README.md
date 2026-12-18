@@ -186,11 +186,5 @@ AdBuster 3.0 (NEXT) is an experimental research prototype currently focused on b
 <br>
 
 <p align="center">
- <img src="https://raw.githubusercontent.com/AdBusterOfficial
-
- <br>
-
-<p align="center">
   <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/footer.png" alt="Footer" width="100%">
 </p>
-
