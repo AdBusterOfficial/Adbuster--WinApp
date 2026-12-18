@@ -248,7 +248,7 @@ async function loadDocumentation() {
 
         marked.setOptions({
             gfm: true,
-            breaks: false
+            breaks: true
         });
 
         const html = marked.parse(markdown);
