@@ -1,18 +1,18 @@
 ![AdBuster 3.0 Prototype](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/AdB_3.0%20prototype.png)
 
+![AdBuster 3.0 Prototype](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/labs/AdB_3.0%20prototype.png)
+
 <br>
 
 # AdBuster 3.0 — Hybrid Prototype
 
 An isolated experimental build exploring hybrid behavioural stabilization for TV volume control.
 
-AdBuster 3.0 integrates the existing trained ad-detection model, [CEPA Logic](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki), audio feature extraction, volume-target management, and Broadlink IR control into a single application window. The original project files remain unchanged.
+AdBuster 3.0 integrates the existing trained ad-detection model, [CEPA Logic](https://adbusterofficial.github.io/Adbuster--WinApp/wiki/), audio feature extraction, volume-target management, and Broadlink IR control into a single application window. The original project files remain unchanged.
 
 This laboratory prototype focuses on integrating these components and observing their behaviour under controlled testing conditions.
 
 For the experimental scope, initial observations, configuration details, and follow-up items, see [AdBuster 3.0 Prototype Notes](AdBuster_3.0_Prototype_Notes.md).
-
----
 
 ---
 
@@ -99,9 +99,9 @@ AdBuster 3.0 is an experimental laboratory build intended for integration testin
 
 [← Go to Website](https://adbusterofficial.github.io/Adbuster--WinApp/)
 
-[← Go to Newsletter](https://github.com/AdBusterOfficial/Adbuster--WinApp/tree/main/newsletter)
+[← Go to Newsletter](https://adbusterofficial.github.io/Adbuster--WinApp/newsletter/)
 
-[← Go to CEPA Logic Wiki](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki)
+[← Go to CEPA Logic Wiki](https://adbusterofficial.github.io/Adbuster--WinApp/wiki/)
 
 [← Go to AdBuster PRO Repository](https://github.com/AdBusterOfficial/Adbuster--WinApp)
 
