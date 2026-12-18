@@ -13,11 +13,42 @@ See [AdBuster 3.0 Prototype Notes](https://github.com/AdBusterOfficial/Adbuster-
 
 ## Quick start
 
-1. Install Python 3.10+ and the packages in `requirements.txt`.
-2. Open `Start.bat`. The local TV-control service starts inside the AdBuster app; there is no separate VolMaster window. Use **STOP TV CONTROL SERVICE** in the TV card to stop it without closing AdBuster, or close AdBuster to stop everything.
-3. Wait for **TV CONTROLLER CONNECTED**. The IP and MAC fields are prefilled from the copied configuration. Edit them only if the controller uses a different address, then click **CONNECT TV CONTROLLER**.
-4. Click **START LISTENING**. Once the controller is connected, AdBuster automatically analyzes the TV sound and sends volume corrections when its rules call for one. Click **STOP LISTENING** to pause automatic control.
-5. Use **VOL +**, **VOL −**, **MUTE**, and **POWER** for manual IR commands. Manual volume commands bypass the automatic pause and rate cap, with a 0.5-second repeat guard; mute and power send immediately.
+### 1. Installation
+Install Python 3.10+ and the packages listed in `requirements.txt`.
+
+### 2. Start AdBuster
+Open `Start.bat`.
+
+The local TV-control service starts automatically inside the AdBuster app. There is no separate VolMaster window.
+
+- Click **STOP TV CONTROL SERVICE** in the TV card to stop the service without closing AdBuster.
+- Close AdBuster to stop all services.
+
+### 3. Connect the TV controller
+Wait for **TV CONTROLLER CONNECTED**.
+
+The IP and MAC fields are prefilled from the copied configuration. Change them only if the controller uses a different address.
+
+Click **CONNECT TV CONTROLLER**.
+
+### 4. Start automatic listening
+Click **START LISTENING**.
+
+Once the controller is connected, AdBuster automatically analyzes the TV sound and sends volume corrections when its rules call for them.
+
+Click **STOP LISTENING** to pause automatic control.
+
+### 5. Manual IR controls
+Use the following buttons to send manual IR commands:
+
+- **VOL +** — Increase volume.
+- **VOL −** — Decrease volume.
+- **MUTE** — Mute the TV.
+- **POWER** — Send the power command.
+
+Manual volume commands bypass the automatic pause and rate cap, with a 0.5-second repeat guard.
+
+Mute and power commands are sent immediately.
 
 The signal analysis uses CEPA together with the ad model and target-level rules (HYBRID mode). Signal level is based on block RMS, mapped from −80 to −30 dBFS onto 0–60, and smoothed to reduce jumps. Targets are stored separately for night (23:00–06:00), morning (06:00–12:00), afternoon (12:00–18:00), and evening (18:00–23:00); the active target switches automatically with local time. Each period has a default target until you calibrate or set it with the slider. The slider changes the target setpoint, not TV volume immediately. AdBuster does not calibrate itself from live program audio. After updating the meter, calibrate or set a target before automatic control will arm; manual controls remain available. Automatic volume down requires the level to stay more than 2 points above target for 2 seconds. Automatic volume up requires it to stay more than 2 points below target for 6 seconds. CEPA volume suggestions are gated by these target rules. Automatic commands are limited to three volume steps per two minutes, with a 20-second safety pause between steps. If the controller disconnects while listening, the Broadlink watchdog checks authentication every three seconds and retries discovery/authentication with a capped backoff. Volume commands remain paused while disconnected and for two seconds after reconnection; automatic corrections resume after the next healthy status poll. Calibration pauses corrections for twenty seconds, then resumes them.
 
