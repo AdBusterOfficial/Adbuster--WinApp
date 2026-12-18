@@ -192,9 +192,6 @@ const content = document.getElementById("content");
 const REPO_RAW =
     "https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/";
 
-const REPO_BLOB =
-    "https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/";
-
 const BASE_URL = new URL("./", window.location.href);
 const README_URL = new URL("README.md", BASE_URL);
 
@@ -207,13 +204,14 @@ marked.setOptions({
 });
 
 
-// Convert GitHub links into raw repository URLs
+// Convert GitHub blob links into raw repository URLs
 function githubToRaw(url) {
     const parsed = new URL(url);
 
-    if (parsed.hostname === "github.com" &&
-        parsed.pathname.includes("/blob/main/")) {
-
+    if (
+        parsed.hostname === "github.com" &&
+        parsed.pathname.includes("/blob/main/")
+    ) {
         const path = parsed.pathname.split("/blob/main/")[1];
 
         return new URL(
@@ -226,7 +224,7 @@ function githubToRaw(url) {
 }
 
 
-// Resolve a Markdown resource relative to its document
+// Resolve images and other resources
 function resolveResource(path, documentURL) {
     if (!path) return path;
 
@@ -236,8 +234,10 @@ function resolveResource(path, documentURL) {
 
     let url = new URL(path, documentURL);
 
-    if (url.hostname === "github.com" &&
-        url.pathname.includes("/blob/main/")) {
+    if (
+        url.hostname === "github.com" &&
+        url.pathname.includes("/blob/main/")
+    ) {
         url = new URL(githubToRaw(url));
     }
 
@@ -245,7 +245,7 @@ function resolveResource(path, documentURL) {
 }
 
 
-// Convert repository-relative links to Pages navigation
+// Resolve navigation links
 function resolveLink(path, documentURL) {
     if (!path) return path;
 
@@ -255,9 +255,10 @@ function resolveLink(path, documentURL) {
 
     const url = new URL(path, documentURL);
 
-    if (url.hostname === "github.com" &&
-        url.pathname.includes("/blob/main/")) {
-
+    if (
+        url.hostname === "github.com" &&
+        url.pathname.includes("/blob/main/")
+    ) {
         const repoPath = url.pathname.split("/blob/main/")[1];
 
         return new URL(
@@ -293,39 +294,39 @@ async function renderDocument(documentURL, updateHistory = false) {
 
         if (requestId !== loadingId) return;
 
-const html = marked.parse(markdown);
+        const html = marked.parse(markdown);
 
-content.innerHTML = DOMPurify.sanitize(html);
+        content.innerHTML = DOMPurify.sanitize(html);
 
-// Remove duplicate AdBuster header from Markdown documents
-content.querySelectorAll("img").forEach(img => {
+        // Remove duplicate AdBuster header from Markdown
+        content.querySelectorAll("img").forEach(img => {
 
-    const src = img.getAttribute("src") || "";
+            const src = img.getAttribute("src") || "";
 
-    if (
-        src.includes("header.png") &&
-        src.includes("AdBusterOfficial/Adbuster--WinApp")
-    ) {
-        img.remove();
+            if (
+                src.includes("header.png") &&
+                src.includes("AdBusterOfficial/Adbuster--WinApp")
+            ) {
+                const parent = img.parentElement;
 
-        // Remove empty paragraph left after the image
-        const parent = img.parentElement;
+                img.remove();
 
-        if (
-            parent &&
-            parent.tagName === "P" &&
-            parent.children.length === 0 &&
-            !parent.textContent.trim()
-        ) {
-            parent.remove();
-        }
-    }
+                if (
+                    parent &&
+                    parent.tagName === "P" &&
+                    parent.children.length === 0 &&
+                    !parent.textContent.trim()
+                ) {
+                    parent.remove();
+                }
+            }
+        });
 
-});
         currentDocument = documentURL;
 
         // Correct image paths
         content.querySelectorAll("img[src]").forEach(img => {
+
             img.src = resolveResource(
                 img.getAttribute("src"),
                 documentURL
@@ -361,19 +362,20 @@ content.querySelectorAll("img").forEach(img => {
             }
         });
 
-        // Browser title
+        // Update browser title
         const heading = content.querySelector("h1");
 
         document.title =
             (heading ? heading.textContent : "AdBuster 3.0")
             + " | AdBuster 3.0";
 
-        // Browser history
+        // Keep the HTML reader URL unchanged.
+        // Store the Markdown document only in browser history state.
         if (updateHistory) {
             history.pushState(
                 { markdownURL: documentURL },
                 "",
-                documentURL
+                window.location.href
             );
         }
 
@@ -422,7 +424,7 @@ content.addEventListener("click", function(event) {
 });
 
 
-// Back and Forward navigation
+// Handle browser Back and Forward
 window.addEventListener("popstate", function(event) {
 
     const url = event.state && event.state.markdownURL
@@ -433,11 +435,11 @@ window.addEventListener("popstate", function(event) {
 });
 
 
-// Load README
+// Initialize the reader without changing its address
 history.replaceState(
     { markdownURL: README_URL.href },
     "",
-    README_URL.href
+    window.location.href
 );
 
 renderDocument(README_URL.href);
