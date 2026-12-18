@@ -1,410 +1,528 @@
-# AdBuster NEXT --- Telemetry and AI Shadow Data Flow
+# AdBuster 3.0 NEXT — System Architecture and Telemetry Research Notes
 
-**Document status:** Working notes for further development\
-**Date:** 18 December 2026\
-**Scope:** Review of `audio_engine.py`, `telemetry.py`,
-`cepa_plugin.py`, VolMaster, and the previously reviewed
-`behavior_policy.py`\
-**Purpose:** Preserve the technical findings, distinguish facts
-confirmed by the reviewed code from points that still require
-verification.
+**Document Status:** Technical Research Working Document  
+**Date:** 18 December 2026  
+**Project:** AdBuster 3.0 NEXT  
+**Scope:** System architecture, audio processing, CEPA Logic, telemetry recording, VolMaster integration and experimental AI research modules.  
+**Purpose:** Preserve verified technical findings and establish a reference for further development and architectural analysis.
 
-------------------------------------------------------------------------
+---
 
-## 1. Purpose and scope
+## 1. Project Overview
 
-This document consolidates the findings so far about data flow in
-AdBuster 3.0 NEXT, local telemetry recording, and the way AI Shadow uses
-recorded data.
+AdBuster 3.0 NEXT is an experimental development environment focused on audio analysis, contextual decision-making, system telemetry and automated volume control.
 
-AI Shadow is a separate experimental research layer. It observes and
-analyses historical data. In the described read-only mode, it does not
-control the audio device or television and does not send IR commands.
+The purpose of this document is to describe the relationships between the main system components and preserve findings from the source code reviewed so far.
 
-CEPA Logic and AI Shadow have different roles:
+The main areas covered are:
 
--   **CEPA Logic** interprets events and their context and participates
-    in decision-making.
--   **AI Shadow** learns behavioural patterns from historical telemetry
-    and can predict decisions.
--   **Telemetry / Event Recorder** stores samples and events locally in
-    an SQLite database.
+- Audio processing and analysis.
+- Advertisement detection.
+- CEPA Logic and contextual decision-making.
+- Telemetry and event recording.
+- Communication with VolMaster and Broadlink.
+- Experimental behavioural analysis through AI Shadow.
 
-An experimental research prototype should not be presented as a
-completed consumer product.
+These components have different responsibilities and should not be treated as interchangeable.
 
-## 2. Overall data flow
+AdBuster 3.0 NEXT remains an experimental research and development project.
 
-Based on the code reviewed so far, the data flow is:
+## 2. Overall System Architecture
 
-`microphone → audio_engine.py → audio analysis / ad detection / CEPA → decisions and system state → Telemetry → data/session.sqlite3 → behavior_policy.py → AI Shadow`
+Based on the source code reviewed so far, the main operational data flow can be represented as:
 
-Important distinctions:
+`Microphone → Audio Processing → Signal Analysis → Advertisement Detection → CEPA Logic → Decision Processing → VolMaster → Broadlink IR → Television`
 
--   `audio_engine.py` performs live analysis and passes data to the
-    recorder.
--   `telemetry.py` stores samples and events.
--   `behavior_policy.py` reads historical data and trains a separate
-    behavioural model.
--   AI Shadow is not the same component as the active ad-detection
-    model.
+A parallel recording process collects information about the system:
 
-## 3. `audio_engine.py` --- source of telemetry
+`Audio Engine → Telemetry / Event Recorder → SQLite Database`
 
-In the reviewed code, `AdBusterEngine` initializes the recorder at:
+The recorded information can subsequently be used by separate research modules:
+
+`SQLite Database → Historical Data Analysis → AI Shadow`
+
+These are related but distinct processes.
+
+The active AdBuster system performs operational tasks, while telemetry records its behaviour for later analysis.
+
+AI Shadow uses historical information as a separate experimental research layer.
+
+## 3. Main System Components
+
+### 3.1. AdBuster 3.0 NEXT — Main Application
+
+The main application coordinates the operational components of the system.
+
+The reviewed `audio_engine.py` contains the `AdBusterEngine` implementation and handles:
+
+- Audio input processing.
+- Signal-level measurements.
+- Audio smoothing and analysis.
+- Advertisement detection.
+- CEPA integration.
+- Decision processing.
+- Automatic and manual command handling.
+- System-state monitoring.
+- Telemetry collection.
+
+The audio-processing workflow uses separate queues and worker threads to keep database operations outside the audio callback.
+
+This separation helps prevent telemetry operations from unnecessarily blocking the audio-processing path.
+
+### 3.2. Audio Processing and Advertisement Detection
+
+The reviewed audio engine processes microphone input and extracts information about the current sound level.
+
+The advertisement-detection component uses a trained model:
+
+`ad_detector_4feat.pkl`
+
+The reviewed implementation uses four input features and performs inference approximately every 0.20 seconds.
+
+The detection logic includes:
+
+- A probability threshold of 0.70.
+- A requirement for four detection hits.
+- Additional context conditions, including a minimum level of 16.
+
+These parameters describe the reviewed implementation and should be checked against the version currently running in the development environment.
+
+The microphone-based system measures audio characteristics. It does not directly analyse television video, subtitles or the underlying streaming content.
+
+### 3.3. CEPA Logic
+
+CEPA stands for:
+
+**Contextual Event Pattern Analysis**
+
+CEPA Logic is a separate contextual reasoning component within the AdBuster architecture.
+
+Its purpose is to interpret observations, identify relevant event patterns and participate in decision-making.
+
+The conceptual processing chain is:
+
+`OBSERVATION → EVENT → CONTEXT → BEHAVIOUR → DECISION`
+
+The reviewed `cepa_plugin.py` exposes:
+
+`CepaLogicProEngine(level, ml_flags)`
+
+The engine can return:
+
+- `VOL_UP`
+- `VOL_DOWN`
+- `None`
+
+The reviewed implementation includes a perception layer and internal logic for interpreting the supplied level and flags.
+
+The complete CEPA architecture cannot be established from this plugin alone. Its integration with the main audio engine and other system components must also be considered.
+
+CEPA Logic should not be described as an advertisement-detection model or as a conventional automatic gain-control system.
+
+### 3.4. Telemetry and CEPA Event Recorder
+
+Telemetry provides a local recording mechanism for system observations and events.
+
+Its implementation is defined in:
+
+`telemetry.py`
+
+The main database used by the reviewed audio engine is:
 
 `data/session.sqlite3`
 
-The code includes:
+The recorder creates two SQLite tables:
 
--   `Telemetry(self.root / "data" / "session.sqlite3")`
--   a `_telemetry_samples` queue with a maximum capacity of 1000 items,
--   a separate writer thread, `_write_telemetry_samples()`.
+- `samples`
+- `events`
 
-Samples are passed to `Telemetry.sample(**values)`. The reviewed code
-passes the following fields:
+The `samples` table stores periodic system-state observations.
 
--   `level`
--   `raw`
--   `target`
--   `probability`
--   `ad`
--   `context`
--   `candidate`
--   `ad_hits`
--   `decision_source`
--   `decision_reason`
--   `cepa_state`
--   `cepa_intent`
--   `cepa_confidence`
--   `perception_kind`
--   `cepa_diff`
--   `armed`
--   `server_connected`
--   `cooldown`
--   `rms_dbfs`
--   `target_period`
+The `events` table stores separate operational events and their details.
 
-In the reviewed code, samples are generated approximately every 0.5
-seconds. If the telemetry queue is full, a sample may be skipped so that
-the audio-analysis path is not blocked.
+This distinction is important: periodic observations and individual events are different types of information.
 
-Approximately every 5 seconds, `audio_engine.py` also records a
-`cepa_trace` event if `self.cepa.last_trace` is available.
+## 4. Audio Engine and Telemetry Integration
 
-The reviewed code also explicitly records events related to:
+The reviewed `audio_engine.py` initializes telemetry using:
 
--   model readiness or errors,
--   monitoring start and stop,
--   automatic-control arming and disarming,
--   manual command requests and results,
--   calibration start and completion,
--   audio errors,
--   command reservation,
--   command results and timeouts.
+`Telemetry(self.root / "data" / "session.sqlite3")`
 
-The event names visible in the reviewed code include: `model_ready`,
-`model_error`, `monitor_started`, `monitor_stopped`, `control_armed`,
-`control_disarmed`, `manual_command_requested`, `manual_command_result`,
-`manual_command_timeout`, `calibration_started`,
-`calibration_completed`, `calibration_result`, `audio_error`,
-`command_reserved`, `command_result`, `command_timeout`.
+It also creates:
 
-## 4. `telemetry.py` --- local database
+- A telemetry queue with a maximum capacity of 1000 samples.
+- A separate writer thread named `_write_telemetry_samples()`.
 
-The file defines the `Telemetry` class, which stores data locally in
-SQLite.
+Samples are passed to:
 
-### 4.1. Database and table creation
+`Telemetry.sample(**values)`
 
-The constructor accepts a `Path`, creates its parent directory, and
-creates two tables if they do not already exist:
+The reviewed implementation passes the following fields:
 
--   `samples`
--   `events`
+| Category | Recorded fields |
+|---|---|
+| Audio | `level`, `raw`, `rms_dbfs` |
+| Volume target | `target`, `target_period` |
+| Advertisement detection | `probability`, `ad`, `ad_hits` |
+| Context | `context`, `candidate` |
+| Decision information | `decision_source`, `decision_reason` |
+| CEPA | `cepa_state`, `cepa_intent`, `cepa_confidence`, `cepa_diff`, `perception_kind` |
+| System state | `armed`, `server_connected`, `cooldown` |
 
-The default location used by the reviewed `audio_engine.py` is:
+Samples are generated approximately every 0.5 seconds.
 
-`data/session.sqlite3`
+If the telemetry queue becomes full, a sample may be skipped rather than blocking the audio-analysis process.
 
-### 4.2. The `samples` table
+The audio engine also records a `cepa_trace` event approximately every five seconds when `self.cepa.last_trace` is available.
 
-The table stores samples describing the system state. Its initial
-columns are:
+### 4.1. Recorded Operational Events
 
--   `id`
--   `ts_utc`
--   `level`
--   `raw`
--   `target`
--   `ad_probability`
--   `ad_detected`
--   `context`
--   `candidate`
+The reviewed audio engine explicitly records events related to:
 
-The code migrates an existing table by checking
-`PRAGMA table_info(samples)` and adding any missing columns without
-deleting the existing history.
+- Model readiness and errors.
+- Monitoring start and stop.
+- Automatic-control activation and deactivation.
+- Manual command requests and results.
+- Calibration operations.
+- Audio errors.
+- Command reservations.
+- Command results and timeouts.
 
-Additional columns added by the migration:
+The event names identified in the reviewed code include:
 
--   `ad_hits`
--   `decision_source`
--   `decision_reason`
--   `cepa_state`
--   `cepa_intent`
--   `cepa_confidence`
--   `perception_kind`
--   `cepa_diff`
--   `armed`
--   `server_connected`
--   `cooldown`
--   `meter_version`
--   `rms_dbfs`
--   `target_period`
+`model_ready`, `model_error`, `monitor_started`, `monitor_stopped`, `control_armed`, `control_disarmed`, `manual_command_requested`, `manual_command_result`, `manual_command_timeout`, `calibration_started`, `calibration_completed`, `calibration_result`, `audio_error`, `command_reserved`, `command_result`, `command_timeout`.
 
-The default value of the `meter_version` argument in `sample()` is
-`rms-v3`.
+This provides a record of important operational activities in addition to periodic system observations.
 
-### 4.3. The `events` table
+## 5. SQLite Database Structure
+
+### 5.1. Samples Table
+
+The initial table contains:
+
+- `id`
+- `ts_utc`
+- `level`
+- `raw`
+- `target`
+- `ad_probability`
+- `ad_detected`
+- `context`
+- `candidate`
+
+The telemetry implementation also supports database migrations.
+
+It checks the existing table structure using:
+
+`PRAGMA table_info(samples)`
+
+Missing columns are added using `ALTER TABLE`, without deleting the existing history.
+
+Additional fields include:
+
+- `ad_hits`
+- `decision_source`
+- `decision_reason`
+- `cepa_state`
+- `cepa_intent`
+- `cepa_confidence`
+- `perception_kind`
+- `cepa_diff`
+- `armed`
+- `server_connected`
+- `cooldown`
+- `meter_version`
+- `rms_dbfs`
+- `target_period`
+
+The default `meter_version` value is:
+
+`rms-v3`
+
+### 5.2. Events Table
 
 The events table contains:
 
--   `id`
--   `ts_utc`
--   `kind`
--   `detail`
+- `id`
+- `ts_utc`
+- `kind`
+- `detail`
 
-Before insertion, `detail` is limited to 1000 characters.
+Event details are limited to 1000 characters before insertion.
 
-### 4.4. Timestamps and concurrency
+### 5.3. Timestamps and Database Access
 
-Timestamps are stored in UTC using ISO format with millisecond
-precision.
+Timestamps use UTC and ISO format with millisecond precision.
 
-Both write methods use a `threading.Lock`. SQLite connections use
-`timeout=3.0` and `PRAGMA busy_timeout=3000`.
+The telemetry implementation uses:
 
-### 4.5. Error handling
+- `threading.Lock`
+- SQLite connection timeout of 3 seconds.
+- `PRAGMA busy_timeout=3000`.
 
-The `event()` and `sample()` methods catch all exceptions and execute
-`pass`. This means that a write error is neither propagated nor visibly
-reported by these methods.
+These mechanisms help coordinate access to the local database.
 
-This is an important diagnostic limitation: the absence of an exception
-in the main application flow does not prove that every sample or event
-was successfully stored.
+### 5.4. Error Handling
 
-### 4.6. CSV export
+The `event()` and `sample()` methods catch exceptions and silently ignore them using:
 
-`export_csv(destination)` creates two files:
+`except Exception: pass`
 
-1.  the specified CSV file containing samples,
-2.  an events file named `<filename>-events.csv`.
+Consequently, a failed database write is not reported through these methods.
 
-The sample export includes level, target, ad detection, context,
-decisions, CEPA fields, arming state, server connection, cooldown, and
-target period.
+This is an important diagnostic limitation because the absence of an application-level error does not guarantee that every observation or event has been recorded.
 
-## 5. Relationship between `samples` and `events`
+Any future change to error reporting should be evaluated carefully to avoid affecting audio-processing stability.
 
-Both tables are stored in the same database, but the reviewed schema
-does not define a direct foreign key or identifier connecting a specific
-sample to a specific event.
+### 5.5. CSV Export
 
-Each table has its own `id` and `ts_utc`. The records can be analysed in
-relation to their timestamps, but the code does not establish a
-one-to-one relationship between a sample record and an event record.
+The `export_csv()` method exports the recorded information into two files:
 
-The current schema should therefore not be described as having an
-explicit sample-to-event link.
+1. A CSV file containing samples.
+2. A separate events file named `<filename>-events.csv`.
 
-## 6. AI Shadow --- use of recorded data
+This provides a way to inspect and analyse historical system activity outside SQLite.
 
-The earlier review of `behavior_policy.py` indicates that the module:
+## 6. Relationship Between Samples and Events
 
--   reads samples from `data/session.sqlite3`,
--   uses historical data,
--   uses the existing CEPA/AUTO decision as a teacher label,
--   trains a `RandomForestClassifier`,
--   saves a separate model at `ML/behavior_policy_shadow.pkl`.
+Both tables are stored in the same SQLite database.
 
-The previously reviewed module description states that it does not
-import the audio engine and does not send commands to the television.
+However, the reviewed schema does not define:
 
-The AI Shadow decisions identified so far include: `HOLD`, `WAIT`,
-`VOLUME_DOWN`, `VOLUME_UP`.
+- A foreign key connecting samples and events.
+- A shared identifier linking a specific sample to a specific event.
 
-The Shadow model is separate from the active ad-detection model. Do not
-claim that Shadow replaces the live ad model or controls it unless the
-code confirms that behaviour.
+Each table has its own record identifier and timestamp.
 
-### 6.1. Items still requiring verification
+Records can therefore be compared using their timestamps, but the current implementation does not establish a direct one-to-one relationship between individual samples and events.
 
-To document the model training precisely, the full `behavior_policy.py`
-should be checked against the actual `samples` schema. In particular,
-verify:
+This distinction should be preserved in future documentation.
 
--   the exact list of columns used as input features,
--   the exact method used to create labels,
--   how empty or missing values are handled,
--   which records are skipped and under what conditions,
--   how the training data is split and whether validation is performed,
--   how the model is saved and subsequently loaded.
+## 7. VolMaster and Broadlink Integration
 
-The existence of a database column does not, by itself, mean that AI
-Shadow uses it during training.
+VolMaster provides the communication layer between AdBuster and the Broadlink IR device.
 
-## 7. CEPA Logic PRO --- findings from the reviewed `cepa_plugin.py`
+The reviewed VolMaster 1.1.7 PRO implementation includes:
 
-The reviewed module exposes the `CepaLogicProEngine(level, ml_flags)`
-engine, which can return:
+- A local Flask server.
+- A `/status` endpoint.
+- A `/send` endpoint.
+- Broadlink device discovery and authentication.
+- IR command transmission.
+- Connection monitoring and reconnection handling.
+- IR code learning.
+- Local configuration and logging.
 
--   `VOL_UP`
--   `VOL_DOWN`
--   `None`
+The `send_ir(cmd)` function calls:
 
-The code contains a perception layer and logic that interprets the level
-and flags passed to the engine.
+`device.send_data(IR_CODES[cmd])`
 
-However, conclusions about the entire CEPA system should not be drawn
-from this file alone. The following must be treated as separate stages:
+The application also maintains command counters and logs.
 
--   an internal CEPA trace or state,
--   a decision generated by CEPA,
--   recording that information through `audio_engine.py`,
--   sending a command to VolMaster,
--   the television actually changing its volume.
+This confirms that the software attempts to transmit IR data through the Broadlink device.
 
-These are distinct stages.
+It does not independently confirm that the television physically received or executed the command.
 
-## 8. VolMaster --- the boundary between a command and TV response
+An important distinction must therefore be maintained:
 
-In the reviewed VolMaster 1.1.7 PRO code:
+`Decision → Command Request → IR Transmission → Television Response`
 
--   a local Flask server is provided,
--   the `/status` endpoint is available,
--   the `/send` endpoint is available,
--   programmed IR codes are sent through Broadlink,
--   the application maintains its own log and command counters,
--   configuration and IR codes are stored separately.
+These are separate stages.
 
-The `send_ir(cmd)` function calls `device.send_data(IR_CODES[cmd])`. The
-code records the command and updates counters.
+An HTTP response or a recorded command is not proof of a confirmed television volume change.
 
-This confirms an attempt to send IR data through the Broadlink device.
-It does not confirm that the television physically executed the command
-or changed its volume.
+## 8. Integration Discrepancy Requiring Verification
 
-In the reviewed version, the `/send` endpoint returns the text `OK`
-after calling `send_ir()`. Since `send_ir()` does not return a success
-status, the `OK` response alone is not reliable confirmation that the
-command was successfully executed.
+The reviewed VolMaster implementation uses port:
 
-## 9. Port mismatch requiring clarification
+`5000`
 
-In the reviewed VolMaster code, the default server port is **5000**.
-
-In the reviewed `audio_engine.py`, the VolMaster address is:
+The reviewed `audio_engine.py` uses:
 
 `http://127.0.0.1:5001`
 
-This is a discrepancy between the two code excerpts provided. It may
-result from different versions, configuration settings, or copies of the
-files. It should not automatically be treated as a fault in the working
-installation.
+The two code excerpts therefore show different default ports.
 
-Verify in the current environment:
+This may be caused by different versions, configuration settings or separate development copies.
 
--   which port the current VolMaster instance actually uses,
--   whether the port is overridden by configuration,
--   whether `audio_engine.py` and the running VolMaster belong to the
-    same version.
+It should not automatically be classified as a fault in the working installation.
 
-Also note that the reviewed VolMaster code did not explicitly implement
-the `BLOCKED` / `ERROR` responses handled by `audio_engine.py`. This is
-another point to compare across versions, not standalone proof of a
-failure.
+The following points require comparison against the currently running environment:
 
-## 10. What can currently be stated with confidence
+- The actual VolMaster port.
+- Configuration overrides.
+- The versions of both components.
+- The expected `/send` response format.
+- The handling of `BLOCKED` and `ERROR` responses.
 
-Based on the code reviewed so far:
+The reviewed VolMaster endpoint returns `OK` after calling `send_ir()`, but the function does not return a transmission-success status.
 
-1.  AdBuster NEXT has a local telemetry mechanism that writes to SQLite.
-2.  Both system-state samples and separate events are recorded.
-3.  Samples contain more than audio level data: they also include
-    context, ad-detection information, decisions, and CEPA fields.
-4.  The existing database is extended through column migrations without
-    deleting its previous history.
-5.  `audio_engine.py` passes samples to a separate writing mechanism
-    instead of writing to the database directly from the audio callback.
-6.  AI Shadow reads historical data from `data/session.sqlite3` and
-    trains a separate behavioural model.
-7.  The previously reviewed `behavior_policy.py` describes a read-only
-    mode and does not send commands to the TV.
-8.  VolMaster sends IR codes through Broadlink, but a log entry or HTTP
-    response does not prove that the television executed the command.
-9.  The current `samples` and `events` schema has no explicit key
-    linking records in the two tables.
+This means the HTTP response alone cannot establish successful IR execution.
 
-## 11. Open items for further work
+## 9. Experimental AI Research — AI Shadow
 
-Recommended order for the next verification steps:
+AI Shadow is a separate experimental research module within the AdBuster 3.0 NEXT environment.
 
-### Stage A --- detailed AI Shadow analysis
+It is not the foundation of the main AdBuster system and does not replace its operational logic.
 
-Review the complete `behavior_policy.py` again and prepare a map:
+Its purpose is to observe historical system behaviour, learn patterns and generate predictions.
 
-`SQLite columns → model features → labels → training → prediction → decision displayed in AI Behavior Lab`
+The previously reviewed `behavior_policy.py` indicates that the module:
 
-### Stage B --- remaining AI Shadow files
+- Reads historical samples from `data/session.sqlite3`.
+- Uses existing CEPA/AUTO decisions as training labels.
+- Trains a separate `RandomForestClassifier`.
+- Saves the model as `ML/behavior_policy_shadow.pkl`.
 
-Compare the responsibilities and behaviour of:
+The decisions identified so far include:
 
--   `behavior_policy.py`
--   `behavior_lab.py`
--   `telemetry.py`
--   `train_behavior_shadow.py`
+- `HOLD`
+- `WAIT`
+- `VOLUME_DOWN`
+- `VOLUME_UP`
 
-Also verify the location of `ML/behavior_policy_shadow.pkl` and the
-`data/behavior_feedback.sqlite3` database. Do not assume that feedback
-is used during training until the code confirms it.
+The previously reviewed implementation describes a read-only operating mode.
 
-### Stage C --- VolMaster connection consistency
+In this mode, Shadow does not control the audio device or send television commands.
 
-Compare the versions of `audio_engine.py` and VolMaster that are
-actually running, especially the port, endpoints, and response format.
+The active AdBuster decision-making system and AI Shadow must therefore remain conceptually separate.
 
-### Stage D --- recorder reliability
+### 9.1. Current Research Questions
 
-Consider whether telemetry write errors should be reported in a log
-instead of being silently ignored. Do not change this automatically
-without assessing the impact on audio stability.
+Further examination is required to establish:
 
-### Stage E --- data quality
+- Which SQLite columns are actually used as model features.
+- How training labels are generated.
+- How missing values are handled.
+- How the training dataset is prepared.
+- Whether independent validation is performed.
+- How predictions are generated and displayed.
+- Whether user feedback is incorporated into training.
 
-Check the number of samples, time ranges, missing data, label
-distribution, and consistency between historical data and the schema
-expected by the current Shadow model.
+The existence of a telemetry field does not prove that the Shadow model uses it.
 
-## 12. Principles for accurate project documentation
+AI Shadow is an experimental implementation with demonstrated operation, but its predictive quality and generalisation capabilities require separate evaluation.
 
-Future documentation should preserve these distinctions:
+## 10. Confirmed Findings So Far
 
--   **Observation** is not the same as an **event**.
--   An **event** is not the same as **context**.
--   **Context** is not the same as a **decision**.
--   A **decision** is not the same as a **command being sent**.
--   A **sent IR command** is not proof of a **confirmed television
-    response**.
--   The presence of a database column does not prove that a model uses
-    it as a feature.
--   A working AI Shadow prototype is an experimental implementation, not
-    automatically a completed product.
+Based on the source code reviewed:
 
-------------------------------------------------------------------------
+1. AdBuster 3.0 NEXT contains an audio-processing engine with integrated telemetry.
+2. The audio engine records system-state observations and operational events.
+3. Telemetry stores information locally in SQLite.
+4. The database supports schema migrations without deleting existing sample history.
+5. The recorded information includes audio measurements, advertisement detection, context and CEPA-related fields.
+6. Telemetry writing is separated from the audio callback through a queue and writer thread.
+7. CEPA Logic is integrated into the main processing architecture.
+8. VolMaster provides a communication interface for Broadlink IR operations.
+9. An IR transmission attempt does not establish that the television executed the command.
+10. AI Shadow reads historical telemetry and trains a separate behavioural model.
+11. The reviewed telemetry schema does not contain an explicit sample-to-event relationship.
 
-**End of working notes.** Update this document as additional files are
-reviewed and compared with the code actually running in the AdBuster
-NEXT environment.
+These findings describe the reviewed source code and should be compared with the current working installation before being treated as a complete description of the deployed system.
 
+## 11. Further Development and Verification Plan
+
+The following stages establish a practical order for continuing work on AdBuster 3.0 NEXT.
+
+### Stage A — Main System Architecture
+
+Review the complete project structure and establish:
+
+- The responsibilities of the main modules.
+- Their dependencies and interfaces.
+- The actual operational data flow.
+- The relationship between audio processing, CEPA and command handling.
+
+The objective is to build a reliable architectural overview of AdBuster 3.0 NEXT.
+
+### Stage B — CEPA Integration
+
+Examine the complete CEPA integration in the main system.
+
+Verify:
+
+- How observations enter CEPA.
+- How events and contexts are interpreted.
+- How CEPA decisions are generated.
+- How internal CEPA information is passed to telemetry.
+- How CEPA decisions interact with the active decision pipeline.
+
+### Stage C — Event Recorder and Telemetry
+
+Evaluate the recording mechanism.
+
+Check:
+
+- Sample completeness.
+- Event recording.
+- Timestamp consistency.
+- Database reliability.
+- Queue behaviour.
+- Data quality and historical continuity.
+
+Any proposed changes must preserve the stability of the main audio-processing path.
+
+### Stage D — VolMaster Communication
+
+Compare the actual running versions of the audio engine and VolMaster.
+
+Verify:
+
+- Port configuration.
+- Endpoint compatibility.
+- Response handling.
+- Connection monitoring.
+- Command reporting.
+
+Maintain a clear distinction between command transmission and confirmed television response.
+
+### Stage E — Experimental Research Modules
+
+After the main architecture and data flow are sufficiently documented, continue examining AI Shadow and other experimental modules.
+
+For AI Shadow, verify:
+
+- Training inputs.
+- Training labels.
+- Model validation.
+- Prediction behaviour.
+- Comparison with active AdBuster decisions.
+
+These modules should be evaluated in the context of the main AdBuster architecture, not treated as replacements for it.
+
+### Stage F — Data Quality and System Evaluation
+
+Use actual historical telemetry to examine:
+
+- Total sample count.
+- Recording time ranges.
+- Missing values.
+- Event distribution.
+- Decision distribution.
+- Consistency between database contents and model expectations.
+
+The results should be documented before making architectural changes.
+
+## 12. Architectural Principles
+
+Future development and documentation should preserve the following distinctions:
+
+- Observation is not the same as an event.
+- An event is not the same as context.
+- Context is not the same as a decision.
+- A decision is not the same as a command request.
+- A command request is not proof of successful IR transmission.
+- IR transmission is not proof of a confirmed television response.
+- A database column is not automatically a machine-learning feature.
+- An experimental research module is not automatically part of the operational control system.
+
+The main development priority remains AdBuster 3.0 NEXT as a complete system.
+
+CEPA Logic, telemetry, VolMaster and experimental AI modules should be evaluated according to their actual responsibilities and their contribution to the overall architecture.
+
+---
+
+**End of research notes.**
+
+This document is intended to evolve as additional source files are reviewed, system interactions are verified and further development work is completed.
