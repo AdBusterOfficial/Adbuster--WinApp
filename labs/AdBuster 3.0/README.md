@@ -18,6 +18,7 @@ For the experimental scope, initial observations, configuration details, and fol
 
 The NEXT branch contains ongoing development and research extending the original hybrid prototype.
 
+- [Open AdBuster 3.0 NEXT](https://adbusterofficial.github.io/Adbuster--WinApp/labs/AdBuster%203.0/NEXT/)
 - [Browse NEXT Documentation](https://adbusterofficial.github.io/Adbuster--WinApp/labs/AdBuster%203.0/NEXT/docs/)
 
 ---
