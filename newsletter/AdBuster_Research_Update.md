@@ -100,7 +100,11 @@ AdBuster 3.0 NEXT, CEPA Logic and AI Shadow represent related but distinct areas
 
 The objective is to continue developing, testing and analysing these components while documenting both their capabilities and limitations.
 
-Rather than presenting experimental implementations as finished solutions, this work records the actual development process, the evidence gathered so far and the questions that still need to be investigated.
+The research continues through experimentation, technical development and the exploration of new possibilities.
+
+AdBuster 3.0 NEXT provides a foundation for further work on system integration, contextual decision-making and experimental AI behaviour analysis.
+
+Each stage opens new opportunities to investigate how these technologies can work together and evolve.
 
 Independent research is a gradual process, and every verified step contributes to a better understanding of the technology.
 
