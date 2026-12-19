@@ -8,6 +8,11 @@
 
 ![Behaviour Zones](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/Behaviour%20Zones.png)
 
+<p align="center" style="padding-left: 1.5cm; padding-right: 1.5cm;">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/Behaviour%20Zones.png" width="100%" alt="Behaviour Zones">
+</p>
+
+
 ## 🤖 Overview
 CEPA Logic uses the *Behaviour Zones* model to monitor and stabilise device behaviour in real time.  
 Each zone represents a different stability level of the audio environment, allowing CEPA to react deterministically and avoid false triggers.  
