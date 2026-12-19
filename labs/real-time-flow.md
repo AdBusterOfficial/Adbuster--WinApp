@@ -6,7 +6,9 @@
 
 # Real‑Time Flow — Behaviour‑Based Volume Control
 
-![Real‑time flow diagram](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/real%E2%80%91time%20flow%20behind.png)
+<p align="center" style="padding-left: 1.5cm; padding-right: 1.5cm;">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/labs/real%E2%80%91time%20flow%20behind.png" width="100%" alt="AdBuster Real-Time Flow">
+</p>
 
 ## 🤖 Overview
 This diagram illustrates the behaviour‑driven real‑time volume control pipeline inside AdBuster PRO.  
