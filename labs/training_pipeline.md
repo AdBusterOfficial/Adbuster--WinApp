@@ -6,7 +6,9 @@
 
 # Audio‑ML Training Pipeline — AdBuster PRO / CEPA Logic
 
-![Training Pipeline Diagram](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/AdBuster_CEPA_ML_Training-pipeline.jpg)
+<p align="center" style="padding-left: 1.5cm; padding-right: 1.5cm;">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/labs/AdBuster_CEPA_ML_Training-pipeline.jpg" width="100%" alt="AdBuster CEPA ML Training Pipeline">
+</p>
 
 ## 🤖 Overview
 This document describes the full training pipeline used to build and deploy the audio‑ML classifier for **AdBuster PRO (CEPA Logic)**.  
