@@ -43,7 +43,7 @@ Its prediction categories include:
 - VOLUME_DOWN
 - VOLUME_UP
 
-AI Shadow generates its own predictions based on its model and input data. These can be compared with decisions made by the main AdBuster application, making it possible to examine where the two approaches agree or differ.
+AI Shadow generates its own predictions based on its model and input data. These can be examined alongside decisions made by the main AdBuster application, making it possible to investigate similarities and differences between the two approaches.
 
 The component operates in read-only observation mode. It does not control the television or send Broadlink commands. Its predictions remain separate from the active decision-making process.
 
@@ -59,7 +59,26 @@ In simple terms:
 
 **CEPA interprets the current situation. AI Shadow learns from historical behaviour and predicts possible actions independently.**
 
-Comparing their outputs provides an opportunity to investigate different approaches to decision-making without allowing the experimental model to interfere with the main application.
+Comparing their outputs offers an opportunity to investigate different approaches to decision-making without allowing the experimental model to interfere with the main application.
+
+## From Prediction to Behaviour Analysis
+
+An important direction for future AI Shadow development is the systematic recording of its own predictions.
+
+The current implementation generates independent behavioural predictions, but a dedicated mechanism for automatically preserving every prediction as a permanent historical record has not yet been established.
+
+A future development stage could introduce a separate prediction recorder. It would preserve proposed actions together with relevant input data, timestamps and available prediction results.
+
+Once sufficient historical data has been collected, this would make it possible to examine how AI Shadow predictions compare with decisions made by the main AdBuster system.
+
+Potential research areas include:
+
+- Identifying situations where AI Shadow and CEPA/AUTO propose different actions.
+- Examining recurring patterns in prediction disagreements.
+- Evaluating the consistency and repeatability of predictions.
+- Investigating the quality and limitations of the model's independent predictions.
+
+This recording mechanism would remain separate from the main control process. AI Shadow would continue operating in read-only observation mode, without directly controlling the television or issuing Broadlink commands.
 
 ## Verification and Further Research
 
@@ -69,10 +88,11 @@ The architectural review has also identified areas requiring further technical v
 - Model input features and training labels.
 - Training and validation methods.
 - Consistency between individual system components.
+- Existing prediction storage capabilities and the feasibility of a dedicated prediction history.
 
-These areas are important because a functioning prototype does not automatically mean that every component or prediction has been validated.
+The first step will be to verify the current implementation and determine exactly what prediction information is already available and whether any of it is being stored.
 
-The next stage of research will focus on examining these aspects, evaluating experimental results and documenting the behaviour of the system more thoroughly.
+A functioning prototype does not automatically mean that every component or prediction has been validated. Each area requires examination before stronger conclusions can be drawn.
 
 ## Continuing the Research
 
