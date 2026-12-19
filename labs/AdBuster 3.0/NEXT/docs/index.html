@@ -102,6 +102,60 @@ main a {
     color: #0969da;
 }
 
+/* TABLE DESIGN */
+
+main table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto;
+    margin: 26px 0 34px;
+    font-size: 14px;
+    line-height: 1.6;
+    background: #ffffff;
+    border: 1px solid #d8dee4;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+main thead th {
+    background: #edf2f7;
+    color: #24292f;
+    font-weight: 700;
+    text-align: left;
+    vertical-align: middle;
+    padding: 15px 17px;
+    border-bottom: 2px solid #d0d7de;
+}
+
+main tbody td {
+    padding: 14px 17px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #e5e7eb;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+main tbody tr:nth-child(even) {
+    background: #f7f9fc;
+}
+
+main tbody tr:hover {
+    background: #edf5ff;
+}
+
+main tbody td:first-child {
+    font-weight: 600;
+    color: #24292f;
+}
+
+main tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* CODE BLOCKS */
+
 main pre {
     overflow-x: auto;
     background: #f6f8fa;
@@ -120,12 +174,16 @@ main pre code {
     padding: 0;
 }
 
+/* FOOTER */
+
 footer {
     text-align: center;
     color: #57606a;
     padding: 25px;
     font-size: 13px;
 }
+
+/* RESPONSIVE LAYOUT */
 
 @media (max-width: 750px) {
     .layout {
@@ -138,6 +196,18 @@ footer {
 
     main {
         padding: 22px;
+    }
+
+    main table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        white-space: normal;
+    }
+
+    main th,
+    main td {
+        min-width: 140px;
     }
 }
 </style>
