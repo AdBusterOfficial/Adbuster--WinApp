@@ -1,4 +1,5 @@
 ![AdBuster Banner](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/banner.png?raw=true)
+![AdBuster Banner](https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/AdBuster_Win_BLUE.jpg)
 
 <p align="center">
   <img
