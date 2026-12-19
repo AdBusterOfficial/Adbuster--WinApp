@@ -14,7 +14,9 @@ This layer is responsible for confirming the reliability of the model’s output
 
 ## Diagram
 
-![CEPA Logic — ML Validation Layer](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/CEPAlogic_MLvalidation_layer.png)
+<p align="center" style="padding-left: 1.5cm; padding-right: 1.5cm;">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/CEPAlogic_MLvalidation_layer.png" width="100%" alt="CEPA Logic ML Validation Layer">
+</p>
 
 The diagram shows the flow:
 
