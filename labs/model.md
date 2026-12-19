@@ -18,7 +18,9 @@ PKL files are not human‑readable, so a visual preview is provided instead.
 
 <br>
 
-![ad_detector.pkl](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/ad_detector.pkl.png)
+<p align="center" style="padding-left: 1.5cm; padding-right: 1.5cm;">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/labs/ad_detector.pkl.png" width="100%" alt="AdBuster Ad Detector">
+</p>
 
 **Model file location:**  
 `ad_detector.pkl`  
@@ -72,7 +74,9 @@ The dataset consists of behaviour‑extracted numerical features followed by a l
 
 Below is a preview of the CSV file:
 
-![data.csv](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/data.csv.png)
+<p align="center" style="padding-left: 1.5cm; padding-right: 1.5cm;">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/labs/data.csv.png" width="100%" alt="AdBuster Data CSV">
+</p>
 
 *This preview shows the structure of the data used to train the classifier.*
 
