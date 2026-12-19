@@ -255,14 +255,6 @@ async function loadDocumentation() {
 
         content.innerHTML = DOMPurify.sanitize(html);
 
-        content.querySelectorAll("img").forEach(img => {
-
-            img.loading = "lazy";
-            img.style.maxWidth = "100%";
-            img.style.height = "auto";
-
-        });
-
     } catch (error) {
 
         content.innerHTML = `
