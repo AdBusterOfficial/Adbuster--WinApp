@@ -3,12 +3,9 @@
 
 **AdBuster Research Labs**
 
-| Document information | Details |
-|---|---|
-| **Document status** | Project development comparison |
-| **Date** | 18 December 2026 |
-| **Project** | AdBuster Research Labs |
-| **Author** | D.P-G. |
+Project development comparison  
+18 December 2026  
+Author: D.P-G.
 
 ---
 
