@@ -6,8 +6,6 @@
 
 # Behaviour Zones — CEPA Stability Model
 
-![Behaviour Zones](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/Behaviour%20Zones.png)
-
 <p align="center" style="padding-left: 1.5cm; padding-right: 1.5cm;">
   <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/Behaviour%20Zones.png" width="100%" alt="Behaviour Zones">
 </p>
