@@ -34,7 +34,7 @@ AI Shadow is a separate experimental research component within AdBuster 3.0 NEXT
 
 It investigates whether historical system telemetry and previously recorded decisions can be used to train a model that independently predicts possible system actions.
 
-The initial implementation uses a Random Forest classification model, trained using historical observations and previously recorded CEPA/AUTO decisions as training references.
+The initial implementation uses a Random Forest classification model, trained using historical observations and previously recorded system decisions as training references.
 
 Its prediction categories include:
 
@@ -61,24 +61,24 @@ In simple terms:
 
 Comparing their outputs offers an opportunity to investigate different approaches to decision-making without allowing the experimental model to interfere with the main application.
 
-## From Prediction to Behaviour Analysis
+## Future Development of AI Shadow
 
 An important direction for future AI Shadow development is the systematic recording of its own predictions.
 
 The current implementation generates independent behavioural predictions, but a dedicated mechanism for automatically preserving every prediction as a permanent historical record has not yet been established.
 
-A future development stage could introduce a separate prediction recorder. It would preserve proposed actions together with relevant input data, timestamps and available prediction results.
+A future development stage could introduce a mechanism to save proposed actions together with relevant input data, timestamps and available prediction results.
 
 Once sufficient historical data has been collected, this would make it possible to examine how AI Shadow predictions compare with decisions made by the main AdBuster system.
 
 Potential research areas include:
 
-- Identifying situations where AI Shadow and CEPA/AUTO propose different actions.
-- Examining recurring patterns in prediction disagreements.
+- Identifying situations where AI Shadow proposes a different action from the main system.
+- Examining recurring patterns in these differences.
 - Evaluating the consistency and repeatability of predictions.
 - Investigating the quality and limitations of the model's independent predictions.
 
-This recording mechanism would remain separate from the main control process. AI Shadow would continue operating in read-only observation mode, without directly controlling the television or issuing Broadlink commands.
+Any future recording mechanism would remain separate from the main control process. AI Shadow would continue operating in read-only observation mode, without directly controlling the television or issuing Broadlink commands.
 
 ## Verification and Further Research
 
@@ -88,7 +88,7 @@ The architectural review has also identified areas requiring further technical v
 - Model input features and training labels.
 - Training and validation methods.
 - Consistency between individual system components.
-- Existing prediction storage capabilities and the feasibility of a dedicated prediction history.
+- Existing prediction storage capabilities and the possibility of preserving AI Shadow's predictions in a separate history.
 
 The first step will be to verify the current implementation and determine exactly what prediction information is already available and whether any of it is being stored.
 
