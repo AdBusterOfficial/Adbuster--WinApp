@@ -2,13 +2,11 @@
 # AdBuster 3.0 NEXT
 ## Consolidated System Architecture and Audit Notes
 
-| Document information | Details |
-|---|---|
-| **Document status** | Consolidated research record |
-| **Last reviewed** | 18 December 2026 |
-| **Project status** | Experimental prototype — ongoing research and verification |
-| **Purpose** | Preserve the implementation facts established during the source-code review so the same files do not need to be re-examined during the next development sessions. |
+Consolidated research record, last reviewed 18 December 2026.
 
+**Project status:** Experimental prototype — ongoing research and verification.
+
+**Purpose:** Preserve the implementation facts established during the source-code review so the same files do not need to be re-examined during the next development sessions.
 ---
 
 ## 1. Scope and evidence rules
