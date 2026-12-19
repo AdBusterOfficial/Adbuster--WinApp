@@ -17,7 +17,9 @@ This branch exists purely for research and validation purposes.
 
 The image below presents the current evaluation results of the experimental model:
 
-![AD Detection Upgrade](https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/AD_detection_upgrade.png)
+<p align="center" style="padding-left: 1.5cm; padding-right: 1.5cm;">
+  <img src="https://raw.githubusercontent.com/AdBusterOfficial/Adbuster--WinApp/main/labs/AD_detection_upgrade.png" width="100%" alt="AdBuster AD Detection Upgrade">
+</p>
 
 ### Main Metrics
 - **Accuracy:** 0.80  
