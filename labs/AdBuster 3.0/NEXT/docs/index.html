@@ -304,9 +304,17 @@ async function loadDocument(filename) {
             if (localDocument) {
                 link.href = "?doc=" + encodeURIComponent(localDocument);
                 link.removeAttribute("target");
+                link.removeAttribute("rel");
             } else if (/^https?:\/\//i.test(href)) {
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
+                const linkUrl = new URL(href, window.location.href);
+
+                if (linkUrl.hostname === window.location.hostname) {
+                    link.removeAttribute("target");
+                    link.removeAttribute("rel");
+                } else {
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                }
             }
         });
 
