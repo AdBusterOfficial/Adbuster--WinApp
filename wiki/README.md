@@ -48,7 +48,7 @@ This knowledge base brings together the framework's concepts, methodology, desig
 
 ### 🎮 Interactive Demonstrations & Research Labs
 
-- **[Interactive Demonstrations & Research Labs](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/Interactive-Demonstrations-%26-Research-Labs/)**
+- **[Interactive Demonstrations & Research Labs](https://adbusterofficial.github.io/Adbuster--WinApp/wiki/#wiki=Interactive%20Demonstrations%20%26%20Research%20Labs)**
 
 ### 🧪 Research & Development
 
