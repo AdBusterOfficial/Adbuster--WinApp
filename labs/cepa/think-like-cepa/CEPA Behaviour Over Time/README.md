@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="CEPA_behavior_over_time.png" alt="CEPA Behaviour Over Time" width="700">
+</p>
 
 # CEPA Behaviour Over Time
 
