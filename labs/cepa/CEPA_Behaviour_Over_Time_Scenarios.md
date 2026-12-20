@@ -1,318 +1,363 @@
 # CEPA Behaviour Over Time
 ## 10 Interactive Research Scenarios
 
-These scenarios demonstrate the potential of CEPA Logic to interpret changing audio conditions, recognise behavioural patterns and make context-aware decisions over time.
+These ten scenarios demonstrate how CEPA Logic can interpret sequences of audio events, evaluate behavioural patterns and make context-aware decisions over time.
 
-The demonstrations are designed to illustrate the reasoning behind the CEPA concept through realistic television-viewing situations.
+Each scenario contains five successive observations. The interpretation develops as new information becomes available, allowing CEPA to evaluate not only individual events but also their relationships, timing and surrounding conditions.
+
+The final decision depends on the complete sequence and the selected context. The same scenario can therefore lead to different decisions when the available contextual information changes.
 
 The five stages of interpretation are:
 
 **OBSERVATION → EVENT → CONTEXT → BEHAVIOUR → DECISION**
 
+The decision may lead to one of three outcomes:
+
+- **ACT** — take a justified corrective action.
+- **IGNORE** — recognise that no corrective action is necessary.
+- **WAIT** — continue observing because the available evidence is insufficient or uncertain.
+
 ---
 
 ## 01. REPEAT — Repeated Loudness Events
 
-**Real-life situation**
+### Real-life situation
 
-During a television programme, several advertising breaks introduce noticeable increases in audio loudness. Similar changes occur repeatedly, followed by returns to the previous listening level.
+During a television programme, several advertising breaks introduce noticeable increases in audio loudness. Similar changes occur repeatedly, followed by returns towards the previous listening level.
 
-**Sequence of events**
+### Sequence of observations
 
-1. The audio level suddenly increases.
-2. The level returns towards normal.
+1. A sudden increase in audio level is detected.
+2. The level returns towards its previous range.
 3. Another similar increase occurs.
-4. The pattern repeats during subsequent programme segments.
-5. CEPA evaluates the accumulated behavioural pattern.
+4. The pattern appears again during a subsequent programme segment.
+5. CEPA evaluates the accumulated events, their magnitude, timing and relationship to the surrounding context.
 
-**CEPA interpretation**
+### CEPA interpretation
 
-CEPA considers repetition, timing, the magnitude of changes and the surrounding context. It evaluates whether separate events form a meaningful recurring pattern rather than treating every increase as an isolated incident.
+CEPA considers whether separate loudness events form a recurring behavioural pattern. Repetition alone does not establish that corrective action is necessary.
 
-**Illustrative decision**
+The system also evaluates whether the observed changes are consistent with the normal programme routine or represent a meaningful departure from expected conditions.
 
-A repeated undesirable loudness pattern may justify a volume reduction, subject to the overall interpretation.
+### Context-dependent decision
 
-**What this demonstrates**
+- **UNKNOWN — ACT:** The accumulated pattern indicates a sufficiently significant undesirable change.
+- **ROUTINE — WAIT:** The available information does not establish whether the repeated increases are normal for this programme.
+- **CHANGED — WAIT:** The changed conditions require further evaluation before applying the previous interpretation.
+- **SUPPORT — ACT:** Additional independent evidence confirms the significant repeated loudness pattern.
 
-The ability to interpret repeated events as part of a larger behavioural pattern.
+### What this demonstrates
+
+The ability to recognise recurring patterns while considering whether their repetition has genuine significance.
 
 ---
 
 ## 02. ROUTINE — Recognising Programme Routines
 
-**Real-life situation**
+### Real-life situation
 
 A viewer regularly watches a television programme containing recurring musical introductions, dialogue, transitions and characteristic sound sequences.
 
-**Sequence of events**
+### Sequence of observations
 
 1. The programme begins with its characteristic music.
 2. The audio level changes during dialogue.
 3. A familiar transition occurs.
-4. Music returns.
-5. A louder segment appears during the programme.
+4. Music returns in its usual programme context.
+5. CEPA evaluates whether the observed sequence is consistent with the established programme routine.
 
-**CEPA interpretation**
+### CEPA interpretation
 
-CEPA evaluates the relationship between recurring audio events and their context. It distinguishes between expected changes in programme content and changes that may negatively affect listening comfort.
+CEPA considers the relationship between recurring audio events and their context.
 
-Repeated observations can contribute to a better understanding of normal programme behaviour.
+It distinguishes expected programme variations from changes that may negatively affect listening comfort.
 
-**Illustrative decision**
+A familiar sequence should not automatically be treated as an undesirable loudness event.
 
-No volume adjustment is necessary during expected programme transitions. A correction may be considered when an unwanted loudness change occurs.
+### Context-dependent decision
 
-**What this demonstrates**
+- **UNKNOWN — WAIT:** The available observations are not sufficient to establish a reliable routine.
+- **ROUTINE — IGNORE:** The sequence matches the established programme behaviour and requires no correction.
+- **CHANGED — WAIT:** The changed conditions make the previous routine an unreliable reference.
+- **SUPPORT — IGNORE:** Additional evidence confirms that the observed changes are consistent with the normal routine.
 
-The potential to understand recurring behavioural structures instead of reacting to every audio change.
+### What this demonstrates
+
+The ability to recognise expected behavioural structures and avoid unnecessary reactions to normal programme content.
 
 ---
 
 ## 03. CONFLICT — Conflicting Signals
 
-**Real-life situation**
+### Real-life situation
 
 The audio level increases significantly, but the available contextual information suggests that the sound may be part of the programme rather than an advertisement.
 
-**Sequence of events**
+### Sequence of observations
 
 1. A noticeable increase in loudness occurs.
 2. The advertisement classifier indicates a possible advertisement.
 3. The audio context suggests music or programme content.
-4. Further observations provide additional information.
-5. CEPA reassesses the situation using the combined evidence.
+4. Further observations provide additional but not decisive information.
+5. CEPA evaluates the relationship between the conflicting signals.
 
-**CEPA interpretation**
+### CEPA interpretation
 
-Different observations may suggest different explanations. CEPA evaluates their relationships and considers the reliability and relevance of the available information.
+Different observations may suggest different explanations.
 
-It should not automatically prioritise one signal without considering the wider context.
+CEPA evaluates their relationships and considers the reliability and relevance of the available information. It does not automatically prioritise one signal without considering the wider context.
 
-**Illustrative decision**
+### Context-dependent decision
 
-Maintain the current volume while the interpretation remains uncertain, or apply a correction when the evidence becomes sufficiently convincing.
+- **UNKNOWN — WAIT:** The available evidence does not establish a sufficiently reliable interpretation.
+- **ROUTINE — WAIT:** A familiar programme pattern does not resolve the conflict between the signals.
+- **CHANGED — WAIT:** The changed conditions introduce additional uncertainty.
+- **SUPPORT — WAIT:** The available supporting information does not eliminate the conflict sufficiently to justify action.
 
-**What this demonstrates**
+### What this demonstrates
 
-Context-aware reasoning when different signals do not provide the same interpretation.
+The importance of cautious interpretation when different signals do not support the same conclusion.
 
 ---
 
 ## 04. FALSE — False Loudness Trigger
 
-**Real-life situation**
+### Real-life situation
 
 A film contains a sudden explosion, musical accent or dramatic sound effect. The brief increase resembles an unwanted loudness event.
 
-**Sequence of events**
+### Sequence of observations
 
 1. The audio level increases sharply.
 2. The system identifies a sudden event.
 3. The increase is very brief.
-4. The audio level quickly returns to normal.
-5. No persistent undesirable pattern develops.
+4. The audio level quickly returns to its previous range.
+5. CEPA evaluates whether the event developed into a persistent undesirable condition.
 
-**CEPA interpretation**
+### CEPA interpretation
 
-CEPA considers the duration, magnitude and context of the event. A short dramatic sound effect should not automatically be interpreted as a sustained loudness problem.
+CEPA considers the duration, magnitude and context of the event.
 
-The system evaluates whether the event has lasting significance.
+A short dramatic sound effect should not automatically be interpreted as a sustained loudness problem. The absence of a continuing pattern is important when evaluating whether intervention is justified.
 
-**Illustrative decision**
+### Context-dependent decision
 
-No volume correction is necessary.
+- **UNKNOWN — IGNORE:** The event was brief and did not develop into a persistent loudness problem.
+- **ROUTINE — IGNORE:** The event is consistent with expected programme behaviour.
+- **CHANGED — WAIT:** The changed conditions make the previous interpretation insufficient.
+- **SUPPORT — IGNORE:** Additional evidence confirms the absence of a continuing undesirable pattern.
 
-**What this demonstrates**
+### What this demonstrates
 
-The ability to distinguish between a temporary audio event and a change that genuinely requires intervention.
+The ability to distinguish a temporary audio event from a change that genuinely requires intervention.
 
 ---
 
 ## 05. DRIFT — Gradual Loudness Drift
 
-**Real-life situation**
+### Real-life situation
 
 During a long television programme, the audio gradually becomes louder. There is no single dramatic increase, but the overall listening level slowly changes.
 
-**Sequence of events**
+### Sequence of observations
 
-1. The programme begins at a comfortable level.
+1. The programme begins at a comfortable reference level.
 2. The audio level increases slightly.
 3. Further small increases occur.
-4. The deviation from the reference level becomes more noticeable.
-5. The overall trend indicates a sustained change.
+4. The accumulated deviation becomes more noticeable.
+5. CEPA evaluates the direction, duration and magnitude of the overall change against the relevant reference range.
 
-**CEPA interpretation**
+### CEPA interpretation
 
-CEPA analyses the direction, duration and magnitude of the change. It considers whether several small variations form a meaningful trend.
+CEPA analyses the accumulated behaviour rather than treating every small variation as an isolated event.
 
-A gradual change may be more significant than any individual measurement suggests.
+A gradual change may become significant even when individual measurements appear relatively small.
 
-**Illustrative decision**
+A known programme routine does not automatically explain or justify a deviation that exceeds its expected range.
 
-A controlled volume reduction may be appropriate when the accumulated deviation becomes undesirable.
+### Context-dependent decision
 
-**What this demonstrates**
+- **UNKNOWN — ACT:** The accumulated deviation is sufficiently significant to justify correction.
+- **ROUTINE — ACT:** The observed drift exceeds the expected routine range and is not explained by normal programme behaviour.
+- **CHANGED — WAIT:** The changed conditions require a new reference before the deviation can be assessed reliably.
+- **SUPPORT — ACT:** Additional independent evidence confirms the significant deviation.
 
-The ability to recognise gradual behavioural changes that cannot be understood by examining isolated measurements.
+### What this demonstrates
+
+The ability to recognise gradual behavioural changes and evaluate their accumulated significance.
 
 ---
 
 ## 06. CHANGE — Changing Audio Context
 
-**Real-life situation**
+### Real-life situation
 
-A television programme moves into an advertising break and later returns to normal broadcasting.
+A television programme moves from normal dialogue into an advertising break and later returns to the original programme.
 
-**Sequence of events**
+### Sequence of observations
 
 1. Normal programme dialogue is detected.
-2. The audio context changes.
-3. An advertising segment begins with noticeably louder audio.
-4. The system identifies the changed context and evaluates the loudness.
-5. The original programme returns.
-6. CEPA recognises that the previous context is no longer present.
+2. The audio context begins to change.
+3. An advertising segment starts with noticeably louder audio.
+4. CEPA evaluates the new context and the significance of the loudness change.
+5. The original programme returns, requiring the system to reassess the previous interpretation.
 
-**CEPA interpretation**
+### CEPA interpretation
 
 CEPA evaluates how a change in context affects the meaning of the observed audio level.
 
-The same loudness value may have a different significance depending on whether the viewer is listening to dialogue, music or an advertising segment.
+The same loudness value may have a different significance depending on whether the viewer is listening to dialogue, music or advertising.
 
-When the situation changes again, the interpretation must also change.
+When the surrounding conditions change, the previous interpretation must not be applied automatically.
 
-**Illustrative decision**
+### Context-dependent decision
 
-Reduce excessive advertising loudness and avoid unnecessary additional corrections when the original programme resumes.
+- **UNKNOWN — WAIT:** The new context has not been sufficiently established to justify a reliable decision.
+- **ROUTINE — WAIT:** The previous routine does not provide sufficient evidence for interpreting the new conditions.
+- **CHANGED — ACT:** The new context has been evaluated and the excessive loudness is confirmed relative to the appropriate reference.
+- **SUPPORT — ACT:** Additional evidence confirms the excessive loudness under the changed conditions.
 
-**What this demonstrates**
+### What this demonstrates
 
-The importance of contextual interpretation and adapting behaviour when the surrounding situation changes.
+The ability to adapt interpretation when the surrounding situation changes and to reassess behaviour rather than relying blindly on previous conditions.
 
 ---
 
 ## 07. GAP — Irregular Event Intervals
 
-**Real-life situation**
+### Real-life situation
 
 Several loudness increases occur during a programme, but the intervals between them are irregular. Some events occur close together, while others are separated by longer periods.
 
-**Sequence of events**
+### Sequence of observations
 
 1. The first loudness event occurs.
 2. A second event follows after a short interval.
 3. A longer period of normal audio follows.
 4. Another increase occurs.
-5. A further event appears after a different interval.
+5. A further event appears after a different interval, leaving the overall relationship uncertain.
 
-**CEPA interpretation**
+### CEPA interpretation
 
 CEPA considers not only the events themselves but also their temporal relationships.
 
 Irregular intervals may indicate changing programme behaviour rather than a predictable repeating sequence.
 
-The system evaluates whether the events are related and whether their combined significance justifies a response.
+The system evaluates whether the events are related and whether their combined significance can be established reliably.
 
-**Illustrative decision**
+### Context-dependent decision
 
-Continue observation when the relationship between events remains uncertain. Consider a correction when the overall pattern indicates a persistent loudness problem.
+- **UNKNOWN — WAIT:** The irregular events do not establish a sufficiently reliable pattern.
+- **ROUTINE — WAIT:** The available routine information does not explain the irregular intervals sufficiently.
+- **CHANGED — WAIT:** The changed conditions introduce further uncertainty about the relationship between events.
+- **SUPPORT — WAIT:** The available supporting information does not establish a sufficiently reliable basis for action.
 
-**What this demonstrates**
+### What this demonstrates
 
-The importance of time relationships when interpreting events that do not follow a regular rhythm.
+The importance of temporal relationships when interpreting events that do not follow a regular rhythm.
 
 ---
 
 ## 08. MISSING — Incomplete Information
 
-**Real-life situation**
+### Real-life situation
 
 The audio changes, but some observations are unavailable or insufficient. The system cannot confidently establish what caused the change.
 
-**Sequence of events**
+### Sequence of observations
 
 1. An increase in audio level is observed.
 2. Some contextual information is unavailable.
 3. Further measurements provide only partial evidence.
-4. The available information does not establish a reliable pattern.
-5. New observations become available.
+4. The available information does not establish a reliable behavioural pattern.
+5. CEPA evaluates the remaining evidence and identifies what is still unknown.
 
-**CEPA interpretation**
+### CEPA interpretation
 
-CEPA considers the limitations of the available information. It distinguishes between what is known, what is uncertain and what cannot yet be established.
+CEPA considers the limitations of the available information.
+
+It distinguishes between what has been observed, what can reasonably be interpreted and what cannot yet be established.
 
 A lack of evidence should not automatically be interpreted as evidence that nothing happened.
 
-**Illustrative decision**
+### Context-dependent decision
 
-Avoid unnecessary correction until sufficient information becomes available.
+- **UNKNOWN — WAIT:** Essential information is missing.
+- **ROUTINE — WAIT:** A known routine cannot replace the missing observations.
+- **CHANGED — WAIT:** The changed conditions cannot be evaluated reliably with incomplete information.
+- **SUPPORT — WAIT:** Additional information remains insufficient to establish a justified decision.
 
-**What this demonstrates**
+### What this demonstrates
 
-The importance of uncertainty awareness and avoiding decisions based on incomplete information.
+The importance of uncertainty awareness and avoiding decisions based on incomplete evidence.
 
 ---
 
 ## 09. RECOVERY — Return to Normal Conditions
 
-**Real-life situation**
+### Real-life situation
 
-An advertising segment causes an increase in loudness. After the segment ends, the programme returns to its previous listening level.
+An advertising segment causes an increase in loudness. After the segment ends, the programme returns towards its previous listening level.
 
-**Sequence of events**
+### Sequence of observations
 
 1. The system identifies an undesirable loudness increase.
-2. A volume reduction is considered or initiated.
+2. A corrective response may be considered or initiated.
 3. The advertising segment ends.
 4. The audio returns towards the normal programme level.
-5. CEPA recognises the changing conditions.
-6. The system evaluates whether further correction is necessary.
+5. CEPA evaluates whether stable conditions have returned and whether further correction is necessary.
 
-**CEPA interpretation**
+### CEPA interpretation
 
 CEPA considers the transition from an undesirable condition towards a stable listening environment.
 
-Recovery is not simply the disappearance of an event. It is a change in the overall behavioural situation.
+Recovery is not simply the disappearance of an event. It represents a change in the overall behavioural situation.
 
-The system should avoid unnecessary corrective actions once the original conditions have returned.
+Once the original conditions have returned, further corrective action may no longer be necessary.
 
-**Illustrative decision**
+### Context-dependent decision
 
-Stop further reductions and maintain a comfortable listening level.
+- **UNKNOWN — IGNORE:** The observations indicate that the undesirable condition has ended and further correction is not justified.
+- **ROUTINE — IGNORE:** The audio has returned to the expected programme behaviour.
+- **CHANGED — WAIT:** The changed conditions require further evaluation before confirming stable recovery.
+- **SUPPORT — IGNORE:** Additional evidence confirms a stable return towards the appropriate reference level.
 
-**What this demonstrates**
+### What this demonstrates
 
-The ability to recognise recovery and prevent unnecessary corrective behaviour.
+The ability to recognise recovery, stop unnecessary corrective behaviour and avoid continuing an action after its original justification has disappeared.
 
 ---
 
 ## 10. AMBIGUOUS — Ambiguous Situation
 
-**Real-life situation**
+### Real-life situation
 
 A television programme moves from dialogue to music while the audio level increases. At the same time, the advertisement classifier produces an uncertain result.
 
-**Sequence of events**
+### Sequence of observations
 
 1. Normal dialogue is observed.
 2. The audio level begins to increase.
 3. Music becomes more prominent.
 4. The classifier produces an uncertain result.
-5. Additional changes provide further contextual information.
-6. CEPA reassesses the complete situation.
+5. Additional observations provide more information, but the overall interpretation remains ambiguous.
 
-**CEPA interpretation**
+### CEPA interpretation
 
-The same audio change may have several possible explanations. CEPA considers the available observations, their temporal relationships and the changing context.
+The same audio change may have several possible explanations.
 
-Rather than forcing an immediate conclusion, the system evaluates which interpretation best explains the overall situation.
+CEPA considers the available observations, their temporal relationships and the changing context.
 
-**Illustrative decision**
+Rather than forcing an immediate conclusion, it evaluates which interpretation best explains the overall situation.
 
-Maintain the current volume while the situation remains ambiguous, or apply a correction if subsequent observations establish a sufficiently clear reason.
+### Context-dependent decision
 
-**What this demonstrates**
+- **UNKNOWN — WAIT:** Several explanations remain possible.
+- **ROUTINE — WAIT:** The known routine does not resolve the ambiguity.
+- **CHANGED — WAIT:** The changed conditions introduce uncertainty that requires further observation.
+- **SUPPORT — WAIT:** The additional information does not establish a sufficiently clear reason for intervention.
+
+### What this demonstrates
 
 The ability to handle situations in which several interpretations are possible and avoid premature decisions.
 
@@ -322,8 +367,12 @@ The ability to handle situations in which several interpretations are possible a
 
 These ten scenarios illustrate different aspects of contextual and behavioural analysis.
 
-They demonstrate how CEPA Logic can move beyond isolated audio measurements towards a more comprehensive interpretation of events, relationships, context and changing conditions.
+Across the demonstration, CEPA evaluates five successive observations under four different contextual conditions, producing forty possible scenario-context decision combinations.
+
+The three possible outcomes — ACT, IGNORE and WAIT — are not assigned permanently to individual scenarios. They depend on the complete sequence, the available evidence and the context in which the events occur.
 
 The central principle is:
 
-**A system should not only detect what has changed. It should interpret why the change matters, how it relates to previous events and whether any action is justified.**
+**A system should not only detect what has changed. It should interpret why the change matters, how it relates to previous events, whether the surrounding context changes its meaning and whether any action is justified.**
+
+CEPA Logic demonstrates a concept of decision-making based on relationships, context and behavioural development over time — rather than isolated measurements or automatic reactions.
