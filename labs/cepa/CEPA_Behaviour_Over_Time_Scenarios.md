@@ -365,14 +365,14 @@ The ability to handle situations in which several interpretations are possible a
 
 ## Overall Research Message
 
-These ten scenarios illustrate different aspects of contextual and behavioural analysis.
+These ten scenarios illustrate how CEPA Logic interprets changing audio conditions through observation, event recognition, contextual analysis and behavioural evaluation.
 
-Across the demonstration, CEPA evaluates five successive observations under four different contextual conditions, producing forty possible scenario-context decision combinations.
+Each scenario presents a sequence of five observations and can be examined under four different contexts.
 
-The three possible outcomes — ACT, IGNORE and WAIT — are not assigned permanently to individual scenarios. They depend on the complete sequence, the available evidence and the context in which the events occur.
+Depending on the complete situation, CEPA may reach one of three decisions:
 
-The central principle is:
+**ACT — IGNORE — WAIT**
 
-**A system should not only detect what has changed. It should interpret why the change matters, how it relates to previous events, whether the surrounding context changes its meaning and whether any action is justified.**
+The purpose is to demonstrate that a meaningful decision should result from understanding the relationship between events, their context and their development over time.
 
-CEPA Logic demonstrates a concept of decision-making based on relationships, context and behavioural development over time — rather than isolated measurements or automatic reactions.
+**CEPA Logic goes beyond detecting changes. It explores how to interpret them and determine when a response is justified.**
