@@ -26,7 +26,7 @@ Rather than evaluating isolated events, the demonstration explores relationships
 
 ### Interactive Demonstration
 
-**[Open CEPA Behaviour Over Time](./CEPA_Behaviour_Over_Time_FINAL.html)**
+**[Open CEPA Behaviour Over Time](https://adbusterofficial.github.io/Adbuster--WinApp/labs/cepa/think-like-cepa/CEPA%20Behaviour%20Over%20Time/)**
 
 ### Research Scope
 
