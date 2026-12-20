@@ -7,15 +7,22 @@ Each scenario contains five successive observations. The interpretation develops
 
 The final decision depends on the complete sequence and the selected context. The same scenario can therefore lead to different decisions when the available contextual information changes.
 
-The five stages of interpretation are:
+### The Five Stages of Interpretation
 
 **OBSERVATION → EVENT → CONTEXT → BEHAVIOUR → DECISION**
 
-The decision may lead to one of three outcomes:
+### Four Context Conditions
 
-- **ACT** — take a justified corrective action.
-- **IGNORE** — recognise that no corrective action is necessary.
-- **WAIT** — continue observing because the available evidence is insufficient or uncertain.
+- **UNKNOWN** — No sufficiently reliable contextual explanation has been established.
+- **ROUTINE** — The observations can be compared with an established programme routine.
+- **CHANGED** — The surrounding conditions have changed and require reassessment.
+- **SUPPORT** — Additional independent evidence is available to support the interpretation.
+
+### Three Possible Decisions
+
+- **ACT** — Take a justified corrective action.
+- **IGNORE** — Recognise that no corrective action is necessary.
+- **WAIT** — Continue observing because the available evidence is insufficient or uncertain.
 
 ---
 
@@ -302,10 +309,10 @@ An advertising segment causes an increase in loudness. After the segment ends, t
 ### Sequence of observations
 
 1. The system identifies an undesirable loudness increase.
-2. A corrective response may be considered or initiated.
+2. An initial corrective response may be applied if the evidence justifies it.
 3. The advertising segment ends.
 4. The audio returns towards the normal programme level.
-5. CEPA evaluates whether stable conditions have returned and whether further correction is necessary.
+5. CEPA evaluates whether stable conditions have returned and whether any further correction is necessary.
 
 ### CEPA interpretation
 
@@ -313,7 +320,7 @@ CEPA considers the transition from an undesirable condition towards a stable lis
 
 Recovery is not simply the disappearance of an event. It represents a change in the overall behavioural situation.
 
-Once the original conditions have returned, further corrective action may no longer be necessary.
+Once the original conditions have returned, further corrective action may no longer be necessary. A previous correction should not continue simply because it was justified earlier.
 
 ### Context-dependent decision
 
