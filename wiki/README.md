@@ -46,6 +46,10 @@ This knowledge base brings together the framework's concepts, methodology, desig
 - [CEPA Case Studies](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Case-Studies)
 - [CEPA Use Cases](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Use-Cases)
 
+### 🎮 Interactive Demonstrations & Research Labs
+
+- **[[Interactive Demonstrations & Research Labs]]**
+
 ### 🧪 Research & Development
 
 - [Audio-ML Training Pipeline — Experimental Research](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/Audio-ML-Training-Pipeline-—-Experimental-Research)
