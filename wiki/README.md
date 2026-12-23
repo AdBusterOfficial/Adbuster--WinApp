@@ -59,6 +59,7 @@ This knowledge base brings together the framework's concepts, methodology, desig
 - [CEPA ML Validation](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-ML-Validation)
 - [Fallback Logic — Experimental CEPA PRO Model](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/Fallback-Logic-—-Experimental-CEPA-PRO-Model)
 - [AdBuster PRO — Laboratory System Configuration](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/AdBuster-PRO-—-Laboratory-System-Configuration)
+- [CEPA Logic – Potential Cross‐Domain Applications](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/CEPA-Logic-%E2%80%93-Potential-Cross%E2%80%90Domain-Applications)
 - [Publications](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/Publications)
 - [Roadmap](https://github.com/AdBusterOfficial/Adbuster--WinApp/wiki/Roadmap)
 
