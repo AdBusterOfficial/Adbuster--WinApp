@@ -51,7 +51,6 @@ body {
 }
 
 .markdown-body h3 { font-size: 1.25em; }
-
 .markdown-body p { margin: 0 0 16px; }
 
 .markdown-body a {
@@ -105,6 +104,42 @@ body {
     background: transparent;
 }
 
+/* CEPA Knowledge Base – Markdown tables */
+.markdown-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0 24px;
+    color: #172b4d;
+    background: #ffffff;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.markdown-body thead {
+    background: #ffffff;
+}
+
+.markdown-body th,
+.markdown-body td {
+    border: 1px solid #cbd5e1;
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.markdown-body th {
+    font-weight: 600;
+    color: #172b4d;
+}
+
+.markdown-body tbody tr:nth-child(even) {
+    background: #f3f6f9;
+}
+
+.markdown-body tbody tr:hover {
+    background: #eaf0f6;
+}
+
 #article-view { display: none; }
 
 .back-button {
@@ -136,13 +171,27 @@ body {
     border-radius: 6px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
     .container {
         margin: 20px auto;
         padding: 0 16px;
     }
+
     .markdown-body h1 { font-size: 1.7em; }
     .markdown-body h2 { font-size: 1.35em; }
+
+    .markdown-body table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        font-size: 14px;
+    }
+
+    .markdown-body th,
+    .markdown-body td {
+        min-width: 140px;
+        padding: 8px 10px;
+    }
 }
 </style>
 </head>
@@ -200,7 +249,11 @@ function convertWikiLinks(markdown) {
 }
 
 function renderMarkdown(markdown, sourceURL) {
-    const html = marked.parse(convertWikiLinks(markdown));
+    const html = marked.parse(convertWikiLinks(markdown), {
+        gfm: true,
+        breaks: false
+    });
+
     const wrapper = document.createElement("div");
     wrapper.innerHTML = html;
 
@@ -253,7 +306,6 @@ async function openHome(updateHistory = false) {
     articleView.style.display = "none";
 
     try {
-        // Home.md is already included in this URL.
         const markdown = await fetchMarkdown(HOME_URL);
 
         homeView.innerHTML = renderMarkdown(markdown, HOME_URL);
@@ -362,3 +414,4 @@ initialize();
 
 </body>
 </html>
+
