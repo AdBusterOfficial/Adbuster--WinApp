@@ -17,19 +17,28 @@ Its current capabilities include:
 - Producing structured research reports.
 - Identifying relationships between information found in different documents.
 
-The research workflow uses deterministic processing, without requiring an additional cloud-based language model.
+The research workflow uses deterministic processing and does not require an additional cloud-based language model.
 
 ## 2. Research example — CEPA Logic
 
 A research task analysing the available CEPA Logic documentation produced:
 
-- 30 relevant information fragments.
-- 22 source documents.
-- A structured thematic analysis covering the main areas of the project.
+- **8 main thematic areas** covering the CEPA Logic framework.
+- **30 relevant information fragments** retrieved during the analysis.
+- **22 source documents** identified during the research process.
 
-The report organised information concerning the concept, architecture, processing stages, mechanisms, decision rules, relationships, validation and limitations.
+The report organised the findings across eight thematic areas:
 
-This demonstrates the system's ability to retrieve and organise information from a multi-document technical knowledge collection.
+1. Definition and fundamental concept.
+2. Problem addressed by CEPA Logic.
+3. Architecture and main components.
+4. Processing stages and mechanisms.
+5. Decision rules and behavioural logic.
+6. Relationships and dependencies between components.
+7. Results and validation evidence.
+8. Limitations and unresolved questions.
+
+This demonstrates the system's ability to retrieve, classify and organise information from a multi-document technical knowledge collection.
 
 These figures describe one research run and should not be interpreted as independent validation of the accuracy or completeness of the conclusions.
 
