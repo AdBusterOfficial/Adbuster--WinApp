@@ -31,6 +31,12 @@ A working article exploring the distinction between event detection and contextu
 
 Explores the development direction of AdBuster Agent AI — from document retrieval towards research synthesis, source verification and evidence-based analysis.
 
+### 5. AI Shadow — Architecture and Research
+
+[**AI Shadow-Architecture and Research.md**](AI%20Shadow-Architecture%20and%20Research.md) *(Unpubl.)*
+
+A research working draft examining the AI Shadow architecture, its relationship with the primary decision engine, telemetry-based behavioural observation, independent prediction and future research directions.
+
 ---
 
 ## Research Status
