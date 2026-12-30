@@ -90,6 +90,3 @@ The capabilities described in this document represent the project's development 
 **Location:** Dublin, Ireland  
 **Status:** Private Research & Development
 
----
-
-© 2026 D.P-G. | AdBuster Research Labs
