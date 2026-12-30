@@ -77,12 +77,4 @@ Agent AI is being developed as a controlled documentation search system supporte
 
 Agent AI remains an evolving independent research and development project.
 
-**Project:** AdBuster AI Agent  
-**Associated Research:** AdBuster PRO / CEPA Logic  
-**Author:** D.P-G.  
-**Location:** Dublin, Ireland  
-**Status:** Private Research & Development
 
----
-
-© 2026 D.P-G. | AdBuster Research Labs, Dublin
