@@ -1,5 +1,6 @@
+![Agent AI 2.0 — Qwen3 1.7B](Agent_AI_2.0.png)
 
-# Agent AI 2.0 — Local Language Model Integration and Research Progress
+# Agent AI 2.0 — Local AI Research Progress
 
 **Date:** 30 December 2026  
 **Project:** Agent AI  
