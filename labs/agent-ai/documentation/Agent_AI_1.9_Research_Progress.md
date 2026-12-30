@@ -83,4 +83,6 @@ Agent AI remains an evolving independent research and development project.
 **Location:** Dublin, Ireland  
 **Status:** Private Research & Development
 
+---
 
+© 2026 D.P-G. | AdBuster Research Labs, Dublin
