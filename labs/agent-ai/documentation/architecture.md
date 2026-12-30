@@ -439,6 +439,3 @@ The current system should be understood as an evolving research assistant rather
 **Location:** Dublin, Ireland  
 **Status:** Private Research & Development
 
----
-
-© 2026 D.P-G. | AdBuster Research Labs, Dublin
