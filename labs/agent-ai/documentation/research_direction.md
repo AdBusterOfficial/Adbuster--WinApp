@@ -1,3 +1,5 @@
+![AdBuster AI Agent — Research Direction](Agent_AI_Research_Direction.png)
+
 # AdBuster AI Agent — Research Direction
 
 ## 1. Overview
