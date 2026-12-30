@@ -1,3 +1,5 @@
+![Agent AI 1.8 — From Document Search to Research Synthesis](Agent_AI_1.8.png)
+
 # Agent AI 1.8 — Research Progress
 
 **Date:** 26 December 2026  
