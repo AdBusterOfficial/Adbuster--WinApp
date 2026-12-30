@@ -84,6 +84,4 @@ The project does not claim to provide a complete solution to engineering knowled
 **Location:** Dublin, Ireland  
 **Status:** Private Research & Development
 
----
 
-© 2026 D.P-G. | AdBuster Research Labs
