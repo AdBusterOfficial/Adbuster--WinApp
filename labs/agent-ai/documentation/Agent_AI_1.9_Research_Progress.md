@@ -1,3 +1,5 @@
+![Agent AI 1.9 — Local AI-assisted documentation search and synthesis](Agent_AI_1.9.png)
+
 # Agent AI 1.9 — Research Progress
 
 **Date:** 29 December 2026  
