@@ -30,11 +30,11 @@ As projects grow, finding relevant information and understanding its original co
 ## Documentation
 
 <p>
-    <a href="https://adbusterofficial.github.io/Adbuster--WinApp/labs/agent-ai/documentation/architecture.html">System Architecture</a><br>
-    <a href="https://adbusterofficial.github.io/Adbuster--WinApp/labs/agent-ai/documentation/capabilities.html">Capabilities</a><br>
-    <a href="https://adbusterofficial.github.io/Adbuster--WinApp/labs/agent-ai/documentation/research_direction.html">Research Direction</a><br>
-    <a href="https://adbusterofficial.github.io/Adbuster--WinApp/labs/agent-ai/documentation/research_progress.html">Agent AI 1.8 — Research Progress</a><br>
-    <a href="https://adbusterofficial.github.io/Adbuster--WinApp/labs/agent-ai/documentation/Agent_AI_1.9_Research_Progress.html">Agent AI 1.9 — Research Progress</a>
+    <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/agent-ai/documentation/architecture.md">System Architecture</a><br>
+    <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/agent-ai/documentation/capabilities.md">Capabilities</a><br>
+    <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/agent-ai/documentation/research_direction.md">Research Direction</a><br>
+    <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/agent-ai/documentation/research_progress.md">Agent AI 1.8 — Research Progress</a><br>
+    <a href="https://github.com/AdBusterOfficial/Adbuster--WinApp/blob/main/labs/agent-ai/documentation/Agent_AI_1.9_Research_Progress.md">Agent AI 1.9 — Research Progress</a>
 </p>
 
 ## Research Areas
