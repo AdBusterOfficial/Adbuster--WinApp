@@ -1,3 +1,5 @@
+![Agent AI — System Architecture](Agent_AI_System_Architecture.png)
+
 # Agent AI — System Architecture
 
 ## 1. Overview
