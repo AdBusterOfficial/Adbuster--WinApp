@@ -1,5 +1,5 @@
 
-![AdBuster AI Agent 1.6 — Capabilities](Agent_AI_1.6_Capabilities.png)
+
 
 # AdBuster AI Agent 1.6 — Capabilities
 
