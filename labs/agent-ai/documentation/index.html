@@ -1,123 +1,325 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agent AI — Documentation</title>
-  <style>
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #ffffff;
-      color: #24292f;
-      line-height: 1.6;
+<title>Agent AI — Documentation</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #24292f;
+    line-height: 1.7;
+}
+
+header {
+    padding: 38px 24px;
+    background: #f6f8fa;
+    border-bottom: 1px solid #d8dee4;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 24px;
+}
+
+header h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+}
+
+header p {
+    color: #57606a;
+    margin: 0;
+}
+
+main { padding: 30px 0 60px; }
+
+.layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.sidebar h2 {
+    font-size: 19px;
+    margin: 0 0 15px;
+}
+
+.document {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    margin: 9px 0;
+    border: 1px solid #d8dee4;
+    border-radius: 7px;
+    background: #fff;
+    color: #0969da;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.document:hover,
+.document.active {
+    background: #f6f8fa;
+    border-color: #0969da;
+}
+
+.document strong {
+    display: block;
+    font-size: 14px;
+}
+
+.document span {
+    display: block;
+    color: #57606a;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.reader {
+    min-width: 0;
+    border: 1px solid #d8dee4;
+    border-radius: 7px;
+    padding: 30px;
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+
+.reader h2 {
+    margin-top: 30px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #d8dee4;
+}
+
+.reader h3 { margin-top: 25px; }
+
+.reader a {
+    color: #0969da;
+}
+
+.reader img {
+    max-width: 100%;
+    height: auto;
+}
+
+.reader table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    display: block;
+    overflow-x: auto;
+}
+
+.reader th,
+.reader td {
+    border: 1px solid #d8dee4;
+    padding: 9px 12px;
+    text-align: left;
+}
+
+.reader th { background: #f6f8fa; }
+
+.reader pre {
+    padding: 16px;
+    overflow-x: auto;
+    background: #f6f8fa;
+    border: 1px solid #d8dee4;
+    border-radius: 6px;
+}
+
+.reader code {
+    font-family: Consolas, monospace;
+    font-size: 0.9em;
+}
+
+.reader :not(pre) > code {
+    background: #f0f2f4;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+.reader blockquote {
+    margin: 20px 0;
+    padding: 5px 18px;
+    border-left: 4px solid #d1d9e0;
+    color: #57606a;
+}
+
+.reader hr {
+    border: 0;
+    border-top: 1px solid #d8dee4;
+    margin: 28px 0;
+}
+
+.reader-status {
+    color: #57606a;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.reader-status.error { color: #cf222e; }
+
+.welcome {
+    padding: 35px 10px;
+    color: #57606a;
+    text-align: center;
+}
+
+footer {
+    border-top: 1px solid #d8dee4;
+    padding: 22px 24px;
+    color: #57606a;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 750px) {
+    .layout {
+        grid-template-columns: 1fr;
     }
 
-    header {
-      padding: 48px 24px;
-      background: #f6f8fa;
-      border-bottom: 1px solid #d8dee4;
-    }
+    .reader { padding: 20px; }
 
-    .container {
-      max-width: 900px;
-      margin: auto;
-      padding: 0 24px;
-    }
-
-    h1 { margin: 0 0 12px; font-size: 32px; }
-    h2 { margin-top: 36px; font-size: 21px; }
-
-    header p { color: #57606a; margin: 0; }
-
-    main { padding: 30px 0 60px; }
-
-    .document {
-      display: block;
-      padding: 16px 18px;
-      margin: 12px 0;
-      border: 1px solid #d8dee4;
-      border-radius: 7px;
-      color: #0969da;
-      text-decoration: none;
-      background: #fff;
-    }
-
-    .document:hover {
-      background: #f6f8fa;
-      border-color: #0969da;
-    }
-
-    .document strong {
-      display: block;
-      color: #0969da;
-      font-size: 16px;
-    }
-
-    .document span {
-      display: block;
-      color: #57606a;
-      font-size: 14px;
-      margin-top: 3px;
-    }
-
-    footer {
-      border-top: 1px solid #d8dee4;
-      padding: 22px 24px;
-      color: #57606a;
-      font-size: 13px;
-      text-align: center;
-    }
-  </style>
+    header h1 { font-size: 25px; }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <div class="container">
-    <h1>Agent AI — Documentation</h1>
-    <p>Research documentation, system capabilities and development progress.</p>
-  </div>
+    <div class="container">
+        <h1>Agent AI — Documentation</h1>
+        <p>Research documentation, system capabilities and development progress.</p>
+    </div>
 </header>
 
 <main class="container">
 
-  <h2>Project Documentation</h2>
+<div class="layout">
 
-  <a class="document" href="architecture.md">
-    <strong>Architecture</strong>
-    <span>Agent AI system architecture and design.</span>
-  </a>
+    <aside class="sidebar">
+        <h2>Project Documentation</h2>
 
-  <a class="document" href="capabilities.md">
-    <strong>Capabilities</strong>
-    <span>Current capabilities and documented functionality.</span>
-  </a>
+        <button class="document" data-file="architecture.md">
+            <strong>Architecture</strong>
+            <span>System architecture and design.</span>
+        </button>
 
-  <a class="document" href="research_direction.md">
-    <strong>Research Direction</strong>
-    <span>Research objectives and development direction.</span>
-  </a>
+        <button class="document" data-file="capabilities.md">
+            <strong>Capabilities</strong>
+            <span>Documented functionality.</span>
+        </button>
 
-  <a class="document" href="research_progress.md">
-    <strong>Research Progress</strong>
-    <span>Research activities and progress documentation.</span>
-  </a>
+        <button class="document" data-file="research_direction.md">
+            <strong>Research Direction</strong>
+            <span>Research objectives and direction.</span>
+        </button>
 
-  <a class="document" href="Agent_AI_1.9_Research_Progress.md">
-    <strong>Agent AI 1.9 — Research Progress</strong>
-    <span>Development progression and local Qwen integration.</span>
-  </a>
+        <button class="document" data-file="research_progress.md">
+            <strong>Research Progress</strong>
+            <span>Research and development progress.</span>
+        </button>
+
+        <button class="document" data-file="Agent_AI_1.9_Research_Progress.md">
+            <strong>Agent AI 1.9</strong>
+            <span>Research progress and Qwen integration.</span>
+        </button>
+    </aside>
+
+    <section class="reader">
+
+        <div id="status" class="reader-status">
+            Select a document from the list.
+        </div>
+
+        <div id="content" class="welcome">
+            <h2>Agent AI Research Documentation</h2>
+            <p>
+                Select a document on the left to read its contents.
+                All documents will be displayed here in a formatted view.
+            </p>
+        </div>
+
+    </section>
+
+</div>
 
 </main>
 
 <footer>
-  © 2026 D.P-G. | AdBuster Research Labs
+    © 2026 D.P-G. | AdBuster Research Labs
 </footer>
+
+<!-- Markdown rendering library -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<script>
+const buttons = document.querySelectorAll(".document");
+const content = document.getElementById("content");
+const status = document.getElementById("status");
+
+async function loadDocument(button) {
+
+    const filename = button.dataset.file;
+
+    buttons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    status.className = "reader-status";
+    status.textContent = "Loading document...";
+    content.innerHTML = "";
+
+    try {
+        const response = await fetch(
+            new URL(filename, window.location.href).href,
+            { cache: "no-cache" }
+        );
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const markdown = await response.text();
+
+        if (typeof marked === "undefined") {
+            throw new Error("Markdown rendering library is unavailable.");
+        }
+
+        content.innerHTML = marked.parse(markdown);
+
+        status.textContent = "Document: " + filename;
+
+    } catch (error) {
+
+        status.className = "reader-status error";
+        status.textContent = "Unable to load document.";
+
+        content.innerHTML =
+            "<h2>Document could not be displayed</h2>" +
+            "<p>Please check that <strong>" +
+            filename +
+            "</strong> exists in the documentation folder and that the page is published.</p>" +
+            "<p>Error: " + error.message + "</p>";
+    }
+}
+
+buttons.forEach(button => {
+    button.addEventListener("click", () => loadDocument(button));
+});
+</script>
 
 </body>
 </html>
+```
 
