@@ -84,7 +84,3 @@ Agent AI 1.8 remains an evolving independent research and development project.
 **Author:** D.P-G.  
 **Location:** Dublin, Ireland  
 **Status:** Private Research & Development
-
----
-
-© 2026 D.P-G. | AdBuster Research Labs, Dublin
